@@ -1,0 +1,14 @@
+{
+  "run_id": "20261212T210640Z",
+  "references_checked": 21,
+  "references_failed": 0,
+  "title_mismatches": [
+    "2405.12308",
+    "2509.23913",
+    "2505.01584"
+  ],
+  "quotes_found": 15,
+  "quotes_not_found": [],
+  "quotes_unchecked": 0,
+  "utc_end": "2026-12-12T21:08:04.934473+00:00"
+}

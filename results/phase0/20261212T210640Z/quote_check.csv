@@ -1,0 +1,16 @@
+arxiv_id,claim,quote,found
+2610.10302,CGMARL defines Topology Switch,Topology Switch (TS) problem,True
+2610.10302,CGMARL defines Connectivity Switch,Connectivity Switch (CS) problem,True
+2610.10302,CGMARL defines Graph Features Switch,Graph Features Switch (GFS) problem,True
+2610.10302,Graph determines dynamics/rewards,each graph determines the environment dynamics,True
+2610.10302,FROG freezes encoder after first task,"In our experiments, we adopt the second option",True
+2610.10302,Task-incremental with task identities,task-incremental learning paradigm with separate task heads,True
+2509.04259,Forward KL on new task predicts forgetting,the KL divergence between the fine-tuned and base policy evaluated on the new task,True
+2509.04259,KL measured during fine-tuning,"can be measured, and even influenced, during fine-tuning",True
+2509.04259,Quadratic fit R2 on ParityMNIST,R^{2}=0.96,True
+2509.04259,Quadratic fit R2 on LLMs,R^{2}=0.71,True
+2606.18024,Pre-update forgetting predictor,before any new-task gradient step,True
+2609.18167,Replay decision depends on prediction,Choosing a replay strategy therefore depends on predicting when older data will help or hurt,True
+2609.18167,Not yet evaluated on unseen conditions,be evaluated on previously unseen conditions,True
+2608.08673,No significant similarity effect,no evidence of statistical significance that task similarity has an effect,True
+2606.02398,Near-orthogonal gradients despite degradation,Full-model domain gradients can be nearly orthogonal despite substantial selective degradation,True

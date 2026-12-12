@@ -30,3 +30,8 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 **Known issues**
 - RL's Razor venue (ICLR 2026) not confirmed.
 - Reference titles for refs 8 and 9 in the proposal are wrong (see novelty doc §6).
+
+### 2026-12-12 — Phase 0 addendum: reproducible notebook
+- Added `notebooks/phase0_reproduce.ipynb` (requests + bs4 + pandas, CPU only, needs arxiv.org). It logs run metadata, checks the 21 arXiv references in proposal §18 against arXiv metadata, and checks 15 quotes from `docs/phase0_novelty_search.md` against the papers' full text. Has a `SMOKE` flag.
+- Smoke run: 12 s, passed (2 refs, 2 quotes). Full run `results/phase0/20261212T210640Z/`: 21/21 references fetched, 0 failed; 3 titles flagged (2405.12308 similarity 0.89 — proposal title is a shortened form; 2509.23913 and 2505.01584 — wrong titles); 15/15 quotes found.
+- Downloaded paper texts are written to `results/phase0/<run_id>/papers/` but excluded from git (arXiv licences do not all allow redistribution).
