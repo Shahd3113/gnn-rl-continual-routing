@@ -1,0 +1,33 @@
+seed: 0
+single_link:
+  loads:
+  - 0.3
+  - 0.8
+  ticks: 20000
+  batches: 10
+  tolerance_rel:
+    '0.8': 0.15
+    '1.0': 0.25
+network:
+  topologies:
+  - abilene
+  loads:
+  - 0.6
+  capacity_max: 2
+  ticks: 2500
+  warmup: 300
+  n_paths: 4
+  probe_every: 10
+capacity_sensitivity:
+  topologies:
+  - abilene
+  capacity_max:
+  - 2
+  - 8
+  load: 0.85
+  episodes: 40
+determinism:
+  topology: abilene
+  episodes: 10
+  p_fail: 0.05
+variant: smoke

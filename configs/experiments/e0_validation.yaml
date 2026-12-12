@@ -1,0 +1,36 @@
+# E0: simulator validation (proposal §5.2). Run:
+#   python scripts/validate_sim.py --config configs/experiments/e0_validation.yaml [--variant smoke]
+seed: 0
+
+single_link:            # discrete-time queue vs M/D/1 closed form (capacity 1 packet/tick)
+  loads: [0.1, 0.3, 0.5, 0.7, 0.8, 0.9]
+  ticks: 400000
+  batches: 20           # batch means for 95% confidence intervals
+  tolerance_rel: {"0.8": 0.05, "1.0": 0.10}   # max allowed |rel. error| for load <= key
+
+network:                # fast queue model vs explicit packet-level reference simulator
+  topologies: [abilene, geant]
+  loads: [0.3, 0.6, 0.85]
+  capacity_max: 2       # packets/tick of the fastest link (see capacity_sensitivity)
+  ticks: 20000
+  warmup: 1000
+  n_paths: 15           # probe paths per topology (deterministic sample, >= 2 hops)
+  probe_every: 10
+
+capacity_sensitivity:   # how much queueing matters, fast model only
+  topologies: [abilene, geant, germany50]
+  capacity_max: [1, 2, 4, 8]
+  load: 0.85
+  episodes: 300
+
+determinism:
+  topology: abilene
+  episodes: 50
+  p_fail: 0.05
+
+variants:
+  smoke:
+    single_link: {loads: [0.3, 0.8], ticks: 20000, batches: 10, tolerance_rel: {"0.8": 0.15, "1.0": 0.25}}
+    network: {topologies: [abilene], loads: [0.6], ticks: 2500, warmup: 300, n_paths: 4}
+    capacity_sensitivity: {topologies: [abilene], capacity_max: [2, 8], episodes: 40}
+    determinism: {episodes: 10}

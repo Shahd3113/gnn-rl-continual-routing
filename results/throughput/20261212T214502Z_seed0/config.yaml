@@ -1,0 +1,18 @@
+seed: 0
+topologies:
+- abilene
+- geant
+- germany50
+- interoute
+- gtsce
+- uscarrier
+- cogentco
+k_hops:
+- 2
+- 3
+load: 0.6
+capacity_max: 2
+steps: 5000
+policies:
+- random_valid
+- dijkstra_queue_aware

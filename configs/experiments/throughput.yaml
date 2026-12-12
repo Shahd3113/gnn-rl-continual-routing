@@ -1,0 +1,14 @@
+# Environment throughput (proposal §12: measure in week 2, then re-scale the compute plan).
+#   python scripts/benchmark_throughput.py --config configs/experiments/throughput.yaml [--variant smoke]
+seed: 0
+topologies: [abilene, geant, germany50, interoute, gtsce, uscarrier, cogentco]
+k_hops: [2, 3]
+load: 0.6
+capacity_max: 2
+steps: 5000             # environment steps per (topology, k, policy) cell, training mode
+policies: [random_valid, dijkstra_queue_aware]
+variants:
+  smoke:
+    topologies: [abilene, gtsce]
+    k_hops: [2]
+    steps: 300

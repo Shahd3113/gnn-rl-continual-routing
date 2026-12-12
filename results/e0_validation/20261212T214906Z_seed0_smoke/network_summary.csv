@@ -1,0 +1,2 @@
+topology,load,paths,delay_pearson,delay_mean_abs_rel_err,queueing_ref_mean,queueing_fast_mean,queueing_share_ref,arc_queue_pearson,arc_queue_mean_ref,arc_queue_mean_fast,arcs_with_queue,ref_drops,seconds_ref,seconds_fast
+abilene,0.6,4,0.9999930760096926,0.0011260643983901086,0.9324694570437311,0.9340909090909091,0.0703417836268514,0.989363945907862,0.03606060606060605,0.03848982904682189,3,0,0.1,0.1

@@ -1,0 +1,11 @@
+{
+  "single_link_all_pass": true,
+  "network_min_delay_pearson": 0.9999930760096926,
+  "network_max_mean_abs_rel_err": 0.0011260643983901086,
+  "determinism_replay_identical": true,
+  "determinism_digest": "b2582cca5c6b07cb991a0ae32c35107a657534286f48d59c2115d5f70558f378",
+  "determinism_crn_same_scenarios_across_policies": true,
+  "determinism_episodes": 10,
+  "external_reference_simulator": "not run (ns-3 / RouteNet datasets not yet obtained)",
+  "seconds": 1.7
+}

@@ -7,4 +7,17 @@ Shift-aware Forgetting Early Warning (FEW) for continual graph reinforcement lea
 - AI-assistance disclosure: `docs/AI_ASSISTANCE.md`
 - Phase 0 literature work: `docs/phase0_novelty_search.md`
 
-Status: Phase 0 (literature) complete. No code or experiments yet.
+Status: Phase 0 (literature) and Phase 1 (data, simulator, E0 validation, baselines, throughput) complete.
+
+## Running Phase 1
+
+```bash
+pip install -e . pytest
+python scripts/prepare_data.py            # download + process data (needs internet)
+pytest -q
+python scripts/validate_sim.py --variant smoke
+python scripts/benchmark_throughput.py --variant smoke
+```
+
+Drop `--variant smoke` for the full configs. Results go to `results/<experiment>/<run_id>/`.
+The notebook `notebooks/phase1_data_sim_validation.ipynb` runs the same steps on Colab or Kaggle.
