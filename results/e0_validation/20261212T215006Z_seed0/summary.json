@@ -7,5 +7,5 @@
   "determinism_crn_same_scenarios_across_policies": true,
   "determinism_episodes": 50,
   "external_reference_simulator": "not run (ns-3 / RouteNet datasets not yet obtained)",
-  "seconds": 58.0
+  "seconds": 57.8
 }

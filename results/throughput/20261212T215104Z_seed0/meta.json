@@ -1,9 +1,9 @@
 {
   "experiment": "throughput",
-  "run_id": "20261212T214910Z_seed0_smoke",
+  "run_id": "20261212T215104Z_seed0",
   "seed": 0,
-  "utc_start": "2026-12-12T21:49:10.626518+00:00",
-  "git_commit": "5df7fa38af5d6a8a4f906f4965c86bac47976d31-dirty",
+  "utc_start": "2026-12-12T21:51:04.845993+00:00",
+  "git_commit": "40bbd06cc271ba56477a2f9a4bfa297399788036",
   "code_hash": "5fef6dc6992b2429",
   "packages": {
     "numpy": "2.5.3",
@@ -26,9 +26,9 @@
     "cpu_count": 4,
     "gpu": null
   },
-  "utc_end": "2026-12-12T21:49:11.590686+00:00",
+  "utc_end": "2026-12-12T21:52:09.474200+00:00",
   "summary": {
-    "min_steps_per_s": 1673.2665878462815,
-    "max_steps_per_s": 3510.862843696353
+    "min_steps_per_s": 1470.9470650432418,
+    "max_steps_per_s": 4878.957075697145
   }
 }

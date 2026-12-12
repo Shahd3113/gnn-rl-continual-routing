@@ -10,7 +10,7 @@
     "ok": true,
     "error": "",
     "note": "SNDlib network topologies (native ASCII format).",
-    "utc": "2026-12-12T21:47:57Z"
+    "utc": "2026-12-12T21:52:15Z"
   },
   {
     "source": "sndlib",
@@ -23,7 +23,7 @@
     "ok": true,
     "error": "",
     "note": "Abilene real traffic matrices, 5-min, 6 months (Zhang).",
-    "utc": "2026-12-12T21:47:57Z"
+    "utc": "2026-12-12T21:52:15Z"
   },
   {
     "source": "sndlib",
@@ -36,7 +36,7 @@
     "ok": true,
     "error": "",
     "note": "GEANT real traffic matrices, 15-min, 4 months (Uhlig).",
-    "utc": "2026-12-12T21:47:57Z"
+    "utc": "2026-12-12T21:52:15Z"
   },
   {
     "source": "sndlib",
@@ -49,7 +49,7 @@
     "ok": true,
     "error": "",
     "note": "Germany50 DFN traffic matrices, 5-min, 1 day.",
-    "utc": "2026-12-12T21:47:57Z"
+    "utc": "2026-12-12T21:52:15Z"
   },
   {
     "source": "snap",
@@ -62,7 +62,7 @@
     "ok": true,
     "error": "",
     "note": "AS-733: 733 daily AS-graph snapshots (Leskovec et al.).",
-    "utc": "2026-12-12T21:47:57Z"
+    "utc": "2026-12-12T21:52:15Z"
   },
   {
     "source": "topologyzoo",
@@ -77,7 +77,7 @@
     "ok": true,
     "error": "",
     "note": "Internet Topology Zoo GraphML.",
-    "utc": "2026-12-12T21:47:57Z"
+    "utc": "2026-12-12T21:52:15Z"
   },
   {
     "source": "topologyzoo",
@@ -92,7 +92,7 @@
     "ok": true,
     "error": "",
     "note": "Internet Topology Zoo GraphML.",
-    "utc": "2026-12-12T21:47:57Z"
+    "utc": "2026-12-12T21:52:15Z"
   },
   {
     "source": "topologyzoo",
@@ -107,7 +107,7 @@
     "ok": true,
     "error": "",
     "note": "Internet Topology Zoo GraphML.",
-    "utc": "2026-12-12T21:47:57Z"
+    "utc": "2026-12-12T21:52:15Z"
   },
   {
     "source": "topologyzoo",
@@ -122,6 +122,6 @@
     "ok": true,
     "error": "",
     "note": "Internet Topology Zoo GraphML.",
-    "utc": "2026-12-12T21:47:57Z"
+    "utc": "2026-12-12T21:52:15Z"
   }
 ]

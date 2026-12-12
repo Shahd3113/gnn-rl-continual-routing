@@ -1,9 +1,9 @@
 {
   "experiment": "e0_validation",
-  "run_id": "20261212T214906Z_seed0_smoke",
+  "run_id": "20261212T215314Z_seed0_smoke",
   "seed": 0,
-  "utc_start": "2026-12-12T21:49:06.264131+00:00",
-  "git_commit": "5df7fa38af5d6a8a4f906f4965c86bac47976d31-dirty",
+  "utc_start": "2026-12-12T21:53:14.987235+00:00",
+  "git_commit": "40bbd06cc271ba56477a2f9a4bfa297399788036",
   "code_hash": "5fef6dc6992b2429",
   "packages": {
     "numpy": "2.5.3",
@@ -26,7 +26,7 @@
     "cpu_count": 4,
     "gpu": null
   },
-  "utc_end": "2026-12-12T21:49:07.961545+00:00",
+  "utc_end": "2026-12-12T21:53:16.630111+00:00",
   "summary": {
     "single_link_all_pass": true,
     "network_min_delay_pearson": 0.9999930760096926,
@@ -36,6 +36,6 @@
     "determinism_crn_same_scenarios_across_policies": true,
     "determinism_episodes": 10,
     "external_reference_simulator": "not run (ns-3 / RouteNet datasets not yet obtained)",
-    "seconds": 1.7
+    "seconds": 1.6
   }
 }

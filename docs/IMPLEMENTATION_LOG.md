@@ -51,7 +51,7 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 - Topology Zoo (GitHub mirror of raw sources): Cogentco 197 / 243, GtsCe 149 / 193, Interoute 110 / 146, UsCarrier 158 / 189 (largest connected component). No coordinates or link speeds in these files.
 - AS-733: 733 daily snapshots, 1997-11-08 to 2000-01-02; three 300-node BFS subgraph sequences (seeds 286, 577, 2514); 16 anomalous days marked invalid.
 
-**E0 validation (full run `results/e0_validation/20261212T214236Z_seed0/`)**
+**E0 validation (full run `results/e0_validation/20261212T215006Z_seed0/`)**
 - Single link vs M/D/1, loads 0.1–0.9: all within tolerance (largest relative error 3.4% at load 0.1, −1.0% at 0.9).
 - Network, fast model vs packet-level reference, Abilene and GÉANT at loads 0.3 / 0.6 / 0.85: per-path delay Pearson ≥ 0.9999, mean absolute relative delay error ≤ 0.58%, per-arc queue Pearson ≥ 0.990. The fast model overestimates queueing delay by 8–14% (e.g. Abilene 0.85: 0.93 vs 0.85 ticks).
 - Toy-ring test (`tests/test_reference.py`) at higher per-link load: the fast model overestimates network-mean queue by about 16%, and some downstream arcs by up to about 2× (small absolute values). This is the known bias of the independence approximation; the test pins its direction and bound.
@@ -60,7 +60,7 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 
 **Capacity sensitivity (same run, load 0.85, 300 episodes)**: queueing share of static-Dijkstra latency is small on Abilene and GÉANT (Abilene 0.21 / 0.10 / 0.08 / 0.04 for capacity_max 1 / 2 / 4 / 8; GÉANT 0.10 / 0.08 / 0.08 / 0.04) and larger on Germany50 (0.42 / 0.29 / 0.24 / 0.14). Static Dijkstra's latency P_norm vs queue-aware: 0.96–0.99 on Abilene/GÉANT, 0.73–0.96 on Germany50. Mean utilisation is low (0.06–0.36) because the busiest link is scaled to the target and real TMs are concentrated.
 
-**Throughput (full run `results/throughput/20261212T214502Z_seed0/`, 1 CPU core, no GNN)**: 2,164–4,658 env steps/s with the random policy and 1,327–1,937 with queue-aware Dijkstra, over 7 topologies and k = 2, 3; observation build 0.06–0.11 ms.
+**Throughput (full run `results/throughput/20261212T215104Z_seed0/`, 1 CPU core, no GNN)**: 2,306–4,879 env steps/s with the random policy and 1,471–1,987 with queue-aware Dijkstra, over 7 topologies and k = 2, 3; observation build 0.06–0.10 ms.
 
 **Deviations from the proposal** (each marked `# DEVIATION:` in code where it applies)
 1. Zoo network "Cogent" is named `Cogentco` in Topology Zoo.
@@ -78,4 +78,4 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 
 **Known issues / open**
 - Queueing contributes little to latency on Abilene and GÉANT at the proposal's loads, so S2/S3 shifts may hardly matter there. Capacity and load calibration needs a decision before Phase 2.
-- Results committed here were produced from the committed code (see each run's `meta.json`).
+- The committed E0 and throughput runs were produced from commit 40bbd06 with a clean tree (see each run's `meta.json`). E0 numbers are identical to a first run from the uncommitted tree (seeded); throughput timings vary by a few percent between runs.
