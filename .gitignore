@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/raw/
+data/processed/
+results/**/tensorboard/
+*.egg-info/
+.ipynb_checkpoints/
