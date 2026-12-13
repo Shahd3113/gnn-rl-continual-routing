@@ -12,7 +12,7 @@ Status: Phase 0 (literature) and Phase 1 (data, simulator, E0 validation, baseli
 ## Running Phase 1
 
 ```bash
-pip install -e . pytest
+pip install -e . -r requirements.txt
 python scripts/prepare_data.py            # download + process data (needs internet)
 pytest -q
 python scripts/validate_sim.py --variant smoke
@@ -21,3 +21,4 @@ python scripts/benchmark_throughput.py --variant smoke
 
 Drop `--variant smoke` for the full configs. Results go to `results/<experiment>/<run_id>/`.
 The notebook `notebooks/phase1_data_sim_validation.ipynb` runs the same steps on Colab or Kaggle.
+**Kaggle step-by-step instructions: [`KAGGLE.md`](KAGGLE.md).**
