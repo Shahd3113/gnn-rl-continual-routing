@@ -1,0 +1,68 @@
+# Phase 3: E2 (forgetting per shift type) and E4 (continual methods) — proposal §5.5, §6.2–6.3, §9.
+experiment: continual
+seeds: [0, 1, 2, 3, 4]                 # proposal §11: >= 5 seeds per configuration in Part A
+workers: 4
+torch_threads: 1
+setting: {name: c8_u85, capacity_max: 8, target_max_util: 0.85}   # Phase 2 base setting
+regime_seed: 0
+calibration_run: results/shift_calibration/20261213T230140Z_seed0  # magnitudes.csv + config.yaml (committed)
+pretrained_runs:                       # stage-0 policies = Phase 2 single-regime policies (same base regime)
+  - results/single_regime/20261213T232208Z_seed0                   # seeds 0-2
+  - results/single_regime/20261214T134947Z_seed3_seeds34                # seeds 3-4
+env: {k_hops: 2}
+# Main encoder for E2/E4: GraphSAGE-PPO with the distance feature.
+# DEVIATION: the proposal makes F-dist a factor in E1-E2. Without it Germany50 policies are limited by
+# the observation (Phase 2: P_norm 0.70 for PPO, 0.75 for imitation), so the continual runs use F-dist on;
+# F-dist on/off is studied in E1 (zero-shot absorption) only.
+encoder: {kind: sage, fdist: true, hidden: 64, single_regime_method: sage_ppo_fdist}
+methods: [ft, uniform, dfr]            # course scope (proposal §14.1, phase 3)
+n_shifts: 5                            # R_0 + 5 shifted regimes = 6 regimes per sequence (proposal §5.5)
+order_seed: 0
+magnitude_episodes: 200                # stale-routing M per stage and per pair (calibration seed block)
+sequences:
+  - {name: Q-S1,  kind: controlled, shift: S1,  bin: large, families: [abilene, geant, germany50]}
+  - {name: Q-S2,  kind: controlled, shift: S2,  bin: large, families: [abilene, geant, germany50]}
+  - {name: Q-S3,  kind: controlled, shift: S3,  bin: large, families: [abilene, geant, germany50]}
+  - {name: Q-MIX, kind: controlled, shift: MIX, bin: large, families: [abilene, geant, germany50]}
+  - {name: Q-NAT-D, kind: natural_tm, width_hours: 1, spacing_hours: 168, start_frac: 0.0, families: [abilene, geant]}
+  - {name: Q-NAT-T, kind: as733, spacing_days: 30, first_day: 0, families: [as733s577]}
+ppo:                                   # Phase 2 PPO settings; the LR is annealed within each stage
+  num_envs: 16
+  num_steps: 128
+pretrain_ppo: {total_steps: 300000, num_envs: 16, num_steps: 128}   # AS-733 stage-0 policy only
+continual:
+  stage_steps: 40960                   # 20 PPO updates per stage, equal for every method (replay included)
+  replay_fraction: 0.25                # proposal §6.3 default share of replay episodes
+  budget: 160                          # stored scenarios in total (32 per regime once 5 regimes are stored)
+  scenarios_per_stage: 2000
+  lam_d: 0.5
+  lam_f: 0.5
+  tau: 5.0
+  floor: 0.05
+  refresh_updates: 5
+  probe_episodes: 30
+  test_episodes: 200
+  val_episodes: 50
+  eval_every_updates: 2
+variants:
+  smoke:
+    seeds: [0]
+    workers: 3
+    n_shifts: 2
+    magnitude_episodes: 40
+    sequences:
+      - {name: Q-S1, kind: controlled, shift: S1, bin: large, families: [abilene]}
+      - {name: Q-NAT-D, kind: natural_tm, width_hours: 1, spacing_hours: 168, start_frac: 0.0, families: [abilene]}
+    pretrain_ppo: {total_steps: 4096, num_envs: 8, num_steps: 128}
+    ppo: {num_envs: 8, num_steps: 128}
+    continual: {stage_steps: 2048, budget: 16, scenarios_per_stage: 50, refresh_updates: 1, probe_episodes: 10,
+                test_episodes: 30, val_episodes: 10, eval_every_updates: 1, eval_width: 8}
+  # Proposal §14.1 pilot: one regime family, fine-tuning only, one seed, S1/S2/S3 at full stage length.
+  pilot:
+    seeds: [0]
+    workers: 3
+    methods: [ft]
+    sequences:
+      - {name: Q-S1, kind: controlled, shift: S1, bin: large, families: [germany50]}
+      - {name: Q-S2, kind: controlled, shift: S2, bin: large, families: [germany50]}
+      - {name: Q-S3, kind: controlled, shift: S3, bin: large, families: [germany50]}

@@ -1,0 +1,9 @@
+{
+ "n_blocks":0,
+ "note":"Friedman test not computable (too few blocks or no variation)",
+ "forgetting_by_type":{
+  "Q-S1":"nan [nan, nan]",
+  "Q-S2":"nan [nan, nan]",
+  "Q-S3":"nan [nan, nan]"
+ }
+}

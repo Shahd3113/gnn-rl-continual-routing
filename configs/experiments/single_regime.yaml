@@ -51,3 +51,7 @@ variants:
     ppo: {total_steps: 4096, num_envs: 8, num_steps: 128, eval_every_updates: 2}
     imitation: {iterations: 2, steps_per_iteration: 1000}
     eval: {test_episodes: 60, val_episodes: 20}
+  # Phase 3: two more seeds of every method, so Part A has the 5 seeds of proposal §11.
+  # Seeds 0-2 come from the default run; this variant adds seeds 3-4 with identical settings.
+  seeds34:
+    seeds: [3, 4]

@@ -1,0 +1,234 @@
+"""Phase 3: E2 (forgetting per shift type) and E4 (continual methods) on stage sequences.
+
+Steps:
+1. Build every (sequence, family) stage sequence, save it under ``<run>/sequences/``, measure
+   its stale-routing magnitudes (from R_0 and between consecutive stages, plus every pair for
+   DFR's drift term), and compute queue-aware-Dijkstra reference episodes on the test and
+   validation seeds of every regime.
+2. Stage-0 policies: the single-regime policies of Phase 2 where they exist (same base
+   regime, encoder, F-dist and seed); otherwise (AS-733) pre-train one per seed here.
+3. One job per (sequence, family, method, seed): run the sequence, write ``A.csv`` (the
+   accuracy matrix, long format), ``train_log.csv``, ``curves.csv`` (adaptation curves),
+   ``dfr_log.csv``, ``replay_counts.csv``, ``summary.json`` and the final ``model.pt``.
+   Finished jobs are skipped with ``--resume <run_dir>``, so a long sweep can be split
+   across sessions (e.g. Kaggle's 12-hour limit).
+
+Usage:
+    python scripts/run_continual.py --variant smoke
+    python scripts/run_continual.py                                  # full sweep
+    python scripts/run_continual.py --sequences Q-S1 Q-S2            # a subset
+    python scripts/run_continual.py --resume results/continual/<run_id>
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import pandas as pd
+import torch
+import yaml
+
+from few.continual.runner import (ContinualConfig, env_config_for, load_model, reference_frames, run_sequence,
+                                  save_model)
+from few.continual.sequences import (StageSequence, as733_sequence, controlled_sequence, measure_sequence,
+                                     mix_sequence, natural_demand_sequence)
+from few.env.routing_env import RoutingEnv
+from few.eval.harness import CALIBRATION_BLOCK, eval_seeds
+from few.policies.encoders import build_model
+from few.policies.ppo import PPOConfig, VecRouting, train_ppo
+from few.shifts.stale_routing import FrozenTable, stale_routing_magnitude
+from few.utils.runlog import ROOT, finish_run, load_config, make_run_dir, set_seeds
+
+
+# ---------------------------------------------------------------------- step 1: sequences
+def build_task(args) -> tuple[str, str, str]:
+    cfg, spec, family, out = args
+    torch.set_num_threads(1)
+    st = cfg["setting"]
+    n, osd = int(cfg["n_shifts"]), int(cfg["order_seed"])
+    kind = spec["kind"]
+    if kind == "controlled":
+        cal_run = ROOT / cfg["calibration_run"]
+        cal_cfg = yaml.safe_load((cal_run / "config.yaml").read_text())
+        mags = pd.read_csv(cal_run / "magnitudes.csv")
+        if spec["shift"] == "MIX":
+            seq = mix_sequence(spec["name"], family, st, cal_cfg, mags, n, spec["bin"], osd)
+        else:
+            seq = controlled_sequence(spec["name"], spec["shift"], family, st, cal_cfg, mags, n, spec["bin"], osd)
+    elif kind == "natural_tm":
+        seq = natural_demand_sequence(spec["name"], family, st, int(cfg["regime_seed"]), n,
+                                      spec["width_hours"], spec["spacing_hours"], spec.get("start_frac", 0.0))
+    elif kind == "as733":
+        seq = as733_sequence(spec["name"], int(family.replace("as733s", "")), st, int(cfg["regime_seed"]), n,
+                             spec["spacing_days"], spec.get("first_day", 0))
+    else:
+        raise ValueError(kind)
+    d = Path(out) / spec["name"] / seq.family
+    seq.save(d)
+    ep = int(cfg["magnitude_episodes"])
+    measure_sequence(seq, ep, table_seed=int(cfg["regime_seed"])).to_csv(d / "magnitudes.csv", index=False)
+    # all pairs k < j (DFR drift term)
+    from few.shifts.regime import family_norms
+    from few.env.routing_env import EnvConfig
+    ecfg = EnvConfig(norms=family_norms(seq.regimes[0]))
+    seeds = eval_seeds(ep, block=CALIBRATION_BLOCK)
+    rows = []
+    for k in range(len(seq.regimes) - 1):
+        table = FrozenTable.build(seq.regimes[k], seed=int(cfg["regime_seed"]))
+        for j in range(k + 1, len(seq.regimes)):
+            m = stale_routing_magnitude(seq.regimes[k], seq.regimes[j], seeds, ecfg, table=table, variants=("repair",))
+            rows.append({"old": k, "new": j, "M": m["M"]})
+    pd.DataFrame(rows).to_csv(d / "m_pairs.csv", index=False)
+    ev = cfg["continual"]
+    env_cfg = env_config_for(seq, int(cfg["env"]["k_hops"]), bool(cfg["encoder"]["fdist"]))
+    refs = reference_frames(seq, env_cfg, int(ev["test_episodes"]), int(ev["val_episodes"]))
+    for j, r in refs.items():
+        r["test"].to_csv(d / f"ref_test_stage{j}.csv", index=False)
+        r["val"].to_csv(d / f"ref_val_stage{j}.csv", index=False)
+    print(f"  built {spec['name']:8s} {seq.family:10s}: " + " ".join(s["regime"] for s in seq.stages), flush=True)
+    return spec["name"], seq.family, str(d)
+
+
+def load_refs(d: Path, K: int) -> dict:
+    return {j: {"test": pd.read_csv(d / f"ref_test_stage{j}.csv"), "val": pd.read_csv(d / f"ref_val_stage{j}.csv")}
+            for j in range(K + 1)}
+
+
+# ---------------------------------------------------------------------- step 2: stage-0 policies
+def find_pretrained(cfg: dict, family: str, seed: int, base_name: str) -> Path | None:
+    """A Phase 2 single-regime model with the same base regime, encoder and F-dist."""
+    for run in cfg.get("pretrained_runs", []):
+        p = ROOT / run / family / cfg["encoder"]["single_regime_method"] / f"seed{seed}"
+        if (p / "model.pt").exists():
+            s = json.loads((p / "summary.json").read_text())
+            if s["regime"] != base_name or int(s["env_config"]["k_hops"]) != int(cfg["env"]["k_hops"]):
+                raise RuntimeError(f"pre-trained model {p} was trained on another regime or k")
+            return p / "model.pt"
+    return None
+
+
+def pretrain_task(args) -> str:
+    cfg, seq_dir, seed, out = args
+    torch.set_num_threads(int(cfg["torch_threads"]))
+    set_seeds(int(seed))
+    seq = StageSequence.load(Path(seq_dir))
+    env_cfg = env_config_for(seq, int(cfg["env"]["k_hops"]), bool(cfg["encoder"]["fdist"]))
+    inst = seq.regimes[0].to_instance()
+    enc = cfg["encoder"]
+    node_dim = 6 if enc["fdist"] else 5
+    model = build_model(enc["kind"], node_dim, hidden=int(enc["hidden"]), layers=int(cfg["env"]["k_hops"]))
+    pcfg = PPOConfig(**{**cfg["pretrain_ppo"], "eval_every_updates": 0})
+    vec = VecRouting(lambda i: RoutingEnv(inst, env_cfg), pcfg.num_envs, seed=int(seed))
+    t0 = time.time()
+    logs = train_ppo(model, vec, pcfg, "cpu")
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(logs).to_csv(out / "train_log.csv", index=False)
+    save_model(model, {"encoder": enc["kind"], "node_dim": node_dim, "hidden": int(enc["hidden"]),
+                       "layers": int(cfg["env"]["k_hops"]), "regime": seq.regimes[0].name}, out / "model.pt")
+    print(f"  pre-trained {seq.family} seed{seed} in {time.time() - t0:.0f}s "
+          f"(final train delivery {logs[-1]['train_delivery']:.3f})", flush=True)
+    return str(out / "model.pt")
+
+
+# ---------------------------------------------------------------------- step 3: jobs
+def job(args) -> dict:
+    cfg, seq_dir, method, seed, model_path, out = args
+    out = Path(out)
+    if (out / "summary.json").exists():
+        return json.loads((out / "summary.json").read_text())["row"]
+    torch.set_num_threads(int(cfg["torch_threads"]))
+    seq = StageSequence.load(Path(seq_dir))
+    K = len(seq.regimes) - 1
+    env_cfg = env_config_for(seq, int(cfg["env"]["k_hops"]), bool(cfg["encoder"]["fdist"]))
+    refs = load_refs(Path(seq_dir), K)
+    m_pairs = pd.read_csv(Path(seq_dir) / "m_pairs.csv").set_index(["old", "new"])
+    model, meta = load_model(Path(model_path))
+    ccfg = ContinualConfig(**{**cfg["continual"], "method": method, "ppo": cfg["ppo"]})
+    t0 = time.time()
+    res = run_sequence(seq, model, ccfg, int(seed), env_cfg, refs, m_pairs,
+                       log=lambda s: print(f"  [{seq.name} {seq.family} {method} s{seed}]{s}", flush=True))
+    out.mkdir(parents=True, exist_ok=True)
+    for k in ("A_long", "train_log", "curves", "dfr_log", "replay_counts"):
+        res[k].to_csv(out / f"{'A' if k == 'A_long' else k}.csv", index=False)
+    save_model(model, meta, out / "model.pt")
+    row = {"sequence": seq.name, "family": seq.family, "method": method, "seed": int(seed), **res["metrics"],
+           "wall_seconds": round(time.time() - t0, 1), "pretrained": str(model_path)}
+    (out / "summary.json").write_text(json.dumps({"row": row, "config": ccfg.to_dict(), "env_config": env_cfg.__dict__,
+                                                  "stages": seq.stages}, indent=1, default=str))
+    print(f"  done {seq.name:8s} {seq.family:10s} {method:8s} seed{seed}: ACC {row['acc_final']:.3f} "
+          f"F {row['forgetting_mean']:.3f} ({row['wall_seconds']:.0f}s)", flush=True)
+    return row
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--config", default="configs/experiments/continual.yaml")
+    ap.add_argument("--variant", default=None)
+    ap.add_argument("--resume", default=None, help="existing run directory to continue")
+    ap.add_argument("--sequences", nargs="*", default=None, help="only these sequence names")
+    args = ap.parse_args()
+    if args.resume:
+        run = Path(args.resume)
+        cfg = yaml.safe_load((run / "config.yaml").read_text())
+    else:
+        cfg = load_config(Path(args.config), args.variant)
+        run = make_run_dir("continual", cfg, int(cfg["seeds"][0]))
+    set_seeds(int(cfg["seeds"][0]))
+    t_start = time.time()
+    specs = [s for s in cfg["sequences"] if not args.sequences or s["name"] in args.sequences]
+    seq_root = run / "sequences"
+    workers = int(cfg["workers"])
+
+    # 1. sequences
+    todo = [(cfg, s, fam, str(seq_root)) for s in specs for fam in s["families"]
+            if not (seq_root / s["name"] / fam / "m_pairs.csv").exists()]
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(build_task, todo))
+    seq_dirs = {(s["name"], fam): seq_root / s["name"] / fam for s in specs for fam in s["families"]}
+    mags = pd.concat([pd.read_csv(d / "magnitudes.csv") for d in seq_dirs.values()])
+    mags.to_csv(run / "sequence_magnitudes.csv", index=False)
+
+    # 2. stage-0 policies
+    models, pre_jobs = {}, []
+    for (name, fam), d in seq_dirs.items():
+        seq0 = json.loads((d / "sequence.json").read_text())["stages"][0]["regime"]
+        for seed in cfg["seeds"]:
+            key = (fam, int(seed))
+            if key in models:
+                continue
+            p = find_pretrained(cfg, fam, int(seed), seq0)
+            own = run / "pretrained" / fam / f"seed{seed}" / "model.pt"
+            if p is not None:
+                models[key] = p
+            elif own.exists():
+                models[key] = own
+            else:
+                models[key] = own
+                pre_jobs.append((cfg, str(d), int(seed), str(own.parent)))
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(pretrain_task, pre_jobs))
+
+    # 3. sequence runs
+    jobs = [(cfg, str(d), m, int(s), str(models[(fam, int(s))]), str(run / "runs" / name / fam / m / f"seed{s}"))
+            for (name, fam), d in seq_dirs.items() for m in cfg["methods"] for s in cfg["seeds"]]
+    print(f"{len(jobs)} sequence runs, {workers} workers", flush=True)
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        rows = list(ex.map(job, jobs))
+    df = pd.DataFrame(rows)
+    df.to_csv(run / "summary.csv", index=False)
+    cols = ["acc_final", "forgetting_mean", "forgetting_base", "bwt", "zero_shot_mean", "learned_mean",
+            "absorption_mean", "adapt_steps_mean"]
+    agg = df.groupby(["sequence", "family", "method"])[cols].agg(["mean", "std"])
+    agg.to_csv(run / "summary_by_method.csv")
+    print(agg.round(3).to_string())
+    finish_run(run, {"jobs": len(df), "seconds": round(time.time() - t_start, 1),
+                     "pretrained": {f"{k[0]}_seed{k[1]}": str(v) for k, v in models.items()}})
+    print("results:", run)
+
+
+if __name__ == "__main__":
+    main()

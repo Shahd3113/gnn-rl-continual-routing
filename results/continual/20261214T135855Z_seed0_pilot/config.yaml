@@ -1,0 +1,67 @@
+experiment: continual
+seeds:
+- 0
+workers: 3
+torch_threads: 1
+setting:
+  name: c8_u85
+  capacity_max: 8
+  target_max_util: 0.85
+regime_seed: 0
+calibration_run: results/shift_calibration/20261213T230140Z_seed0
+pretrained_runs:
+- results/single_regime/20261213T232208Z_seed0
+- results/single_regime/20261214T134947Z_seed3_seeds34
+env:
+  k_hops: 2
+encoder:
+  kind: sage
+  fdist: true
+  hidden: 64
+  single_regime_method: sage_ppo_fdist
+methods:
+- ft
+n_shifts: 5
+order_seed: 0
+magnitude_episodes: 200
+sequences:
+- name: Q-S1
+  kind: controlled
+  shift: S1
+  bin: large
+  families:
+  - germany50
+- name: Q-S2
+  kind: controlled
+  shift: S2
+  bin: large
+  families:
+  - germany50
+- name: Q-S3
+  kind: controlled
+  shift: S3
+  bin: large
+  families:
+  - germany50
+ppo:
+  num_envs: 16
+  num_steps: 128
+pretrain_ppo:
+  total_steps: 300000
+  num_envs: 16
+  num_steps: 128
+continual:
+  stage_steps: 40960
+  replay_fraction: 0.25
+  budget: 160
+  scenarios_per_stage: 2000
+  lam_d: 0.5
+  lam_f: 0.5
+  tau: 5.0
+  floor: 0.05
+  refresh_updates: 5
+  probe_episodes: 30
+  test_episodes: 200
+  val_episodes: 50
+  eval_every_updates: 2
+variant: pilot

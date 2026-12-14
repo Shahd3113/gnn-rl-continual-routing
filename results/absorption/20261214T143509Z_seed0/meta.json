@@ -1,0 +1,33 @@
+{
+  "experiment": "absorption",
+  "run_id": "20261214T143509Z_seed0",
+  "seed": 0,
+  "utc_start": "2026-12-14T14:35:09.733938+00:00",
+  "git_commit": "5a05a70b4213fbd295362be1db99034d3105f0ff-dirty",
+  "code_hash": "7ce48c621084ad02",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "networkx": "3.7",
+    "gymnasium": "1.4.0",
+    "pandas": "3.0.5",
+    "pyyaml": "6.0.3",
+    "torch": "2.15.0",
+    "torch_geometric": "2.8.1",
+    "scikit-learn": null,
+    "lightgbm": null,
+    "shap": null,
+    "matplotlib": "3.11.2"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "utc_end": "2026-12-14T14:47:40.383511+00:00",
+  "rows": 4440,
+  "regimes": 148,
+  "seconds": 750.6
+}

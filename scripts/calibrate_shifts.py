@@ -18,37 +18,21 @@ import argparse
 import json
 import shutil
 import time
-import zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from few.env.network import AttributeConfig
 from few.env.routing_env import EnvConfig
 from few.eval.harness import eval_seeds
 from few.shifts import bases
 from few.shifts.bases import as733_regime, base_regime, load_as733_series, load_tm, tm_window_regime
 from few.shifts.descriptive import describe_shift
 from few.shifts.regime import Regime, family_norms
-from few.shifts.s1_topology import S1_GENERATORS
-from few.shifts.s2_attributes import S2_GENERATORS
-from few.shifts.s3_demand import S3_GENERATORS
+from few.shifts.library import attr_for, controlled_regime, split_spec
 from few.shifts.stale_routing import FrozenTable, stale_routing_magnitude
 from few.utils.runlog import finish_run, load_config, make_run_dir, set_seeds
-
-GENERATORS = {"S1": S1_GENERATORS, "S2": S2_GENERATORS, "S3": S3_GENERATORS}
-
-
-def _key(*parts) -> list[int]:
-    return [zlib.crc32(str(p).encode()) for p in parts]
-
-
-def attr_for(setting: dict) -> AttributeConfig:
-    c = int(setting["capacity_max"])
-    return AttributeConfig(capacity_max=c, capacity_uniform_choices=tuple(sorted({max(1, c // 4), max(1, c // 2), c})))
-
 
 def _row(setting, family, old: Regime, new: Regime, kind: str, extra: dict, mag: dict, t0: float) -> dict:
     meta = new.meta
@@ -84,14 +68,11 @@ def task_controlled(args) -> list[dict]:
     gens = cfg["generator_sets"][cfg["generator_set"]]
     for stype, specs in gens.items():
         for gname, spec in specs.items():
-            knob = next(k for k, v in spec.items() if isinstance(v, list))
-            fixed = {k: v for k, v in spec.items() if k != knob}
+            knob, _ = split_spec(spec)
             for pi, val in enumerate(spec[knob]):
                 for rep in range(int(cfg["reps"])):
                     t0 = time.time()
-                    rng = np.random.default_rng(_key(seed, setting["name"], topo, gname, pi, rep))
-                    new = GENERATORS[stype][gname](base, rng=rng, **{knob: val, **fixed})
-                    new.name = f"{new.name}_r{rep}"
+                    new = controlled_regime(base, stype, gname, spec, pi, rep, seed, setting["name"], topo)
                     new.save(out_dir / setting["name"] / topo / new.name)
                     rows.append(_row(setting, topo, base, new, "controlled", {"rep": rep, "magnitude_param": val},
                                      _measure(base, new, seeds, ecfg, table), t0))

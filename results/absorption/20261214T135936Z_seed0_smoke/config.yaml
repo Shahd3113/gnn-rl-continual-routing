@@ -1,0 +1,30 @@
+experiment: absorption
+seeds:
+- 0
+topologies:
+- abilene
+setting:
+  name: c8_u85
+  capacity_max: 8
+  target_max_util: 0.85
+regime_seed: 0
+k_hops: 2
+calibration_run: results/shift_calibration/20261213T230140Z_seed0
+model_runs:
+- results/single_regime/20261213T232208Z_seed0
+- results/single_regime/20261214T134947Z_seed3_seeds34
+methods:
+- name: sage_ppo_fdist
+  encoder: sage
+  fdist: true
+  trainer: ppo
+- name: mlp_ppo_fdist
+  encoder: mlp
+  fdist: true
+  trainer: ppo
+regimes_per_cell: 1
+selection_seed: 0
+test_episodes: 40
+torch_threads: 1
+workers: 2
+variant: smoke
