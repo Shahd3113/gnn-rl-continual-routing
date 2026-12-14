@@ -1,0 +1,4 @@
+absorption_run: results/absorption/20261214T143509Z_seed0
+continual_runs:
+- results/continual/20261214T144744Z_seed0
+variant: null

@@ -19,5 +19,7 @@ This file records which parts were produced with its assistance. It is updated e
 | 3 | `notebooks/phase3_continual.ipynb` | Written and executed (smoke mode) by the assistant | To review and re-run (full mode) |
 | 3 | `results/absorption/*`, `results/continual/*`, `results/analysis_phase3/*`, `results/single_regime/*seeds34` | Produced by running the scripts above; no number was typed in by hand | To re-run and check |
 | 3 | `docs/report/*` (Word report and slides) | Drafted by the assistant from the result files; every number is taken from those files | The course deliverable: the student must review, edit and take responsibility for the text, claims and interpretation |
+| 3 | `scripts/sweep_status.py`, `tests/test_sweep_status.py`, resume cells of `notebooks/phase3_continual.ipynb`, `KAGGLE.md` | Written by the assistant so the sweep can be resumed on Kaggle; read-only status, no change to how jobs run | To review |
+| — | `docs/research/MAMBA_ASSESSMENT.md` | Written by the assistant from the proposal, the Phase 0–3 results and a web literature search (sources listed in the file); nothing implemented | To review and decide; check every cited paper before citing it |
 
 Rules followed: no experimental result is generated, estimated or filled in by the assistant; every number in results files must come from code that actually ran, with the run's config, seed and commit logged.

@@ -174,3 +174,63 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 - Negative M from the noise floor: clip it, or keep it and report it?
 - Commit identity and GitHub remote: still the placeholder identity and no remote.
 - External validation datasets: still not obtained.
+
+### 2026-12-14 — Phase 3: pilot, E1 absorption, E2 forgetting, E4 continual methods (proposal §14.1, weeks 6–8)
+
+**Built**
+- `src/few/continual/`: stage sequences (star design), on-policy replay of stored seeded scenarios, reservoir memories (one shared for uniform replay, one per regime for DFR), DFR allocation, accuracy matrix A and the continual metrics (forgetting, ACC, BWT, zero-shot, learned, adaptation steps).
+- Scripts:
+  - `scripts/eval_absorption.py` (E1 and the pilot);
+  - `scripts/run_continual.py` (E2 + E4; `--resume` skips finished jobs);
+  - `scripts/analyze_phase3.py` (bootstrap CIs, paired bootstrap + Wilcoxon + Holm, Friedman, Gate A criteria, figures);
+  - `scripts/sweep_status.py` (finished vs pending jobs; reads only).
+- Notebook `notebooks/phase3_continual.ipynb`, smoke-tested in a Kaggle-like layout. In full mode it resumes the shipped sweep by default (`CONTINUAL_RESUME`, `PREVIOUS_RUN`).
+- Course deliverables are built from the analysis by `docs/report/build/`:
+  - Word report `docs/report/FEW_PartA_Phase3_report.docx`;
+  - slides `docs/report/FEW_PartA_Phase3_slides.pptx`.
+- Tests: 63 passed.
+
+**Runs (all complete)**
+- Pilot: `results/continual/20261214T135855Z_seed0_pilot`.
+- E1: `results/absorption/20261214T143509Z_seed0`.
+- E2/E4: `results/continual/20261214T144744Z_seed0`, 225/225 jobs, 20.1 CPU-h, 6.1 h wall-clock on 4 cores. Its code hash `7ce48c621084ad02` equals the source hash of commit 5038ddc. The meta.json git field reads `5a05a70-dirty` because the sweep started before the Phase 3 code was committed.
+- Analysis: `results/analysis_phase3/20261214T205318Z_seed0`.
+
+**Results**
+- **E1 / H1** (n = 15 topology × seed units):
+  - Zero-shot GNN − MLP gap under S1 without F-dist: +0.162 [0.131, 0.198], Holm p < 0.001. With F-dist: −0.002 [−0.008, 0.003].
+  - The pre-registered rule does not reject H1, and the gap shrinks with F-dist.
+  - Measured as the retained fraction of each policy's own in-regime score, the S1 gap without F-dist is −0.051 [−0.072, −0.032]: the GNN's raw lead reflects better in-regime skill.
+  - Large shifts cost most, and large S2 shifts cost the most (GraphSAGE + F-dist: 0.63 vs 0.86 for S1 and 0.73 for S3).
+- **E2 / H2:**
+  - Fine-tuning forgetting is 0.017 P_norm, 95% CI [0.008, 0.028]: measurable but small.
+  - By type: Q-S1 0.055, Q-S2 0.010, Q-S3 −0.009. Friedman χ² = 5.20 on 15 blocks, p = 0.074. H2 is not supported at the 5% level.
+- **E4:**
+  - Forgetting: FT 0.017, uniform 0.009, DFR 0.010.
+  - Final ACC: 0.861, 0.870, 0.865.
+  - None of the six paired comparisons is significant after Holm. Uniform − FT on forgetting: −0.009 [−0.019, 0.000].
+- **Gate A:**
+  - Forgetting measurable: yes.
+  - Clear type difference: no.
+  - The pre-set criteria indicate the §14.2 pivot: reframe around natural drift (Q-NAT) and plasticity.
+  - **The decision is the researcher's and has not been taken.**
+
+**Deviations** (each marked `# DEVIATION` in the code; Table 11 of the report)
+- Star sequences: each stage is a calibrated shift of R_0. Stages are filled from outside the bin when a bin has too few distinct regimes (Abilene S2/S3).
+- Forgetting counts only stages j ≥ i.
+- Replay re-runs stored seeded scenarios.
+- DFR uses max-normalisation, τ = 5, floor 0.05.
+- E2/E4 use only GraphSAGE-PPO + F-dist.
+- A fresh optimiser is used per stage, with 40,960 steps per stage.
+- Evaluation is greedy.
+- Q-MIX composes S1 + S2 + S3 per stage.
+- Q-NAT-D's R_0 is the mean-traffic-matrix base.
+- H1 is reported on the retained fraction as well as on zero-shot P_norm.
+
+**Open questions**
+- Gate A: go or pivot.
+- The stage budget is short (learned A[j, j] < 1). A longer-budget check of forgetting may be needed before concluding that it is small.
+- Greedy evaluation makes several seeds identical.
+- Commit identity and remote (still the placeholder identity, no remote).
+
+**Also added (no pipeline change):** `docs/research/MAMBA_ASSESSMENT.md`, a literature-based assessment of whether and where Mamba could contribute. Nothing was implemented.

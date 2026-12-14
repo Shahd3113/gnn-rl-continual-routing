@@ -179,18 +179,27 @@ def analyse_e2(summ: pd.DataFrame, A: pd.DataFrame, F: pd.DataFrame, mags: pd.Da
 
     # Figure: mean A heatmaps (FT), one per sequence, pooled over families and seeds.
     seqs = [s for s in ["Q-S1", "Q-S2", "Q-S3", "Q-MIX", "Q-NAT-D", "Q-NAT-T"] if s in set(A.sequence)]
-    fig, axes = plt.subplots(1, len(seqs), figsize=(2.3 * len(seqs) + 0.8, 2.7), squeeze=False)
-    for ax, s in zip(axes[0], seqs):
+    ncol = min(3, max(1, len(seqs)))
+    nrow = int(np.ceil(len(seqs) / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(3.0 * ncol + 0.9, 2.9 * nrow), squeeze=False)
+    for ax in axes.flat[len(seqs):]:
+        ax.set_visible(False)
+    for k, (ax, s) in enumerate(zip(axes.flat, seqs)):
         m = A[(A.method == "ft") & (A.sequence == s)].groupby(["regime", "stage"])["p_norm_combined"].mean().unstack()
         im = ax.imshow(m.to_numpy(), cmap="Blues", vmin=0.4, vmax=1.0)
         for (i, j), v in np.ndenumerate(m.to_numpy()):
-            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=5.5,
-                    color="white" if v > 0.8 else INK)
+            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=6,
+                    color="white" if v > 0.78 else INK)
         ax.set_title(s, fontsize=9, color=INK)
-        ax.set_xlabel("after stage j", fontsize=7, color=INK2)
-        ax.set_ylabel("regime i", fontsize=7, color=INK2)
+        ax.set_xticks(range(m.shape[1]))
+        ax.set_yticks(range(m.shape[0]))
+        if k // ncol == nrow - 1 or k + ncol >= len(seqs):
+            ax.set_xlabel("after stage j", fontsize=7, color=INK2)
+        if k % ncol == 0:
+            ax.set_ylabel("regime i", fontsize=7, color=INK2)
         ax.tick_params(labelsize=6, colors=INK2)
-    fig.colorbar(im, ax=axes[0].tolist(), shrink=0.8, label="P_norm")
+    fig.subplots_adjust(wspace=0.25, hspace=0.35)
+    fig.colorbar(im, ax=axes.ravel().tolist(), shrink=0.7, label="P_norm (FT)")
     fig.savefig(out / "fig_e2_A_heatmaps.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
 
@@ -237,10 +246,17 @@ def analyse_e4(summ: pd.DataFrame, A: pd.DataFrame, out: Path) -> dict:
     seqs = [s for s in ["Q-S1", "Q-S2", "Q-S3", "Q-MIX", "Q-NAT-D", "Q-NAT-T"] if s in set(summ.sequence)]
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.2))
     for ax, metric, lab in [(axes[0], "forgetting_mean", "mean forgetting"), (axes[1], "acc_final", "final average P_norm")]:
-        g = summ.groupby(["sequence", "method"])[metric].agg(["mean", "std"])
         for k, m in enumerate(["ft", "uniform", "dfr"]):
-            vals = [g.loc[(s, m), "mean"] if (s, m) in g.index else np.nan for s in seqs]
-            ax.bar(np.arange(len(seqs)) + (k - 1) * 0.26, vals, width=0.24, color=METHOD_COLOR[m], label=METHOD_LABEL[m])
+            vals, lo, hi = [], [], []
+            for s in seqs:
+                v = summ[(summ.sequence == s) & (summ.method == m)][metric].dropna()
+                if len(v):
+                    c = bootstrap_ci(v)
+                    vals.append(float(v.mean())); lo.append(float(v.mean()) - c[0]); hi.append(c[1] - float(v.mean()))
+                else:
+                    vals.append(np.nan); lo.append(0.0); hi.append(0.0)
+            ax.bar(np.arange(len(seqs)) + (k - 1) * 0.27, vals, width=0.25, color=METHOD_COLOR[m], label=METHOD_LABEL[m],
+                   yerr=[lo, hi], error_kw={"elinewidth": 0.8, "capsize": 2, "ecolor": INK})
         ax.set_xticks(range(len(seqs)), seqs, fontsize=8)
         ax.set_ylabel(lab, fontsize=8, color=INK2)
         style(ax)
@@ -278,6 +294,18 @@ def main() -> None:
     report["gate_A"] = {"friedman_p": report["E2"].get("friedman_p"),
                         "ft_forgetting_mean": float(ftc["forgetting_mean"].mean()), "ft_forgetting_ci": [lo, hi],
                         "forgetting_measurable": bool(lo > 0)}
+    fp = report["gate_A"]["friedman_p"]
+    type_diff = fp is not None and float(fp) < 0.05
+    report["gate_A"]["type_difference"] = bool(type_diff)
+    # Reading of the criteria only; the go/pivot decision itself belongs to the researcher (proposal §14.1-14.2).
+    if type_diff and lo > 0:
+        report["gate_A"]["criteria_indicate"] = "go: types differ and forgetting is measurable"
+    elif lo > 0:
+        report["gate_A"]["criteria_indicate"] = ("pivot per §14.2: no clear type difference; reframe around natural drift "
+                                                 "(Q-NAT) and plasticity")
+    else:
+        report["gate_A"]["criteria_indicate"] = ("forgetting not measurable: report its absence as a finding (§14.2); "
+                                                 "triage reduces to gain vs cost")
     (out / "report.json").write_text(json.dumps(report, indent=1, default=str))
     finish_run(out, {"gate_A": report["gate_A"]})
     print(json.dumps(report, indent=1, default=str)[:4000])
