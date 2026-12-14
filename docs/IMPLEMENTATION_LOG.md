@@ -79,3 +79,98 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 **Known issues / open**
 - Queueing contributes little to latency on Abilene and GÉANT at the proposal's loads, so S2/S3 shifts may hardly matter there. Capacity and load calibration needs a decision before Phase 2.
 - The committed E0 and throughput runs were produced from commit 40bbd06 with a clean tree (see each run's `meta.json`). E0 numbers are identical to a first run from the uncommitted tree (seeded); throughput timings vary by a few percent between runs.
+
+### 2026-12-14 — Phase 2: shift generators, stale-routing magnitude, single-regime policies (proposal §14.1, weeks 4–5)
+
+**Built**
+- `few.shifts`:
+  - `regime` holds the `Regime` dataclass (topology, per-edge capacity/latency/buffer, demand, absolute demand scale, family; save/load; node-name alignment), `make_base_regime` and `family_norms`, which gives fixed feature and reward normalisers per family.
+  - `bases` builds real-TM base regimes and gravity base regimes. The gravity masses are calibrated on the Abilene and GÉANT train splits, which resolves Phase 1 deviation 5 for all Phase 2 regimes. `bases` also builds TM-window regimes and AS-733 snapshot regimes with hash-stable attributes.
+  - `s1_topology` has remove links/nodes, add links/nodes and SRLG failures.
+  - `s2_attributes` has capacity redraws (heavy/uniform), capacity–degree correlation, latency rescale and capacity upgrade.
+  - `s3_demand` has mass reassignment, hotspot and load level.
+  - `stale_routing` gives M = 1 − P_norm of a frozen queue-aware-Dijkstra next-hop table, in two variants: local repair (main) and drop.
+  - `descriptive` gives edit fractions, the Laplacian spectral distance, attribute W1 and demand TV.
+- `few.policies`:
+  - `batching` collates k-hop subgraph observations into PyG batches.
+  - `encoders` has an edge-aware GraphSAGE, a GATv2 variant and a neighbour-MLP, each an actor-critic with a masked categorical over neighbours.
+  - `ppo` is a CleanRL-style PPO with vectorised envs. Training seeds are checked to lie below the evaluation range.
+  - `imitation` is DAgger on queue-aware Dijkstra.
+- Phase 1 modules extended without changing Phase 1 behaviour when the new options are unset: `NetworkInstance.demand_scale`, `EnvConfig.norms`, and `p_norm_paired` with the CALIBRATION/VALIDATION seed blocks in the harness. Phase 1 smoke E0 was rerun and gave a bit-identical determinism digest.
+- Scripts and configs (each config has a `smoke` variant):
+  - `scripts/calibrate_shifts.py` + `configs/experiments/shift_calibration.yaml`;
+  - `scripts/train_single_regime.py` + `configs/experiments/single_regime.yaml`.
+- Notebook `notebooks/phase2_shifts_policies.ipynb`, with `SMOKE`, `RUN_CALIBRATION` and `RUN_TRAINING` flags. It was executed in smoke mode in a Kaggle-like layout (`/kaggle/input` → `/kaggle/working`) without errors.
+- Tests: 50 passing. 18 are new in `tests/test_shifts.py` and 7 in `tests/test_policies.py`.
+- Stack: torch 2.15.0 and torch_geometric 2.8.1 here, both on CPU.
+
+**Shift calibration (full run `results/shift_calibration/20261213T230140Z_seed0/`)**
+- Scale: 1,420 shifted regimes (1,224 controlled, 124 Abilene/GÉANT TM windows, 60 AS-733, 12 identity controls), each with 300 calibration-block episodes. 4 GÉANT window references were skipped because their TMs are all zero. Wall time 1,188 s on 4 workers.
+- Base settings: capacity_max {2, 8} × busiest-link load {0.6, 0.85}. Gravity σ_log_mass = 1.375 (train split).
+- Mean M by type (S1 / S2 / S3):
+
+  | Setting | S1 | S2 | S3 |
+  |---|---|---|---|
+  | c2_u60 | 0.073 | 0.007 | 0.022 |
+  | c2_u85 | 0.082 | 0.052 | 0.070 |
+  | c8_u60 | 0.071 | 0.160 | 0.031 |
+  | c8_u85 | 0.092 | 0.174 | 0.148 |
+
+- Magnitude bins are tertiles of M per setting; the edges are in `bins.json`. At c8_u85 the large/medium/small counts are S1 36/70/29, S2 33/21/36, S3 33/11/37. At c8_u60, S3 has only 7 regimes in the large bin.
+- Identity controls range from M = −0.037 to 0.009. This is the noise floor; the frozen mean-queue table is sometimes slightly better than myopic queue-aware Dijkstra.
+- Sanity checks: capacity upgrade and uniform latency scaling give M ≈ 0.
+- Natural shifts:
+  - AS-733: M rises with the gap Δ, from 0.04–0.11 at 1 day to about 0.2 at 7 days and 0.44–0.51 at 30–180 days.
+  - GÉANT windows: M = 0 (utilisation < 0.3).
+  - Abilene windows: M ≈ 0 up to 72 h. At 168 h, two of three reference windows land on real traffic surges (load ratio 2.2 and 1.4), so M is about 0.4 there. This reflects those particular windows, not a trend with Δ.
+- Spearman correlation of M with the descriptive measures at c8_u85:
+  - S1: edit fraction 0.35, spectral distance 0.26;
+  - S2: capacity W1 0.33, changed fraction 0.47;
+  - S3: demand TV −0.04, load ratio 0.43.
+- Repair vs drop at c8_u85 (S1): mean M 0.092 with repair vs 0.172 with drop. Dead ends make up 3.9% of the repair variant's episodes. They come from the visited-node mask and count as stale cost.
+
+**Single-regime policies (full run `results/single_regime/20261213T232208Z_seed0/`)**
+- Setup: base setting c8_u85, k = 2, no failures; 3 topologies × 6 methods × 3 seeds = 54 runs. PPO ran 299,008 env steps and DAgger 120,000. Testing is greedy on 500 test-block episodes, with all methods and baselines on identical scenarios (CRN).
+- Runtime: 15,497 s of training in total (199–404 s per run, 4 workers).
+- The meta shows commit `4b07771-dirty` because the run started before the Phase 2 commit. Its `code_hash` 9832209e1f87f08c equals the hash of the committed Phase 2 code (45b1861).
+- P_norm_combined (delivery ratio × paired latency ratio vs queue-aware Dijkstra), mean ± std over 3 seeds:
+
+  | | Abilene | GÉANT | Germany50 |
+  |---|---|---|---|
+  | sage_ppo | 0.978 ± 0.003 | 0.950 ± 0.003 | 0.696 ± 0.033 |
+  | sage_ppo_fdist | 0.978 ± 0.000 | 0.956 ± 0.006 | 0.969 ± 0.002 |
+  | mlp_ppo | 0.803 ± 0.000 | 0.775 ± 0.003 | 0.358 ± 0.023 |
+  | mlp_ppo_fdist | 0.978 ± 0.000 | 0.964 ± 0.000 | 0.982 ± 0.004 |
+  | sage_imitation | 0.984 ± 0.003 | 0.998 ± 0.001 | 0.752 ± 0.020 |
+  | sage_imitation_fdist | 1.000 ± 0.000 | 0.999 ± 0.001 | 0.996 ± 0.002 |
+  | static Dijkstra | 0.992 | 0.998 | 0.956 |
+  | random valid | 0.315 | 0.218 | 0.124 |
+
+- Without the distance-to-destination feature (F-dist), both PPO and imitation fall short on Germany50: 0.70 for PPO and 0.75 for imitation. With k = 2 the destination is invisible from most nodes. Since imitation of the expert fails in the same way, the limit is in the observation, not in PPO. With F-dist every learned policy reaches 0.96–1.00.
+- Static Dijkstra scores 0.96–1.00, so queue awareness adds little on these base regimes. This confirms the Phase 1 capacity-sensitivity finding.
+- Greedy testing makes some seeds identical. For example, the three mlp_ppo seeds on Abilene take the same action in all 500 test episodes, although their weights and training logs differ. The std over seeds is therefore 0 in several cells.
+
+**Deviations from the proposal** (marked `# DEVIATION:` in code or config)
+1. S1 removals keep the graph connected. The achieved fraction is recorded; for example, remove 0.2 gives 0.194–0.205.
+2. M is defined as 1 − (delivery ratio × latency ratio over seeds both policies delivered). Unpaired latency gave negative M through survivor bias.
+3. The frozen table uses mean queues from a 2,000-tick simulation of the old regime. Repair is the main variant and drop is reported as well.
+4. The spectral distance is W1 between normalised-Laplacian eigenvalue distributions, because graph sizes differ.
+5. New links and nodes get empirical or geographic attributes. New-node demand is the mean row and column.
+6. Hotspot and mass reassignment are renormalised to the same total demand, so only the load-level generator changes total load.
+7. Demand scale is absolute per base regime, and feature and reward normalisers are fixed per family. Otherwise shifts would be re-normalised away.
+8. The GraphSAGE layer is edge-aware (messages W[h_j ‖ e_uj]), since plain SAGEConv ignores link attributes.
+9. Imitation is done with DAgger rather than plain behaviour cloning.
+10. The base setting is c8_u85 instead of the proposal's medium load 0.6, because at 0.6 the S3 shifts barely reach the large-M bin.
+11. Test evaluation is greedy.
+12. 3 seeds per configuration. Proposal Part A asks for ≥ 5.
+13. The regime library (`results/**/regimes/`) is gitignored. It can be regenerated from the config and seed.
+
+**Open questions**
+- Base setting and load: is c8_u85 accepted? Note that static Dijkstra is already near-optimal there.
+- Should F-dist be the default for Phase 3? Without it, Germany50 policies are limited by the observation.
+- Greedy vs sampled test evaluation, because greedy collapses the seed variance.
+- Seeds: 3 vs ≥ 5.
+- Abilene natural windows: keep the surge windows or filter them out?
+- Negative M from the noise floor: clip it, or keep it and report it?
+- Commit identity and GitHub remote: still the placeholder identity and no remote.
+- External validation datasets: still not obtained.
