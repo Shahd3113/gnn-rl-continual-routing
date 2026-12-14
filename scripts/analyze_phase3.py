@@ -59,6 +59,8 @@ def ci_str(x) -> str:
 def analyse_e1(ab: pd.DataFrame, out: Path) -> dict:
     sh = ab[ab.regime != "identity"]
     cell = sh.groupby(["method", "shift", "bin"])["p_norm_combined"].agg(["mean", "std", "count"]).reset_index()
+    sh.groupby(["method", "shift", "bin"])["retained"].agg(["mean", "std", "count"]).reset_index().to_csv(
+        out / "e1_retained_by_cell.csv", index=False)
     cell.to_csv(out / "e1_absorption_by_cell.csv", index=False)
     by_topo = sh.groupby(["topology", "method", "shift"])["p_norm_combined"].mean().unstack("shift")
     by_topo.to_csv(out / "e1_absorption_by_topology.csv")
@@ -67,23 +69,30 @@ def analyse_e1(ab: pd.DataFrame, out: Path) -> dict:
 
     # H1: GNN vs neighbour-MLP under S1, with and without F-dist. Unit = (topology, seed):
     # mean over that topology's S1 regimes, so units are independent training runs.
-    unit = sh.groupby(["topology", "seed", "method", "shift"])["p_norm_combined"].mean().unstack("method")
+    # Two absorption measures: the zero-shot P_norm itself (the pre-registered H1 measure),
+    # and the retained fraction = zero-shot P_norm / the same policy's P_norm on its own
+    # unshifted regime, which separates "absorbs the shift" from "is a better policy anyway".
     rows = []
-    for stype in ["S1", "S2", "S3"]:
-        u = unit.xs(stype, level="shift")
-        for fd, (g, m) in {"off": ("sage_ppo", "mlp_ppo"), "on": ("sage_ppo_fdist", "mlp_ppo_fdist")}.items():
-            if g not in u or m not in u:
-                continue
-            d = u[g] - u[m]
-            lo, hi = paired_bootstrap_ci(u[g], u[m])
-            rows.append({"shift": stype, "fdist": fd, "gnn": g, "mlp": m, "n_units": int(d.notna().sum()),
-                         "gap_mean": float(d.mean()), "gap_sd": float(d.std()), "ci_low": lo, "ci_high": hi,
-                         "wilcoxon_p": wilcoxon_p(u[g], u[m])})
+    for measure in ["p_norm_combined", "retained"]:
+        unit = sh.groupby(["topology", "seed", "method", "shift"])[measure].mean().unstack("method")
+        for stype in ["S1", "S2", "S3"]:
+            u = unit.xs(stype, level="shift")
+            for fd, (g, m) in {"off": ("sage_ppo", "mlp_ppo"), "on": ("sage_ppo_fdist", "mlp_ppo_fdist")}.items():
+                if g not in u or m not in u:
+                    continue
+                d = u[g] - u[m]
+                lo, hi = paired_bootstrap_ci(u[g], u[m])
+                rows.append({"measure": measure, "shift": stype, "fdist": fd, "gnn": g, "mlp": m,
+                             "n_units": int(d.notna().sum()), "gap_mean": float(d.mean()), "gap_sd": float(d.std()),
+                             "ci_low": lo, "ci_high": hi, "wilcoxon_p": wilcoxon_p(u[g], u[m])})
     h1 = pd.DataFrame(rows)
     if len(h1):
         h1["holm_p"] = holm(h1["wilcoxon_p"])
     h1.to_csv(out / "e1_h1_gnn_minus_mlp.csv", index=False)
-    s1 = h1[h1["shift"] == "S1"].set_index("fdist") if len(h1) else pd.DataFrame()
+    s1 = (h1[(h1["shift"] == "S1") & (h1["measure"] == "p_norm_combined")].set_index("fdist")
+          if len(h1) else pd.DataFrame())
+    s1r = (h1[(h1["shift"] == "S1") & (h1["measure"] == "retained")].set_index("fdist")
+           if len(h1) else pd.DataFrame())
     if not {"off", "on"} <= set(s1.index):
         return {"H1": "not computable: both encoders with and without F-dist are needed"}
     verdict = ("rejected (CI includes 0 with and without F-dist)"
@@ -112,7 +121,8 @@ def analyse_e1(ab: pd.DataFrame, out: Path) -> dict:
     fig.savefig(out / "fig_e1_absorption.png", dpi=200)
     plt.close(fig)
     return {"H1_rule_verdict": verdict, "H1_gap_shrinks_with_fdist": gap_shrinks,
-            "H1_S1": s1[["gap_mean", "ci_low", "ci_high", "wilcoxon_p", "holm_p"]].to_dict("index")}
+            "H1_S1": s1[["gap_mean", "ci_low", "ci_high", "wilcoxon_p", "holm_p"]].to_dict("index"),
+            "H1_S1_retained": s1r[["gap_mean", "ci_low", "ci_high", "wilcoxon_p", "holm_p"]].to_dict("index")}
 
 
 # ---------------------------------------------------------------------- E2 / E4
