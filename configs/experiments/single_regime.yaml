@@ -1,0 +1,53 @@
+# Phase 2: single-regime policies (proposal §6.1, §8, §14.1).
+# Each policy is trained on the base regime of one training topology and tested on held-out
+# evaluation seeds of the same regime against queue-aware Dijkstra (common random numbers).
+experiment: single_regime
+seeds: [0, 1, 2]
+topologies: [abilene, geant, germany50]
+# Base setting (capacity scale and load). Must be one of the calibrated settings
+# (configs/experiments/shift_calibration.yaml).
+# DEVIATION: the proposal's medium load is 0.6. The Phase 2 calibration
+# (results/shift_calibration/20261213T230140Z_seed0) shows that at busiest-link load 0.6
+# few demand shifts (S3) reach the large-magnitude bin (7 of 81), so S1/S2/S3 cannot be
+# compared within bins. At 0.85 with capacity_max 8 every shift type has >= 11 regimes
+# in every bin, the real Abilene capacity ratio is kept, and the identity-shift noise floor
+# is smallest. Use c8_u60 here to return to the proposal's medium load.
+base_setting: {name: c8_u85, capacity_max: 8, target_max_util: 0.85}
+regime_seed: 0                 # attribute seed of the base regime (the regime, not the learner)
+env:
+  k_hops: 2
+  p_fail: 0.0
+methods:
+  - {name: sage_ppo,             encoder: sage, fdist: false, trainer: ppo}
+  - {name: sage_ppo_fdist,       encoder: sage, fdist: true,  trainer: ppo}
+  - {name: mlp_ppo,              encoder: mlp,  fdist: false, trainer: ppo}
+  - {name: mlp_ppo_fdist,        encoder: mlp,  fdist: true,  trainer: ppo}
+  - {name: sage_imitation,       encoder: sage, fdist: false, trainer: imitation}
+  - {name: sage_imitation_fdist, encoder: sage, fdist: true,  trainer: imitation}
+model: {hidden: 64}            # message-passing layers = k_hops
+ppo:
+  total_steps: 300000
+  num_envs: 16
+  num_steps: 128
+  eval_every_updates: 20
+imitation:
+  iterations: 6
+  steps_per_iteration: 20000
+eval:
+  test_episodes: 500
+  val_episodes: 100
+torch_threads: 1
+workers: 4
+device: auto                   # cuda if available, else cpu
+variants:
+  smoke:
+    seeds: [0]
+    topologies: [abilene]
+    workers: 3
+    methods:
+      - {name: sage_ppo,       encoder: sage, fdist: false, trainer: ppo}
+      - {name: mlp_ppo,        encoder: mlp,  fdist: false, trainer: ppo}
+      - {name: sage_imitation, encoder: sage, fdist: false, trainer: imitation}
+    ppo: {total_steps: 4096, num_envs: 8, num_steps: 128, eval_every_updates: 2}
+    imitation: {iterations: 2, steps_per_iteration: 1000}
+    eval: {test_episodes: 60, val_episodes: 20}

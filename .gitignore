@@ -10,3 +10,4 @@ results/**/tensorboard/
 .ipynb_checkpoints/
 results/**/papers/
 *.zip
+results/**/regimes/

@@ -22,8 +22,8 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
-from few.env.network import (NetworkInstance, alive_arc_mask, arrival_rates, hop_diameter,
-                             shortest_paths)
+from few.env.network import (NetworkInstance, alive_arc_mask, arrival_rates, feature_norms,
+                             hop_diameter, shortest_paths)
 from few.env.queues import ArrivalStream, QueueState, hop_ticks
 
 
@@ -47,6 +47,9 @@ class EnvConfig:
     r_drop: float = -1.0
     invalid_action: str = "raise"             # "raise" | "drop"
     arrival_chunk: int = 256
+    # Fixed normalisers {capacity, latency, degree, hop} (see ``network.feature_norms``).
+    # None: taken from this instance (Phase 1 behaviour). Features are clipped to [0, 1].
+    norms: dict | None = None
 
 
 class RoutingEnv(gym.Env):
@@ -66,11 +69,13 @@ class RoutingEnv(gym.Env):
         self.action_space = spaces.Discrete(self.max_deg)
         self.diameter = hop_diameter(inst)
         self.h_max = min(self.cfg.hmax_factor * self.diameter, self.cfg.hmax_cap)
-        self.cap_max = float(inst.capacity.max())
-        self.lat_max = float(inst.latency.max())
-        # Normaliser for per-hop latency h: a hop behind a full buffer plus one tick of
-        # arrivals at capacity (h is clipped to 1 in the rare case it is exceeded).
-        self.hop_norm = float(((inst.buffer + inst.capacity) // inst.capacity + inst.latency).max())
+        # Normalisers. The per-hop latency normaliser is a hop behind a full buffer plus one
+        # tick of arrivals at capacity (h is clipped to 1 when exceeded).
+        norms = dict(feature_norms(inst))
+        norms.update(self.cfg.norms or {})
+        self.norms = norms
+        self.cap_max, self.lat_max = norms["capacity"], norms["latency"]
+        self.deg_norm, self.hop_norm = norms["degree"], norms["hop"]
         self.queues = QueueState(inst.capacity, inst.buffer)
         self._rates_cache: dict[tuple, tuple[np.ndarray, dict]] = {}
         self._episodes_since_failure = 10 ** 9
@@ -244,15 +249,15 @@ class RoutingEnv(gym.Env):
         if local[self.dst] >= 0:
             x[local[self.dst], 1] = 1.0
         alive_deg = np.bincount(inst.src[self.alive], minlength=inst.n)
-        x[:, 2] = alive_deg[nodes] / max(1, self.max_deg)
+        x[:, 2] = np.minimum(alive_deg[nodes] / max(1.0, self.deg_norm), 1.0)
         occ_sum = np.bincount(inst.src[self.alive], weights=qn_arc[self.alive], minlength=inst.n)
         x[:, 3] = np.where(alive_deg[nodes] > 0, occ_sum[nodes] / np.maximum(alive_deg[nodes], 1), 0.0)
         x[:, 4] = self.queues.mean_util(self.alive)
         if self.cfg.use_distance_feature:
             dd = self._dist_to_dst[nodes]
             x[:, 5] = np.where(np.isfinite(dd), np.minimum(dd / self.h_max, 1.0), 1.0)
-        ef = np.stack([inst.capacity[arcs] / self.cap_max, inst.latency[arcs] / self.lat_max,
-                       qn_arc[arcs]], axis=1).astype(np.float32)
+        ef = np.stack([np.minimum(inst.capacity[arcs] / self.cap_max, 1.0),
+                       np.minimum(inst.latency[arcs] / self.lat_max, 1.0), qn_arc[arcs]], axis=1).astype(np.float32)
         links = np.stack([local[inst.src[arcs]], local[inst.dst[arcs]]], axis=1)
         obs = spaces.GraphInstance(nodes=x, edges=ef, edge_links=links)
         out = inst.out_arcs_of(self.cur)

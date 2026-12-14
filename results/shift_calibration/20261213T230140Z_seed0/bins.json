@@ -1,0 +1,50 @@
+{
+ "c2_u60": {
+  "edges": [
+   0.0,
+   0.024890389638550524
+  ],
+  "n": 306,
+  "labels": [
+   "small: M <= edge0",
+   "medium: edge0 < M <= edge1",
+   "large: M > edge1"
+  ]
+ },
+ "c2_u85": {
+  "edges": [
+   0.00419724375619257,
+   0.060731951036722354
+  ],
+  "n": 306,
+  "labels": [
+   "small: M <= edge0",
+   "medium: edge0 < M <= edge1",
+   "large: M > edge1"
+  ]
+ },
+ "c8_u60": {
+  "edges": [
+   0.0,
+   0.03935593234729673
+  ],
+  "n": 306,
+  "labels": [
+   "small: M <= edge0",
+   "medium: edge0 < M <= edge1",
+   "large: M > edge1"
+  ]
+ },
+ "c8_u85": {
+  "edges": [
+   0.01246280867855671,
+   0.12044129742874507
+  ],
+  "n": 306,
+  "labels": [
+   "small: M <= edge0",
+   "medium: edge0 < M <= edge1",
+   "large: M > edge1"
+  ]
+ }
+}

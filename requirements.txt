@@ -1,4 +1,4 @@
-# Phase 1 runtime dependencies (also declared in pyproject.toml).
+# Runtime dependencies (also declared in pyproject.toml).
 # Versions tested in the development container are given as lower bounds.
 numpy>=1.24
 scipy>=1.10
@@ -6,6 +6,9 @@ networkx>=3.1
 gymnasium>=0.29
 pandas>=2.0
 pyyaml>=6.0
+# Phase 2: policies (PPO is our own code; no Stable-Baselines3)
+torch>=2.2
+torch_geometric>=2.5
 # tests and notebook
 pytest>=7
 matplotlib>=3.7

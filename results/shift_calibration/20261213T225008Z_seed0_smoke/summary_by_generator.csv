@@ -1,0 +1,5 @@
+setting,shift,generator,magnitude_param,mean,std,count
+c8_u60,S1,add_nodes,0.1,0.022964509394572064,,1
+c8_u60,S1,remove_links,0.1,0.24450231481481488,,1
+c8_u60,S2,capacity_redraw,0.5,0.2969613259668509,,1
+c8_u60,S3,hotspot,4.0,0.0,,1

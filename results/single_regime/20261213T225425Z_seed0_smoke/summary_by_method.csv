@@ -1,0 +1,6 @@
+,,policy_p_norm_delivery,policy_p_norm_delivery,policy_p_norm_latency_paired,policy_p_norm_latency_paired,policy_p_norm_combined,policy_p_norm_combined,dijkstra_static_p_norm_combined,dijkstra_static_p_norm_combined,random_valid_p_norm_combined,random_valid_p_norm_combined
+,,mean,std,mean,std,mean,std,mean,std,mean,std
+topology,method,,,,,,,,,,
+abilene,mlp_ppo,0.8666666666666667,,0.7942583732057416,,0.6883572567783094,,1.0015527950310559,,0.31106604866743914,
+abilene,sage_imitation,1.0,,0.9877488514548239,,0.9877488514548239,,1.0015527950310559,,0.31106604866743914,
+abilene,sage_ppo,0.9166666666666666,,0.8708206686930091,,0.7982522796352584,,1.0015527950310559,,0.31106604866743914,
