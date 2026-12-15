@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "geant",
+  "event_id": "geant_e06",
+  "h": 1,
+  "action": "adapt",
+  "seed": 4,
+  "y_G": 0.0006709507026296802,
+  "y_F": -0.003353401559337943,
+  "p_new_before": 0.951743571680169,
+  "p_new_after": 0.9524145223827987,
+  "p_old0_before": 0.9496833216045037,
+  "p_old0_after": 0.9530367231638417,
+  "c": 20480,
+  "train_seconds": 24.0,
+  "seconds": 25.0,
+  "replay_episodes_r0": 2791
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

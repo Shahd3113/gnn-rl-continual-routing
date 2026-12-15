@@ -1,100 +1,80 @@
-# Running Phase 3 on Kaggle
+# Running Phase 4 (FEW) on Kaggle
 
-The ZIP `few-continual-graph-rl-phase3.zip` holds the full repository:
-- `src/`, `scripts/`, `configs/`, `tests/`, `notebooks/` and `docs/`;
-- the processed data in `data/processed/`;
-- every committed result run in `results/`, including:
-  - the Phase 2 single-regime policies (`model.pt`, seeds 0–4), which Phase 3 starts from;
-  - the Phase 2 calibration table, from which Phase 3 rebuilds its regimes;
-  - **all Phase 3 runs** (status below).
+The ZIP `few-continual-graph-rl-phase4.zip` holds the full repository:
+- code, configs, tests, notebooks and docs;
+- the processed data;
+- every committed result run, including:
+  - the Phase 2 single-regime policies (the h = 1 histories);
+  - the Phase 2 calibration table (the source of the events);
+  - the complete Phase 3 sweep (the h = 3 and h = 5 histories are rebuilt from its Q-MIX DFR seed-0 job);
+  - all Phase 4 runs so far (status below).
 
-Nothing has to be downloaded. You do not need the Phase 1 or Phase 2 datasets.
+Nothing has to be downloaded. The Phase 3 instructions are in `KAGGLE_PHASE3.md`.
 
-The Word report and slides are in `docs/report/`. The Mamba assessment is `docs/research/MAMBA_ASSESSMENT.md`.
+## Status of the Phase 4 experiments (at ZIP time)
 
-## Status of the Phase 3 experiments (at ZIP time)
-
-| Experiment | Run folder | Status |
+| Step | Run folder | Status |
 |---|---|---|
-| E0 simulator validation | `results/e0_validation/20261212T215006Z_seed0` (Phase 1) | complete |
-| Pilot (Germany50, FT, seed 0) | `results/continual/20261214T135855Z_seed0_pilot` | complete |
-| E1 zero-shot absorption (5 policies × 5 seeds × 3 topologies) | `results/absorption/20261214T143509Z_seed0` | complete |
-| E2 + E4 continual sweep: 6 sequences × 3 methods × 5 seeds on 1–3 topologies = **225 jobs** | `results/continual/20261214T144744Z_seed0` | **complete, 225/225** (`status.csv` lists every job) |
-| Analysis (H1, H2, method comparisons, Gate A, figures) | `results/analysis_phase3/20261214T205318Z_seed0` | complete |
-
-**Pending: nothing.** The sweep ran from the code of commit 5038ddc: its `meta.json` code hash `7ce48c621084ad02` equals that commit's source hash. It took 20.1 CPU-hours in total, 6.1 h wall-clock on 4 cores.
-
-Check the status yourself at any time; the script only reads files:
-
-```bash
-python scripts/sweep_status.py results/continual/20261214T144744Z_seed0
-```
-
-A job counts as finished when its `runs/<sequence>/<family>/<method>/seed<k>/summary.json` exists. `run_continual.py --resume` uses the same test to skip jobs, so a resume never repeats a finished job. A job that was cut off mid-run writes nothing, so it is simply run again from its start. Every job is seeded: re-running one gives the same accuracy matrix (checked here on a smoke job).
+| Smoke (abilene, h ∈ {1,3}, 2 seeds) | `results/fews_events/20261215T002123Z_seed0_smoke` | complete |
+| Label-reliability pilot (§7.1): GÉANT, 20 events, h = 1, 6 seeds, adapt + retrain, 240 label jobs | `results/fews_events/20261215T002417Z_seed0_pilot` | complete (1.45 h on 4 cores) |
+| Reliability analysis + stop rule | `results/fews_reliability/20261215T015137Z_seed0_pilot` | complete: y_G reliable, **y_F triggers the stop rule** |
+| Event dataset: 115 events × h ∈ {1,3,5} × 3 seeds; adapt at every h, retrain at h = 1; 1,380 label jobs | — | **pending.** Decide on the y_F stop rule first (`docs/IMPLEMENTATION_LOG.md`, Phase 4, open question 1). About 7 h on 4 cores. |
+| E5 + Gate B | — | **pending** (needs the event dataset) |
 
 ## Steps
 
-1. **Upload the ZIP as a Kaggle dataset.** Kaggle → *Datasets* → *New Dataset* → drag in `few-continual-graph-rl-phase3.zip` → name it (for example `few-phase3`) → *Create*. Keep it private.
-2. **Import the notebook.** Kaggle → *Code* → *New Notebook* → *File* → *Import Notebook* → `notebooks/phase3_continual.ipynb` from the unpacked ZIP.
-3. **Attach the dataset.** Right panel → *Input* → *Add Input* → `few-phase3`.
-4. **Turn on Internet** (*Settings* → *Internet on*). It is needed only for `pip install torch_geometric`.
-5. **Accelerator: None (CPU).** The code runs on CPU, and a GPU does not speed up these small graphs.
-6. **First run: `SMOKE = True`** (about 5 min plus 2–3 min of tests). This checks the environment.
-7. **Then set the first code cell for full mode:**
+1. **Upload the ZIP as a private Kaggle dataset**, for example named `few-phase4`.
+2. **Import** `notebooks/phase4_fews.ipynb`, **attach** the dataset and **turn Internet on** (needed for `pip install torch_geometric`). Accelerator: none (CPU).
+3. **First run: `SMOKE = True`.** It takes about 5 minutes, plus about 2 minutes of tests (75 should pass). It runs the whole chain at tiny sizes: events, features, labels, reliability and E5.
+4. **Full mode:**
    ```python
    SMOKE = False
-   RUN_ABSORPTION = False      # E1 is complete; True would recompute it (~30 min)
-   RUN_CONTINUAL = True
-   CONTINUAL_RESUME = 'results/continual/20261214T144744Z_seed0'
+   RUN_PILOT = False        # the pilot is complete in the ZIP; True re-runs it (~1.5 h)
+   RUN_EVENTS = True
+   EVENTS_RESUME = None     # None = start the event dataset in a new run folder
    PREVIOUS_RUN = None
    ```
-   - The notebook prints the sweep status and writes `status_before_resume.csv`.
-   - With the shipped (complete) sweep it prints `sweep already complete: nothing to run`, then runs the analysis on all 225 jobs.
-   - If jobs are pending (for example you deleted some to re-run them), it runs only those, then writes `summary.csv` and the analysis.
-8. **Run all.** For long runs use *Save Version* → *Save & Run All (Commit)*, so that the outputs are kept when the session ends.
-
-### If a Kaggle session stops in the middle of a resume
-
-1. Open the stopped version's *Output* and create a dataset from it (*Output* → *New Dataset*), or download `few-continual-graph-rl/results/continual/20261214T144744Z_seed0` and upload it as a dataset.
-2. Attach that dataset as a second input.
-3. Set `PREVIOUS_RUN` to the path of the copied run folder, i.e. the folder that holds `config.yaml`. For example: `PREVIOUS_RUN = '/kaggle/input/<your-output-dataset>/20261214T144744Z_seed0'`.
-4. Run all again. Files the earlier session finished are copied in (existing files are never overwritten), the status is printed, and only the remaining jobs run.
-
-### A completely fresh sweep instead
-
-Set `CONTINUAL_RESUME = None`. The notebook then starts a new run directory with all 225 jobs, about 6 h on 4 cores. You can split it over two sessions with `CONTINUAL_PART = 'A'` (Q-S1, Q-S2, Q-S3) and `'B'` (Q-MIX, Q-NAT-D, Q-NAT-T, including the AS-733 pre-training). The analysis merges the newest runs that together cover all sequences.
+   - The event dataset takes about 7 h on 4 cores, longer than one interactive session. Use *Save Version* → *Save & Run All (Commit)*.
+   - The run is resumable at every step:
+     - histories, events and features are skipped when their files exist;
+     - a label job is skipped when its `summary.json` exists.
+5. **If the session stops:**
+   1. Make a dataset from the version's output.
+   2. Attach it.
+   3. Set `EVENTS_RESUME` to the run folder inside the working copy, for example `'results/fews_events/<run_id>'`.
+   4. Set `PREVIOUS_RUN` to the copied folder in the attached output, for example `'/kaggle/input/<your-output-dataset>/<run_id>'`.
+   5. Run all. Finished files are copied in (never overwritten) and only the rest is run.
 
 ## What happens
 
-- `pytest -q` should report `63 passed`.
-- `scripts/eval_absorption.py` writes `results/absorption/<run_id>/`: `regimes.csv`, `absorption.csv` (one row per policy × regime) and `summary_by_cell.csv`.
-- `scripts/run_continual.py` writes `results/continual/<run_id>/`:
-  - `sequences/`: the stage regimes, their M, and the Dijkstra reference episodes;
-  - `runs/<sequence>/<family>/<method>/seed<k>/`: `A.csv`, `train_log.csv`, `curves.csv`, `dfr_log.csv`, `replay_counts.csv`, `summary.json` and the final `model.pt`;
-  - `summary.csv` for the whole run, written when every job is done.
-- `scripts/sweep_status.py <run>` lists finished and pending jobs.
-- `scripts/analyze_phase3.py` writes `results/analysis_phase3/<run_id>/`: all tables, `report.json` (H1, H2, method comparisons, Gate A) and the figures.
-
-## Saving the outputs
-
-```python
-!cd /kaggle/working && zip -qr phase3_outputs.zip few-continual-graph-rl/results/absorption few-continual-graph-rl/results/continual few-continual-graph-rl/results/analysis_phase3
-```
+- `scripts/run_fews_events.py` writes `results/fews_events/<run_id>/`:
+  - `histories/<family>/`: `history.json`, `h{h}/model.pt`, `A_rebuilt.csv`;
+  - `events/<family>/<event_id>/`: the regime and its Dijkstra references;
+  - `features/<family>/<event_id>_h{h}.json`;
+  - `labels/<family>/<event_id>/h{h}/<action>/seed{s}/`: `summary.json`, `train_log.csv`, `dfr_log.csv`;
+  - `events.csv`, `features.csv` and `labels.csv` at the end.
+- `scripts/analyze_fews_reliability.py --events <run>` writes `results/fews_reliability/<run_id>/`: `reliability.csv`, `all_splits.csv`, `icc.csv`, `report.json` (stop-rule verdict) and the figure.
+- `scripts/analyze_fews_e5.py --events <run> --reliability <rel run>` writes `results/fews_e5/<run_id>/`: `scores.csv`, `h5_comparisons.csv`, `tier_comparison.csv`, `decisions.csv`, `shap*.csv`, `oof/`, `gate_b.json` and the figures.
 
 ## Without the notebook
 
 ```bash
-pip install -e . torch_geometric
+pip install -e ".[fews]" torch_geometric
 pytest -q
-python scripts/sweep_status.py results/continual/20261214T144744Z_seed0
-python scripts/run_continual.py --resume results/continual/20261214T144744Z_seed0
-python scripts/analyze_phase3.py --absorption results/absorption/20261214T143509Z_seed0 --continual results/continual/20261214T144744Z_seed0
+python scripts/run_fews_events.py --variant smoke
+python scripts/run_fews_events.py                 # full event dataset (~7 h, 4 cores)
+python scripts/run_fews_events.py --resume results/fews_events/<run_id>
+python scripts/analyze_fews_reliability.py --events results/fews_events/20261215T002417Z_seed0_pilot
+python scripts/analyze_fews_e5.py --events results/fews_events/<run_id> --reliability results/fews_reliability/20261215T015137Z_seed0_pilot
 ```
 
-Smoke versions: `python scripts/eval_absorption.py --variant smoke`, `python scripts/run_continual.py --variant smoke`, `python scripts/analyze_phase3.py --smoke`.
+## Saving the outputs
 
-## Troubleshooting
+```python
+!cd /kaggle/working && zip -qr phase4_outputs.zip few-continual-graph-rl/results/fews_events few-continual-graph-rl/results/fews_reliability few-continual-graph-rl/results/fews_e5
+```
 
-- `Phase 3 repository not found`: the Phase 3 dataset is not attached. The notebook looks for `src/few/continual/runner.py`.
-- `no single-regime model for ...`: the ZIP's `results/single_regime/` folders are missing. They hold the stage-0 policies.
-- Small numeric differences from our runs: PyTorch kernels differ between versions and CPUs. Regimes, magnitudes and Dijkstra references are NumPy-only and exactly reproducible. If you re-run jobs on Kaggle, the new rows are not bit-identical to ours. Record that next to the results; do not mix the two silently.
+## Notes
+
+- PyTorch kernels differ between versions and CPUs, so labels re-run on Kaggle are not bit-identical to ours. Record where each run was made; do not mix them silently.
+- Germany50 has no natural traffic-matrix events, so the temporal protocol uses Abilene and GÉANT.

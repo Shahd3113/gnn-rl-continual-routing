@@ -17,6 +17,7 @@ EVAL_SEED_OFFSET = 10_000_000
 TEST_BLOCK = 0          # final test evaluation of policies
 CALIBRATION_BLOCK = 1   # shift-magnitude calibration (Phase 2)
 VALIDATION_BLOCK = 2    # validation curves during training (model selection, adaptation speed)
+FEATURE_BLOCK = 3       # FEW pre-update features (Phase 4); disjoint from the label (test) seeds
 
 
 def eval_seeds(n: int, block: int = 0) -> list[int]:

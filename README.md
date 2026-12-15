@@ -46,4 +46,4 @@ python scripts/analyze_phase3.py --smoke              # tables, statistics (H1, 
 Drop `--variant smoke` / `--smoke` for the full configs (`configs/experiments/absorption.yaml`, `continual.yaml`).
 The notebook `notebooks/phase3_continual.ipynb` runs the same steps. The course report and slides are in `docs/report/`.
 
-**Kaggle step-by-step instructions (Phase 3): [`KAGGLE.md`](KAGGLE.md).**
+**Kaggle step-by-step instructions: Phase 4 [`KAGGLE.md`](KAGGLE.md); Phase 3 [`KAGGLE_PHASE3.md`](KAGGLE_PHASE3.md).**

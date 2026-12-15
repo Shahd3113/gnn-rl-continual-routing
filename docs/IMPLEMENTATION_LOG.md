@@ -234,3 +234,79 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 - Commit identity and remote (still the placeholder identity, no remote).
 
 **Also added (no pipeline change):** `docs/research/MAMBA_ASSESSMENT.md`, a literature-based assessment of whether and where Mamba could contribute. Nothing was implemented.
+
+### 2026-12-15 — Phase 4: FEW label reliability, event dataset, E5 predictor (proposal §14.1, weeks 9–11)
+
+**Gate A decision.** The Phase 3 Gate A criteria indicated the §14.2 pivot. The researcher chose to go on to Phase 4 as planned. That decision is recorded here as theirs.
+
+**Built**
+- `src/few/early_warning/`:
+  - `events.py`: shift events, meaning a policy with history h meeting a new regime R_new. Events are drawn from the calibration library (S1/S2/S3 × small/medium/large, distinct regimes, balanced over generators) plus natural traffic-matrix windows spread in time.
+  - `actions.py`: the adapt and retrain actions (DFR replay on a copy of the policy) and the labels y_G, y_F and c.
+  - `features.py`: pre-update FEW features measured on the old policy only, in their own seed block (`FEATURE_BLOCK = 3`):
+    - descriptors (d_);
+    - zero-shot behaviour (b_);
+    - representation (r_);
+    - gradient (g_);
+    - value (v_);
+    - a separate cheap-probe tier (p_, 5 PPO steps on a copy).
+  - `reliability.py`: split-seed ρ_rel, Spearman–Brown, ceiling √ρ_rel, H4 threshold min(0.6, 0.75√ρ_rel), stop rule ρ_rel < 0.4, all-splits range, ICC(1,k).
+  - `predictor.py`: E5 itself.
+    - Models: ridge and LightGBM, plus a mean baseline.
+    - Feature sets: the FEW tiers; baselines (zero-shot only, descriptors only, M only, mean); H5 nested sets.
+    - Protocols: leave-one-topology-out (main), leave-one-shift-type-out, temporal (natural events), history transfer (h = 1 → h > 1).
+    - Out-of-fold intervals from inner-fold residuals, paired bootstrap, oracle-action accuracy and regret over (λ_F, λ_c), SHAP.
+- Scripts:
+  - `scripts/run_fews_events.py`: histories → events → features → labels. Resumable (`--resume`) and `--stop-after`.
+  - `scripts/analyze_fews_reliability.py`.
+  - `scripts/analyze_fews_e5.py`: writes scores, H5 comparisons (Holm), the tier comparison, decisions, SHAP, `gate_b.json` and figures.
+- Config `configs/experiments/fews_events.yaml` with `smoke` and `pilot` variants.
+- Two small hooks with no effect on results:
+  - `run_sequence(..., on_stage_end=...)` in the continual runner. It saves the h = 3 and h = 5 policies. Re-running Q-MIX DFR seed 0 reproduces the Phase 3 accuracy matrix (max difference 1.1e-16, checked in smoke).
+  - `FEATURE_BLOCK` in the harness.
+- Notebook `notebooks/phase4_fews.ipynb`; `tests/test_early_warning.py` (12 tests). Tests: 75 passed.
+
+**Runs**
+- Smoke: `results/fews_events/20261215T002123Z_seed0_smoke` (end to end in about 1.3 min).
+- Label-reliability pilot (§7.1): `results/fews_events/20261215T002417Z_seed0_pilot`.
+  - GÉANT; 20 events (17 controlled; 3 natural; S3-medium has only 1 distinct regime); h = 1; 6 seeds; adapt and retrain.
+  - 240 label jobs; 5,235 s wall-clock on 4 cores.
+  - Code hash `cb3bbb0101707bad` (uncommitted Phase 4 code on top of 192f1d0).
+- Reliability: `results/fews_reliability/20261215T015137Z_seed0_pilot`. Seeds {0,1,2} vs {3,4,5}, 20 events.
+
+  | action | label | ρ_rel [95% CI] | all-splits mean (range) | ceiling √ρ_rel | H4 threshold | stop rule |
+  |---|---|---|---|---|---|---|
+  | adapt | y_G | 0.850 [0.612, 0.960] | 0.810 (0.669–0.931) | 0.922 | 0.600 | not triggered |
+  | adapt | y_F | 0.328 [−0.109, 0.696] | 0.281 (0.140–0.498) | 0.573 | 0.429 | **triggered** |
+  | retrain | y_G | 0.767 [0.383, 0.958] | 0.725 (0.609–0.803) | 0.876 | 0.600 | not triggered |
+  | retrain | y_F | 0.195 [−0.336, 0.637] | 0.178 (−0.005–0.353) | 0.442 | 0.332 | **triggered** |
+
+  - y_F is small: its SD between events is 0.002 (adapt) and 0.005 (retrain), no larger than the within-event SD across seeds (0.003 and 0.007). ICC(1,3) for adapt y_F is negative.
+  - At h = 1 the only old regime is the base. This fits Phase 3, where forgetting under one adaptation stage was small.
+- **Full event dataset: not run yet.** Config: 115 events (abilene 40, geant 40, germany50 35); h ∈ {1, 3, 5}; 3 seeds; adapt at every h, retrain at h = 1. Estimate from the pilot timings (adapt ~30 s, retrain ~150 s per job): about 7 h on 4 cores. The y_F stop-rule decision has to come first (open question 1).
+- **E5 / Gate B: not run yet.** It needs the event dataset. The pipeline was checked end to end on a synthetic three-topology dataset (`tests/test_early_warning.py`); those numbers are test fixtures only and were not kept as results.
+
+**Deviations** (each marked `# DEVIATION` in the code)
+- History h = number of regimes the policy has been trained on:
+  - h = 1 is the Phase 2 policy;
+  - h = 3 and h = 5 are the Q-MIX DFR seed-0 policy after stages 2 and 4. Histories therefore come from one training seed per topology.
+- Action budgets are rounded to whole PPO updates: adapt 20,480 steps (10 updates), retrain 100,352 steps (49 updates).
+- "CKA" between old and new states is implemented as covariance alignment of the policy's own embeddings. Linear CKA needs paired inputs, and the old and new states differ.
+- Cut order §12, step 1: retrain labels only at h = 1.
+- Germany50 has no natural traffic-matrix events.
+- The pilot topology is GÉANT, chosen because it has both controlled and natural events.
+- The held-out Topology Zoo test is deferred; LOTO over the three topologies is the main protocol.
+- The shift type is not used as a feature: it is the grouping variable of one protocol.
+- The probe tier (p_) is reported separately from the zero-update tier.
+
+**Open questions**
+1. **y_F stop rule (§7.1).** Choose one before the full event dataset is run:
+   - (a) more label seeds, e.g. 6 instead of 3, which doubles the label cost to about 14 h;
+   - (b) longer adapt actions;
+   - (c) evaluate forgetting at h ∈ {3, 5} only, where there are more old regimes to forget;
+   - (d) keep y_G as the primary label and report y_F as exploratory, with its measured ceiling.
+   
+   No option was applied. The shipped config is unchanged.
+2. Where to run the ~7 h event dataset (here or on Kaggle via the resumable notebook).
+3. The held-out Topology Zoo evaluation (deferred).
+4. The Gate A pivot remains open as a research framing question.

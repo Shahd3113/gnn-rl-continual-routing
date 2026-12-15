@@ -99,8 +99,12 @@ class _Evaluator:
 
 
 def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run_seed: int, env_cfg: EnvConfig,
-                 refs: dict, m_pairs: pd.DataFrame | None, device="cpu", log=print) -> dict:
-    """Train ``model`` through stages 1..K of ``seq`` with ``cfg.method``; return logs and metrics."""
+                 refs: dict, m_pairs: pd.DataFrame | None, device="cpu", log=print, on_stage_end=None) -> dict:
+    """Train ``model`` through stages 1..K of ``seq`` with ``cfg.method``; return logs and metrics.
+
+    ``on_stage_end(j, model)`` (optional) is called after stage j is trained and tested; Phase 4
+    uses it to save intermediate policies. It must not touch any random state.
+    """
     if cfg.method not in METHODS:
         raise ValueError(cfg.method)
     set_seeds(run_seed)
@@ -187,6 +191,8 @@ def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run
             for k, c in slot.counts.items():
                 replay_counts.append({"stage": j, "regime": k, "episodes": c})
         test_all(j)
+        if on_stage_end is not None:
+            on_stage_end(j, model)
         if memory is not None:
             for k in range(cfg.scenarios_per_stage):
                 memory.add(j, scenario_seed(run_seed, j, k))
