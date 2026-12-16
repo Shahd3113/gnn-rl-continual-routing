@@ -38,12 +38,24 @@ Nothing has to be downloaded. The Phase 3 instructions are in `KAGGLE_PHASE3.md`
    - The run is resumable at every step:
      - histories, events and features are skipped when their files exist;
      - a label job is skipped when its `summary.json` exists.
-5. **If the session stops:**
-   1. Make a dataset from the version's output.
-   2. Attach it.
-   3. Set `EVENTS_RESUME` to the run folder inside the working copy, for example `'results/fews_events/<run_id>'`.
-   4. Set `PREVIOUS_RUN` to the copied folder in the attached output, for example `'/kaggle/input/<your-output-dataset>/<run_id>'`.
-   5. Run all. Finished files are copied in (never overwritten) and only the rest is run.
+5. **If the session stops (for example at Kaggle's 12 h limit):** nothing finished is lost. Every finished step and label job is a file in the output.
+   1. Open the stopped version → *Output* → *New Dataset* (or *Add to dataset*) to turn its output into a dataset.
+   2. In the notebook, *Add Input* → that output dataset. Keep the Phase 4 ZIP dataset attached as well.
+   3. In the first code cell set:
+      ```python
+      SMOKE = False
+      RUN_PILOT = False
+      RUN_EVENTS = True
+      PREVIOUS_RUN = 'auto'    # finds the stopped run folder under /kaggle/input
+      EVENTS_RESUME = None     # derived from PREVIOUS_RUN
+      ```
+   4. *Save Version* → *Save & Run All (Commit)*. The notebook:
+      - copies the finished files in (it never overwrites);
+      - prints how many histories, features and label jobs are done, with a rough time left computed from the finished jobs' own timings;
+      - runs only the rest, printing one line per finished label job.
+   5. If that session also hits 12 h, repeat with its output.
+
+   Use the notebook from the Phase 4 follow-up (commit after ef39cb7): its resume copies the run's `config.yaml`. The first version skipped that file for a run created on Kaggle, so it could not resume that run.
 
 ## What happens
 

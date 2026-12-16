@@ -310,3 +310,12 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 2. Where to run the ~7 h event dataset (here or on Kaggle via the resumable notebook).
 3. The held-out Topology Zoo evaluation (deferred).
 4. The Gate A pivot remains open as a research framing question.
+
+**2026-12-16 follow-up (notebook only; no change to the experiment code).**
+- The first full event-dataset session on Kaggle was stopped at the 12 h limit. The pre-run estimate of 7–8 h was too low for Kaggle.
+- Fixes to `notebooks/phase4_fews.ipynb`:
+  - Its resume copied an earlier session's files but skipped the run folder's top-level files. For a run created on Kaggle (not shipped in the ZIP) this left out `config.yaml`, so the resume could not start. It now copies `config.yaml`, `meta.json` and `events.csv`.
+  - `PREVIOUS_RUN = 'auto'` finds the stopped run under `/kaggle/input`.
+  - A progress table, with a time-left estimate from the finished jobs' own timings, is printed before and after the run.
+  - Command output is streamed line by line, so the log shows progress. Before, it was printed only when the command ended, and nothing was printed when Kaggle stopped the session.
+- Tested in a Kaggle-like layout on a deliberately interrupted run: 48 of 60 jobs done; only the 12 missing jobs ran; every cell finished.
