@@ -1,90 +1,113 @@
-# Running Phase 4 (FEW) on Kaggle
+# Running Phase 4 (FEW) on Kaggle: step-by-step guide
 
-The ZIP `few-continual-graph-rl-phase4.zip` holds the full repository:
-- code, configs, tests, notebooks and docs;
-- the processed data;
-- every committed result run, including:
-  - the Phase 2 single-regime policies (the h = 1 histories);
-  - the Phase 2 calibration table (the source of the events);
-  - the complete Phase 3 sweep (the h = 3 and h = 5 histories are rebuilt from its Q-MIX DFR seed-0 job);
-  - all Phase 4 runs so far (status below).
+You need two files:
+- `few-continual-graph-rl-phase4.zip`: the input dataset (code, data and all earlier results);
+- `phase4_fews.ipynb`: the notebook you run.
 
-Nothing has to be downloaded. The Phase 3 instructions are in `KAGGLE_PHASE3.md`.
+Nothing else has to be downloaded. The Phase 3 guide is `KAGGLE_PHASE3.md`.
 
-## Status of the Phase 4 experiments (at ZIP time)
+## What is already done (in the ZIP)
 
 | Step | Run folder | Status |
 |---|---|---|
-| Smoke (abilene, h ∈ {1,3}, 2 seeds) | `results/fews_events/20261215T002123Z_seed0_smoke` | complete |
-| Label-reliability pilot (§7.1): GÉANT, 20 events, h = 1, 6 seeds, adapt + retrain, 240 label jobs | `results/fews_events/20261215T002417Z_seed0_pilot` | complete (1.45 h on 4 cores) |
-| Reliability analysis + stop rule | `results/fews_reliability/20261215T015137Z_seed0_pilot` | complete: y_G reliable, **y_F triggers the stop rule** |
-| Event dataset: 115 events × h ∈ {1,3,5} × 3 seeds; adapt at every h, retrain at h = 1; 1,380 label jobs | — | **pending.** Decide on the y_F stop rule first (`docs/IMPLEMENTATION_LOG.md`, Phase 4, open question 1). About 7 h on 4 cores. |
-| E5 + Gate B | — | **pending** (needs the event dataset) |
+| Label-reliability pilot (GÉANT, 20 events, 6 seeds, 240 label jobs) | `results/fews_events/20261215T002417Z_seed0_pilot` | complete |
+| Reliability analysis + stop rule | `results/fews_reliability/20261215T015137Z_seed0_pilot` | complete: y_G reliable, **y_F triggers the stop rule** (open decision, `docs/IMPLEMENTATION_LOG.md`) |
+| **Event dataset:** 115 events × h ∈ {1,3,5} × 3 seeds; adapt at every h, retrain at h = 1; 345 feature jobs + 1,380 label jobs | — | **to run** (below) |
+| **E5 + Gate B** | — | runs automatically when the event dataset is complete |
 
-## Steps
+## Why it takes several sessions, and how the notebook handles it
 
-1. **Upload the ZIP as a private Kaggle dataset**, for example named `few-phase4`.
-2. **Import** `notebooks/phase4_fews.ipynb`, **attach** the dataset and **turn Internet on** (needed for `pip install torch_geometric`). Accelerator: none (CPU).
-3. **First run: `SMOKE = True`.** It takes about 5 minutes, plus about 2 minutes of tests (75 should pass). It runs the whole chain at tiny sizes: events, features, labels, reliability and E5.
-4. **Full mode:**
+The event dataset needs more than one 12 h Kaggle session. Your first try showed two problems; both are handled now.
+
+1. **Files saved in `/kaggle/working` were lost.** Kaggle keeps only a limited number of output files (reported: about 500), and the repository has thousands. So the run folders were saved empty.
+   - Now the code runs from `/tmp`.
+   - The event run is saved as **one** file, `fews_checkpoint.zip`, in `/kaggle/working`: every 30 minutes and at the end of each session.
+   - At the very end, the results go into `phase4_results.zip`.
+2. **A version stopped by Kaggle at 12 h cannot be attached as *Notebook output*.** Kaggle then attaches an older version instead.
+   - Now the notebook stops the run itself after `SESSION_HOURS = 11.3`. It saves the checkpoint, skips E5, and the version **ends normally**.
+
+Each session prints its progress: one line per 10 events or features and one line per label job. Before resuming, it also prints a table of finished jobs with a rough time left.
+
+## Session 1: start
+
+1. **Upload the dataset.** Kaggle → *Datasets* → *New Dataset* → upload `few-continual-graph-rl-phase4.zip` → name it, e.g. `few-phase4` → private → *Create*. Kaggle unzips it; that is fine.
+2. **Create the notebook.** Kaggle → *Code* → *New Notebook* → *File* → *Import Notebook* → `phase4_fews.ipynb`.
+3. **Settings** (right panel):
+   - *Add Input* → `few-phase4`. Attach nothing else.
+   - *Internet*: on (needed for `pip install torch_geometric`).
+   - *Accelerator*: none (CPU).
+4. **Optional, about 5 min:** leave `SMOKE = True` and click *Run All* once, to check the environment (75 tests should pass).
+5. **Set the first code cell:**
    ```python
    SMOKE = False
-   RUN_PILOT = False        # the pilot is complete in the ZIP; True re-runs it (~1.5 h)
+   RUN_PILOT = False        # the pilot is complete in the ZIP
    RUN_EVENTS = True
-   EVENTS_RESUME = None     # None = start the event dataset in a new run folder
-   PREVIOUS_RUN = None
+   PREVIOUS_RUN = None      # session 1: start a new event run
+   EVENTS_RESUME = None
+   SESSION_HOURS = 11.3
    ```
-   - The event dataset takes about 7 h on 4 cores, longer than one interactive session. Use *Save Version* → *Save & Run All (Commit)*.
-   - The run is resumable at every step:
-     - histories, events and features are skipped when their files exist;
-     - a label job is skipped when its `summary.json` exists.
-5. **Sessions longer than 12 h.** The notebook stops the event run by itself after `SESSION_HOURS = 11.3` hours, before Kaggle's limit.
-   - Finished jobs are kept, E5 is skipped, and the version **ends normally**.
-   - This matters because *Add Input* → *Notebook output* attaches the output of the notebook's newest version that ended normally. A version stopped by Kaggle at 12 h is skipped, and an older one is attached instead.
+6. *Save Version* → *Save & Run All (Commit)*. You can close the browser.
+7. **When the version ends** (normally after about 11.5 h), open it → *Output*. It should list `fews_checkpoint.zip` (a few MB) and `phase4_results.zip`. The log ends with `EVENT DATASET NOT COMPLETE YET` if more sessions are needed.
 
-   **To continue after such a session:**
-   1. *Add Input* → *Your Work* → *Notebooks* → this notebook. This attaches the output of the session that just ended.
-   2. Keep the Phase 4 ZIP dataset attached.
-   3. Set `SMOKE = False`, `RUN_PILOT = False`, `RUN_EVENTS = True`, `PREVIOUS_RUN = 'auto'`, `EVENTS_RESUME = None`.
-   4. **Check first (seconds):** run only the first three cells. The third lists every event run in the inputs with its number of finished label jobs. Your run (`<YYYYMMDDTHHMMSSZ>_seed0`, no `_smoke` or `_pilot`) must be listed. If no full run is attached, the cell stops at once and prints what is attached.
-   5. *Save Version* → *Save & Run All (Commit)*. Finished files are copied in (never overwritten), a progress table with a rough time left is printed, and only the remaining jobs run. E5 runs automatically in the session that finishes the dataset.
+## Session 2, 3, …: continue
 
-   **A version that Kaggle already stopped at 12 h** (before this time budget existed) cannot be attached as *Notebook output*. Get its files by hand:
-   1. Open the notebook → choose that version → *Output*.
-   2. Download `few-continual-graph-rl/results/fews_events/<run_id>`, or *Download All*.
-   3. *Datasets* → *New Dataset* → upload it (a folder or a zip both work) → attach it.
-   4. Then follow steps 2–5 above.
+1. Open the same notebook → *Edit*.
+2. *Add Input* → *Your Work* → *Notebooks* → this notebook. That attaches the output of the version that just ended, including `fews_checkpoint.zip`. Keep `few-phase4` attached.
+3. Set in the first cell:
+   ```python
+   PREVIOUS_RUN = 'auto'
+   ```
+   Leave the other settings as in session 1.
+4. **Check (about 1 minute):** run only the first three cells. The third prints something like:
+   ```
+   event runs found under /kaggle/input:
+     20261218T0930xxZ_seed0     212 finished label jobs   (zip: /kaggle/input/.../fews_checkpoint.zip)
+   resuming from: /tmp/previous_runs/20261218T0930xxZ_seed0
+   ```
+   - In session 2, "0 finished label jobs" is normal if session 1 only got through histories, events and features.
+   - If no line without `_smoke` or `_pilot` appears, the cell stops and lists what is attached. Send me that output.
+5. *Save Version* → *Save & Run All (Commit)*.
+6. Repeat until a session's log shows `labels.csv` written and E5 results. That session's output has `phase4_results.zip` with the event dataset, the reliability run and E5.
 
-## What happens
+**If a version is stopped by Kaggle anyway** (for example after a crash), its `fews_checkpoint.zip` is at most 30 minutes old:
+1. Download it from the version's *Output*.
+2. Upload it as a new dataset and attach it instead of the notebook output.
 
-- `scripts/run_fews_events.py` writes `results/fews_events/<run_id>/`:
-  - `histories/<family>/`: `history.json`, `h{h}/model.pt`, `A_rebuilt.csv`;
-  - `events/<family>/<event_id>/`: the regime and its Dijkstra references;
-  - `features/<family>/<event_id>_h{h}.json`;
-  - `labels/<family>/<event_id>/h{h}/<action>/seed{s}/`: `summary.json`, `train_log.csv`, `dfr_log.csv`;
-  - `events.csv`, `features.csv` and `labels.csv` at the end.
-- `scripts/analyze_fews_reliability.py --events <run>` writes `results/fews_reliability/<run_id>/`: `reliability.csv`, `all_splits.csv`, `icc.csv`, `report.json` (stop-rule verdict) and the figure.
-- `scripts/analyze_fews_e5.py --events <run> --reliability <rel run>` writes `results/fews_e5/<run_id>/`: `scores.csv`, `h5_comparisons.csv`, `tier_comparison.csv`, `decisions.csv`, `shap*.csv`, `oof/`, `gate_b.json` and the figures.
+`PREVIOUS_RUN = 'auto'` finds it there too.
+
+## Expected time
+
+| Step | Time on 4 cores |
+|---|---|
+| Histories (rebuild h = 3, 5) | about 4 min |
+| Events | about 1 min |
+| Features (345 jobs) | about 30–40 min |
+| Label jobs (1,380) | the bulk of the time |
+
+- Measured here: an adapt job took about 30 s and a retrain job about 150 s.
+- Kaggle's first session ran 11.8 h without finishing, so plan for **2–3 sessions**.
+- From session 2 on, the progress table gives a time left computed from your own finished jobs.
+
+## What the outputs contain
+
+- `fews_checkpoint.zip`: the whole event run folder `results/fews_events/<run_id>/`:
+  - `histories/`, `events/`, `features/`;
+  - `labels/<family>/<event_id>/h{h}/<action>/seed{s}/summary.json`;
+  - at the end, `labels.csv` and `features.csv`.
+- `phase4_results.zip`: the reliability run, the E5 run (`results/fews_e5/<run_id>/`: `scores.csv`, `h5_comparisons.csv`, `decisions.csv`, `gate_b.json`, figures…) and, when complete, the event dataset.
+- Send me `phase4_results.zip` from the final session for the Phase 4 report.
 
 ## Without the notebook
 
 ```bash
 pip install -e ".[fews]" torch_geometric
 pytest -q
-python scripts/run_fews_events.py --variant smoke
-python scripts/run_fews_events.py                 # full event dataset (~7 h, 4 cores)
+python scripts/run_fews_events.py                       # new event run
 python scripts/run_fews_events.py --resume results/fews_events/<run_id>
-python scripts/analyze_fews_reliability.py --events results/fews_events/20261215T002417Z_seed0_pilot
 python scripts/analyze_fews_e5.py --events results/fews_events/<run_id> --reliability results/fews_reliability/20261215T015137Z_seed0_pilot
-```
-
-## Saving the outputs
-
-```python
-!cd /kaggle/working && zip -qr phase4_outputs.zip few-continual-graph-rl/results/fews_events few-continual-graph-rl/results/fews_reliability few-continual-graph-rl/results/fews_e5
 ```
 
 ## Notes
 
-- PyTorch kernels differ between versions and CPUs, so labels re-run on Kaggle are not bit-identical to ours. Record where each run was made; do not mix them silently.
+- PyTorch kernels differ between versions and CPUs, so labels computed on Kaggle are not bit-identical to ones computed elsewhere. Keep all label jobs of one event dataset on the same platform.
 - Germany50 has no natural traffic-matrix events, so the temporal protocol uses Abilene and GÉANT.

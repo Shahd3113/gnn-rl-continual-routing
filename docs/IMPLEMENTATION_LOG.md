@@ -341,3 +341,17 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - with a 25 s budget, the run stopped after 22 of 60 jobs, no worker process was left, and the notebook ended with no cell errors;
   - the next session resumed from that output, finished the remaining jobs and ran E5, with no cell errors.
 - The 12 h version already stopped by Kaggle has to be downloaded and uploaded as a dataset (`KAGGLE.md`).
+
+**2026-12-17 follow-up 3 (Kaggle robustness; experiment computations unchanged).**
+- The 12 h Kaggle output held the event run's top-level files but empty `histories/`, `events/`, `features/` and `labels/` folders. A Kaggle cap on the number of saved output files (reported at about 500; not confirmed in Kaggle's own documentation) would explain this, because the notebook ran the whole repository inside `/kaggle/working`.
+- The researcher chose to restart the event dataset from scratch.
+- Changes:
+  - The notebook runs the code from `/tmp` and writes only `fews_checkpoint.zip` (every 30 min and at the end of each session) and `phase4_results.zip` to `/kaggle/working`.
+  - A checkpoint leaves out files changed in the last 90 s (10 s after a stop) and unreadable JSON, so a half-written file is never saved; its job simply runs again.
+  - Resume finds the checkpoint zip with `PREVIOUS_RUN = 'auto'`.
+  - `scripts/run_fews_events.py` prints step and progress lines (output only).
+- Tested in a Kaggle-like layout on the real full configuration with a 9 min budget:
+  - session A started fresh, rebuilt the 3 histories (max difference vs Phase 3 1.1e-16), built all 115 events, started the features, stopped itself and saved the checkpoint;
+  - session B found the checkpoint zip, skipped the finished work and continued;
+  - no cell errors; `/kaggle/working` held 2 files.
+- `KAGGLE.md` is rewritten as the run guide for this restart.
