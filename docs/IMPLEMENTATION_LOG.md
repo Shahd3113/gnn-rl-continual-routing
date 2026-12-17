@@ -319,3 +319,17 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - A progress table, with a time-left estimate from the finished jobs' own timings, is printed before and after the run.
   - Command output is streamed line by line, so the log shows progress. Before, it was printed only when the command ended, and nothing was printed when Kaggle stopped the session.
 - Tested in a Kaggle-like layout on a deliberately interrupted run: 48 of 60 jobs done; only the 12 missing jobs ran; every cell finished.
+
+**2026-12-17 follow-up (notebook only).**
+- The first resume attempt on Kaggle stopped with "PREVIOUS_RUN = auto, but no event run folder was found" after about 15 min of setup.
+- The search used `Path.glob('**')`. On Python 3.13 that does not follow symbolic links by default, so a run behind a linked input folder is invisible. Reproduced here with a linked folder: the old search found nothing, `glob.glob` found the run.
+- The search now:
+  - walks `/kaggle/input` following links;
+  - also looks inside zip files (and extracts only the run folder);
+  - lists every event run it finds with its number of finished label jobs;
+  - runs in the third cell, before the slow repository copy. With nothing suitable attached it stops in seconds and prints what is attached.
+- Tested in a Kaggle-like layout:
+  - nothing attached: stops in 7 s with the listing;
+  - run behind a linked folder: resumed, only the missing jobs ran, no cell errors;
+  - run inside a zip: same.
+- The guide now says to attach the output of the version that ran the event dataset. Kaggle's *Notebook output* input may attach a different, cleanly finished version instead.
