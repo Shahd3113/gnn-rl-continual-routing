@@ -38,28 +38,22 @@ Nothing has to be downloaded. The Phase 3 instructions are in `KAGGLE_PHASE3.md`
    - The run is resumable at every step:
      - histories, events and features are skipped when their files exist;
      - a label job is skipped when its `summary.json` exists.
-5. **If the session stops (for example at Kaggle's 12 h limit):** nothing finished is lost. Every finished step and label job is a file in that version's output, under `few-continual-graph-rl/results/fews_events/<run_id>/`. The run id looks like `20261216T0121..Z_seed0`.
-   1. **Get that version's output into an input.** Use the output of the version that ran the event dataset, not a later or earlier one.
-      - **Most reliable:**
-        1. Open that version → *Output*.
-        2. Download the folder `few-continual-graph-rl/results/fews_events/<run_id>`, or *Download All* (a zip).
-        3. Kaggle → *Datasets* → *New Dataset* → upload it (folder or zip both work) → attach it to the notebook.
-      - *Add Input* → *Notebook output* also works, but only if Kaggle attaches that exact version. It may attach the newest version that finished cleanly, for example a smoke run, which has no event run.
-   2. Keep the Phase 4 ZIP dataset attached as well.
-   3. In the first code cell set:
-      ```python
-      SMOKE = False
-      RUN_PILOT = False
-      RUN_EVENTS = True
-      PREVIOUS_RUN = 'auto'
-      EVENTS_RESUME = None
-      ```
-   4. **Check first (seconds):** run only the first three cells interactively. The third cell lists every event run in the attached inputs, with its number of finished label jobs. Your run should be listed under its run id with hundreds of finished jobs. If no full run is attached, the cell stops at once and prints what is attached.
-   5. *Save Version* → *Save & Run All (Commit)*. The notebook:
-      - copies the finished files in (never overwrites);
-      - prints a progress table with a rough time left, computed from the finished jobs' own timings;
-      - runs only the rest, printing one line per finished label job.
-   6. If that session also hits 12 h, repeat with its output.
+5. **Sessions longer than 12 h.** The notebook stops the event run by itself after `SESSION_HOURS = 11.3` hours, before Kaggle's limit.
+   - Finished jobs are kept, E5 is skipped, and the version **ends normally**.
+   - This matters because *Add Input* → *Notebook output* attaches the output of the notebook's newest version that ended normally. A version stopped by Kaggle at 12 h is skipped, and an older one is attached instead.
+
+   **To continue after such a session:**
+   1. *Add Input* → *Your Work* → *Notebooks* → this notebook. This attaches the output of the session that just ended.
+   2. Keep the Phase 4 ZIP dataset attached.
+   3. Set `SMOKE = False`, `RUN_PILOT = False`, `RUN_EVENTS = True`, `PREVIOUS_RUN = 'auto'`, `EVENTS_RESUME = None`.
+   4. **Check first (seconds):** run only the first three cells. The third lists every event run in the inputs with its number of finished label jobs. Your run (`<YYYYMMDDTHHMMSSZ>_seed0`, no `_smoke` or `_pilot`) must be listed. If no full run is attached, the cell stops at once and prints what is attached.
+   5. *Save Version* → *Save & Run All (Commit)*. Finished files are copied in (never overwritten), a progress table with a rough time left is printed, and only the remaining jobs run. E5 runs automatically in the session that finishes the dataset.
+
+   **A version that Kaggle already stopped at 12 h** (before this time budget existed) cannot be attached as *Notebook output*. Get its files by hand:
+   1. Open the notebook → choose that version → *Output*.
+   2. Download `few-continual-graph-rl/results/fews_events/<run_id>`, or *Download All*.
+   3. *Datasets* → *New Dataset* → upload it (a folder or a zip both work) → attach it.
+   4. Then follow steps 2–5 above.
 
 ## What happens
 

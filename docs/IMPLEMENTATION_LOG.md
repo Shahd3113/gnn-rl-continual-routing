@@ -333,3 +333,11 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - run behind a linked folder: resumed, only the missing jobs ran, no cell errors;
   - run inside a zip: same.
 - The guide now says to attach the output of the version that ran the event dataset. Kaggle's *Notebook output* input may attach a different, cleanly finished version instead.
+
+**2026-12-17 follow-up 2 (notebook only).**
+- The input listing showed that *Notebook output* had attached an earlier smoke version's output (smoke and pilot runs only), not the 12 h version. Kaggle attaches the newest version that ended normally, and the 12 h version was stopped by the time limit.
+- The notebook now has a session time budget (`SESSION_HOURS = 11.3`). At that point it stops the event run, including its worker processes. Finished jobs are kept, E5 is skipped while the dataset is incomplete, and the version ends normally, so the next session can attach its output.
+- Tested in a Kaggle-like layout:
+  - with a 25 s budget, the run stopped after 22 of 60 jobs, no worker process was left, and the notebook ended with no cell errors;
+  - the next session resumed from that output, finished the remaining jobs and ran E5, with no cell errors.
+- The 12 h version already stopped by Kaggle has to be downloaded and uploaded as a dataset (`KAGGLE.md`).
