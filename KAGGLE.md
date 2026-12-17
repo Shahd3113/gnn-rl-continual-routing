@@ -37,7 +37,7 @@ Each session prints its progress: one line per 10 events or features and one lin
    - *Internet*: on (needed for `pip install torch_geometric`).
    - *Accelerator*: none (CPU).
 4. **Optional, about 5 min:** leave `SMOKE = True` and click *Run All* once, to check the environment (75 tests should pass).
-5. **Set the first code cell:**
+5. **Set these values in the first code cell.** Edit them in place; if you replace the whole cell with this block, that works too, because missing settings get their defaults.
    ```python
    SMOKE = False
    RUN_PILOT = False        # the pilot is complete in the ZIP

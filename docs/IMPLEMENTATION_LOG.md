@@ -355,3 +355,8 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - session B found the checkpoint zip, skipped the finished work and continued;
   - no cell errors; `/kaggle/working` held 2 files.
 - `KAGGLE.md` is rewritten as the run guide for this restart.
+
+**2026-12-17 follow-up 4 (notebook only).**
+- The first fresh session on Kaggle stopped with `NameError: T0` (and `time` in the watchdog thread). The first code cell had been replaced by the settings block from `KAGGLE.md`, which did not include the cell's first line `import time; T0 = time.time()`.
+- The notebook now imports `time` where it is used and sets `T0` and defaults for every missing setting in the third cell.
+- Tested with the first cell replaced by exactly that block, on the shipped ZIP: no errors; the run started, stopped at its time budget and saved the checkpoint.
