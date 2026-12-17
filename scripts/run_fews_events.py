@@ -243,6 +243,22 @@ def label_jobs(cfg: dict, run: Path, events: list[dict]) -> list[tuple]:
     return jobs
 
 
+def _el(t0: float) -> str:
+    """Elapsed wall-clock time as h:mm:ss (for progress lines only)."""
+    s = int(time.time() - t0)
+    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}"
+
+
+def _progress(it, n: int, what: str, t0: float, every: int = 10) -> list:
+    """Consume a map iterator, printing a progress line every ``every`` items (output only)."""
+    out = []
+    for i, r in enumerate(it, 1):
+        out.append(r)
+        if i % every == 0 or i == n:
+            print(f"[{_el(t0)}]   {what} {i}/{n}", flush=True)
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/experiments/fews_events.yaml")
@@ -263,21 +279,24 @@ def main() -> None:
     pd.DataFrame([{k: v for k, v in e.items() if k != "row"} for e in events]).to_csv(run / "events.csv", index=False)
     print(f"{len(events)} events, histories {cfg['histories']}, actions {list(cfg['actions'])}, seeds {cfg['seeds']}",
           flush=True)
+    print(f"[{_el(t0)}] step 1/4: histories for {cfg['families']}", flush=True)
     with ProcessPoolExecutor(max_workers=W) as ex:
         list(ex.map(history_task, [(cfg, str(run), f) for f in cfg["families"]]))
     if args.stop_after == "histories":
         return
+    print(f"[{_el(t0)}] step 2/4: build {len(events)} events", flush=True)
     with ProcessPoolExecutor(max_workers=W) as ex:
-        list(ex.map(event_task, [(cfg, str(run), e) for e in events]))
+        _progress(ex.map(event_task, [(cfg, str(run), e) for e in events]), len(events), "events", t0)
     if args.stop_after == "events":
         return
     fjobs = [(cfg, str(run), e["family"], e["event_id"], int(h)) for e in events for h in cfg["histories"]]
+    print(f"[{_el(t0)}] step 3/4: features for {len(fjobs)} (event, history) pairs", flush=True)
     with ProcessPoolExecutor(max_workers=W) as ex:
-        list(ex.map(feature_task, fjobs))
+        _progress(ex.map(feature_task, fjobs), len(fjobs), "features", t0)
     if args.stop_after == "features":
         return
     jobs = label_jobs(cfg, run, events)
-    print(f"{len(jobs)} label jobs, {W} workers", flush=True)
+    print(f"[{_el(t0)}] step 4/4: {len(jobs)} label jobs, {W} workers", flush=True)
     with ProcessPoolExecutor(max_workers=W) as ex:
         rows = [r for r in ex.map(label_task, jobs) if r is not None]
     pd.DataFrame(rows).to_csv(run / "labels.csv", index=False)
