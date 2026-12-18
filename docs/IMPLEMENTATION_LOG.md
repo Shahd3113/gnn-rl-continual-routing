@@ -360,3 +360,41 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 - The first fresh session on Kaggle stopped with `NameError: T0` (and `time` in the watchdog thread). The first code cell had been replaced by the settings block from `KAGGLE.md`, which did not include the cell's first line `import time; T0 = time.time()`.
 - The notebook now imports `time` where it is used and sets `T0` and defaults for every missing setting in the third cell.
 - Tested with the first cell replaced by exactly that block, on the shipped ZIP: no errors; the run started, stopped at its time budget and saved the checkpoint.
+
+**2026-12-18: Phase 4 runs on Kaggle (2 sessions) and E5 / Gate B.**
+- Code at commit b2a375b (notebook 70b505d); CPU only, 4 cores, torch 2.11.0+cpu, Python 3.13.18.
+- Session 1 (40,707 s): rebuilt the 3 histories; built 115 events and 345 feature rows; ran 935 of 1,380 label jobs, then stopped at the 11.3 h budget and saved the checkpoint.
+- Session 2 (18,865 s): resumed from the checkpoint and finished all 1,380 label jobs, then ran E5.
+  - It counted 933 finished jobs, not 935: the 10 s checkpoint margin left out the last 2 jobs, which ran again.
+- Runs: event dataset `results/fews_events/20261217T230931Z_seed0`; reliability (pilot) `results/fews_reliability/20261218T120056Z_seed0_pilot`, the same numbers as the 2026-12-15 run; E5 `results/fews_e5/20261218T164810Z_seed0`.
+  - These files are on Kaggle in `phase4_results.zip` and are not yet in this repository. The numbers below are copied from the notebook log.
+- `# DEVIATION:` the h = 3/5 histories rebuilt on Kaggle differ from Phase 3 Q-MIX DFR seed 0. The largest gap in an accuracy-matrix entry is 0.044 (Abilene), 0.050 (GÉANT) and 0.049 (Germany50).
+  - The same rebuild in this container matched to 1.1e-16. Phase 3 ran with torch 2.15.0; Kaggle uses torch 2.11.0.
+  - The event dataset is internally consistent: its features and labels all use the histories rebuilt in session 1, and session 2 reused them.
+- Mean labels:
+
+  | action | h | y_G mean (sd) | y_F mean (sd) |
+  |---|---|---|---|
+  | adapt | 1 | 0.0102 (0.0420) | −0.0007 (0.0040) |
+  | adapt | 3 | 0.0114 (0.0359) | 0.0079 (0.0269) |
+  | adapt | 5 | 0.0107 (0.0449) | 0.0126 (0.0142) |
+  | retrain | 1 | 0.0291 (0.0754) | −0.0012 (0.0063) |
+
+- E5 main result, adapt action, leave-one-topology-out (`gate_b.json`):
+
+  | label | FEW (LGBM, zero-update tier) ρ [95% CI] | best baseline ρ | ρ_rel | H4 threshold ρ* | H4 |
+  |---|---|---|---|---|---|
+  | y_G | 0.271 [0.160, 0.375] | zero-shot 0.356 | 0.850 | 0.600 | not met |
+  | y_F | 0.187 [0.094, 0.275] | M_only 0.371 | 0.328 | 0.429 | not met |
+
+- Other protocols are within the noted limits: leave-one-type-out and temporal give higher ρ for y_F (up to 0.62 for M_only with LGBM, temporal). The temporal and history protocols give unstable y_G values, from −0.52 to 0.55. The main protocol for Gate B is leave-one-topology-out.
+- H5, nested comparisons (paired bootstrap, Holm). Adding gradient and representation features to zero-shot features or to descriptors gives no significant gain in the rows printed in the log; adapt y_G with ridge: −0.012 and −0.112.
+  - The full table is in `h5_comparisons.csv`, which is not yet in the repository.
+- Probe tier against the zero-update tier: no consistent gain. It is significant for some rows (e.g. the history protocol for y_G) and worse for others.
+- Oracle-action accuracy: the predictors are close to the always-mean baseline, and at λ_c = 0 they are below 0.62.
+  - At λ_c = 0.10, zero-shot LGBM reaches 0.904 and the mean baseline 0.852.
+- SHAP group importance: the behaviour group is largest for both labels (y_G 0.0238, y_F 0.0056).
+- **Gate B: H4 is not met for y_G or y_F** on held-out topologies.
+  - Under the proposal (§Gate B and the risk table), Part B is written as a negative result rather than going on to the E6 triage.
+  - The zero-shot-only predictor matches or beats FEW for y_G ("H5 rejected → a zero-shot check is the practical recommendation").
+  - Whether to follow that is the researcher's decision.
