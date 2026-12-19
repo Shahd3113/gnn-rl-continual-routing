@@ -481,3 +481,5 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - full mode with `SESSION_HOURS = 0.06` stopped at the budget and wrote `d1_checkpoint.zip`;
   - a second session with `PREVIOUS_RUN = 'auto'` found the run inside that zip and resumed it.
 - The Kaggle guide is `KAGGLE_D1.md`. **P3 ends here. P4 (calibration runs on Kaggle) is not started; it waits for the researcher's approval.**
+
+**2026-12-19: D1 step P4 approved by the researcher** ("Approve P4"). The calibration run (10 topologies, then `analyze_d1.py freeze`) is to be run on Kaggle with `notebooks/d1_p4_calibration.ipynb` and the ZIP built from commit a0d8113 (`KAGGLE_D1.md`). P5 (test topologies) is not approved yet; it needs the frozen folder committed first and a separate approval. To keep labels comparable, P5 should run on the same platform (Kaggle).
