@@ -1,0 +1,83 @@
+experiment: d1_events
+workers: 4
+torch_threads: 1
+topologies_file: configs/d1/topologies.json
+splits:
+- calibration
+setting:
+  name: c8_u85
+  capacity_max: 8
+  target_max_util: 0.85
+regime_seed: 3000
+history_seed: 9
+selection_seed: 3000
+seeds:
+- 6
+feature_seed: 2000
+k_hops: 2
+fdist: true
+bins_from: results/shift_calibration/20261213T230140Z_seed0/bins.json
+calibration:
+  episodes: 300
+  eval_block: 1
+  reps: 3
+  generator_set: full
+  generator_sets_from: results/shift_calibration/20261213T230140Z_seed0/config.yaml
+base_policy:
+  ppo:
+    total_steps: 300000
+    num_envs: 16
+    num_steps: 128
+    eval_every_updates: 20
+  hidden: 64
+  val_episodes: 100
+history:
+  n_shifts: 2
+  bin: large
+  order_seed: 0
+  magnitude_episodes: 200
+  continual_from: configs/experiments/continual.yaml
+histories:
+- 1
+- 3
+events:
+  bins:
+  - small
+  - large
+  per_type_bin: 2
+retrain:
+  histories:
+  - 1
+  draws_per_type_bin: 1
+actions:
+  adapt:
+    steps: 20480
+    replay_fraction: 0.25
+  retrain:
+    steps: 100352
+    replay_fraction: 0.5
+dfr:
+  budget: 160
+  scenarios_per_regime: 2000
+  lam_d: 0.5
+  lam_f: 0.5
+  tau: 5.0
+  floor: 0.05
+  refresh_updates: 5
+  probe_episodes: 30
+  num_envs: 16
+  num_steps: 128
+episodes:
+  test: 200
+  val: 50
+  feat: 200
+  magnitude: 200
+features:
+  episodes: 200
+  old_episodes_per_regime: 100
+  grad_envs: 16
+  grad_steps: 64
+  probe: false
+smoke_topologies: 1
+timing_events: 2
+variant: timing

@@ -1,0 +1,517 @@
+{
+ "name": "globenet_addN0.05_r1",
+ "family": "globenet",
+ "demand_scale": 0.0004353219532737519,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "globenet",
+  "provenance": {
+   "topology": "globenet",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "add_nodes",
+  "params": {
+   "fraction": 0.05
+  },
+  "target_count": 3,
+  "achieved_count": 3,
+  "achieved_fraction": 0.04477611940298507,
+  "unit": "nodes",
+  "added": [
+   [
+    "new0",
+    "Brasilia",
+    "11"
+   ],
+   [
+    "new1",
+    "Teresina",
+    "Belem"
+   ],
+   [
+    "new2",
+    "2",
+    "1"
+   ]
+  ],
+  "parent": "globenet"
+ },
+ "topo": {
+  "name": "globenet_addN0.05",
+  "nodes": [
+   "St David's",
+   "New York",
+   "Tuckerton",
+   "Boca Raton",
+   "Miami",
+   "Maiquetia",
+   "Caracas",
+   "Cucuta",
+   "Medellin",
+   "Cali",
+   "Bogota",
+   "Boa Vista",
+   "Santa Elena",
+   "Manaus",
+   "Sao Luis",
+   "Teresina",
+   "1",
+   "Belem",
+   "Fortaleza",
+   "Natal",
+   "Joao Pessoa",
+   "Recife",
+   "2",
+   "Maceio",
+   "Aracaju",
+   "Salvador",
+   "Vitoria",
+   "23",
+   "Campinas",
+   "22",
+   "3",
+   "Brasilia",
+   "4",
+   "Goiania",
+   "Palmas",
+   "21",
+   "Cuiaba",
+   "20",
+   "Rondonopolis",
+   "19",
+   "6",
+   "18",
+   "Sao Paulo",
+   "Rio de Janeiro",
+   "6",
+   "17",
+   "7",
+   "Curitiba",
+   "8",
+   "16",
+   "Campo Grande",
+   "15",
+   "9",
+   "14",
+   "10",
+   "13",
+   "Florianopolois",
+   "12",
+   "Porto Alegre",
+   "Pelotas",
+   "Porto Velho",
+   "Rio Branco",
+   "11",
+   "None",
+   "None",
+   "None",
+   "None",
+   "new0",
+   "new1",
+   "new2"
+  ],
+  "edges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    18
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    18
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    14,
+    66
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    15,
+    68
+   ],
+   [
+    16,
+    22
+   ],
+   [
+    16,
+    66
+   ],
+   [
+    16,
+    69
+   ],
+   [
+    17,
+    68
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    18,
+    22
+   ],
+   [
+    18,
+    43
+   ],
+   [
+    18,
+    66
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    23
+   ],
+   [
+    22,
+    25
+   ],
+   [
+    22,
+    69
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    25,
+    28
+   ],
+   [
+    25,
+    66
+   ],
+   [
+    26,
+    66
+   ],
+   [
+    27,
+    43
+   ],
+   [
+    27,
+    66
+   ],
+   [
+    28,
+    29
+   ],
+   [
+    28,
+    31
+   ],
+   [
+    28,
+    41
+   ],
+   [
+    28,
+    43
+   ],
+   [
+    28,
+    44
+   ],
+   [
+    29,
+    41
+   ],
+   [
+    30,
+    31
+   ],
+   [
+    31,
+    32
+   ],
+   [
+    31,
+    41
+   ],
+   [
+    31,
+    62
+   ],
+   [
+    31,
+    67
+   ],
+   [
+    32,
+    34
+   ],
+   [
+    33,
+    34
+   ],
+   [
+    33,
+    62
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    35,
+    38
+   ],
+   [
+    36,
+    37
+   ],
+   [
+    37,
+    60
+   ],
+   [
+    38,
+    39
+   ],
+   [
+    38,
+    50
+   ],
+   [
+    39,
+    44
+   ],
+   [
+    39,
+    62
+   ],
+   [
+    41,
+    44
+   ],
+   [
+    41,
+    62
+   ],
+   [
+    42,
+    45
+   ],
+   [
+    43,
+    44
+   ],
+   [
+    43,
+    66
+   ],
+   [
+    44,
+    45
+   ],
+   [
+    44,
+    47
+   ],
+   [
+    44,
+    51
+   ],
+   [
+    46,
+    47
+   ],
+   [
+    46,
+    48
+   ],
+   [
+    47,
+    49
+   ],
+   [
+    47,
+    54
+   ],
+   [
+    47,
+    55
+   ],
+   [
+    47,
+    56
+   ],
+   [
+    48,
+    49
+   ],
+   [
+    48,
+    53
+   ],
+   [
+    49,
+    51
+   ],
+   [
+    49,
+    62
+   ],
+   [
+    50,
+    52
+   ],
+   [
+    52,
+    53
+   ],
+   [
+    52,
+    57
+   ],
+   [
+    52,
+    62
+   ],
+   [
+    53,
+    54
+   ],
+   [
+    55,
+    56
+   ],
+   [
+    55,
+    57
+   ],
+   [
+    55,
+    58
+   ],
+   [
+    56,
+    57
+   ],
+   [
+    56,
+    58
+   ],
+   [
+    57,
+    58
+   ],
+   [
+    58,
+    59
+   ],
+   [
+    60,
+    61
+   ],
+   [
+    62,
+    67
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Globenet.graphml",
+   "raw_nodes": 67,
+   "raw_simple_edges": 95,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}
