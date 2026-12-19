@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "globenet",
+  "event_id": "globenet_e02",
+  "h": 3,
+  "action": "adapt",
+  "seed": 6,
+  "y_G": 0.19676207885493657,
+  "y_F": -0.09960739762043584,
+  "p_new_before": 0.41040892193308554,
+  "p_new_after": 0.6071710007880221,
+  "p_old0_before": 0.4725536992840095,
+  "p_old1_before": 0.3818905472636816,
+  "p_old2_before": 0.26253687315634217,
+  "p_old0_after": 0.6510472770795932,
+  "p_old1_after": 0.45538103548574754,
+  "p_old2_after": 0.309375,
+  "c": 2048,
+  "train_seconds": 2.3,
+  "seconds": 3.4,
+  "replay_episodes_r0": 8,
+  "replay_episodes_r1": 15,
+  "replay_episodes_r2": 80
+ },
+ "action_config": {
+  "steps": 2048,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 50,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 1,
+  "probe_episodes": 10,
+  "num_envs": 8,
+  "num_steps": 128
+ }
+}

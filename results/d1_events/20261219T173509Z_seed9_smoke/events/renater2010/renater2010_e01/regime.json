@@ -1,0 +1,441 @@
+{
+ "name": "renater2010_addN0.2_r0",
+ "family": "renater2010",
+ "demand_scale": 0.0006923317489756514,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "renater2010",
+  "provenance": {
+   "topology": "renater2010",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "add_nodes",
+  "params": {
+   "fraction": 0.2
+  },
+  "target_count": 9,
+  "achieved_count": 9,
+  "achieved_fraction": 0.20930232558139536,
+  "unit": "nodes",
+  "added": [
+   [
+    "new0",
+    "Mayotte, Guadeloupe, Martinique, Guyane",
+    "None"
+   ],
+   [
+    "new1",
+    "Corte",
+    "Marseille"
+   ],
+   [
+    "new2",
+    "Limoges",
+    "Clermont-Ferrand"
+   ],
+   [
+    "new3",
+    "Caen",
+    "Rouen"
+   ],
+   [
+    "new4",
+    "Bordeaux",
+    "Pau"
+   ],
+   [
+    "new5",
+    "Rouen",
+    "new3"
+   ],
+   [
+    "new6",
+    "Brest",
+    "Lannion"
+   ],
+   [
+    "new7",
+    "Limoges",
+    "Poiters"
+   ],
+   [
+    "new8",
+    "Angers",
+    "Le Mans"
+   ]
+  ],
+  "parent": "renater2010"
+ },
+ "topo": {
+  "name": "renater2010_addN0.2",
+  "nodes": [
+   "Strasbourg",
+   "Nancy",
+   "Reims",
+   "Compiegne",
+   "Lille",
+   "Rouen",
+   "Caen",
+   "Rennes",
+   "Nantes",
+   "Poiters",
+   "Orleans",
+   "Limoges",
+   "Bordeaux",
+   "Pau",
+   "Toulouse",
+   "Montpellier",
+   "Clermont-Ferrand",
+   "Dijon",
+   "Besancon",
+   "Grenoble",
+   "Nice",
+   "Marseille",
+   "Cadarache",
+   "Corte",
+   "Paris",
+   "Lyon",
+   "Internet mondial",
+   "SFINX",
+   "Geant2",
+   "Angers",
+   "Le Mans",
+   "Tours",
+   "Vierzon",
+   "Geneve",
+   "Vannes",
+   "Loreient",
+   "Quimper",
+   "Saint-Brieuc",
+   "Lannion",
+   "Brest",
+   "Outre Mer: Nouvelle Caledonie, Polynesie Francaise, La Reunion",
+   "None",
+   "Mayotte, Guadeloupe, Martinique, Guyane",
+   "new0",
+   "new1",
+   "new2",
+   "new3",
+   "new4",
+   "new5",
+   "new6",
+   "new7",
+   "new8"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    18
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    24
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    24
+   ],
+   [
+    4,
+    24
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    24
+   ],
+   [
+    5,
+    46
+   ],
+   [
+    5,
+    48
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    46
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    37
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    8,
+    29
+   ],
+   [
+    8,
+    34
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    9,
+    50
+   ],
+   [
+    10,
+    24
+   ],
+   [
+    10,
+    31
+   ],
+   [
+    10,
+    32
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    11,
+    45
+   ],
+   [
+    11,
+    50
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    12,
+    16
+   ],
+   [
+    12,
+    47
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    47
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    16,
+    25
+   ],
+   [
+    16,
+    45
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    25
+   ],
+   [
+    19,
+    22
+   ],
+   [
+    19,
+    25
+   ],
+   [
+    19,
+    33
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    22
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    23
+   ],
+   [
+    21,
+    25
+   ],
+   [
+    21,
+    44
+   ],
+   [
+    23,
+    44
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    24,
+    26
+   ],
+   [
+    24,
+    27
+   ],
+   [
+    24,
+    28
+   ],
+   [
+    24,
+    41
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    25,
+    33
+   ],
+   [
+    25,
+    42
+   ],
+   [
+    29,
+    30
+   ],
+   [
+    29,
+    51
+   ],
+   [
+    30,
+    31
+   ],
+   [
+    30,
+    51
+   ],
+   [
+    34,
+    35
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    36,
+    39
+   ],
+   [
+    37,
+    38
+   ],
+   [
+    38,
+    39
+   ],
+   [
+    38,
+    49
+   ],
+   [
+    39,
+    49
+   ],
+   [
+    40,
+    41
+   ],
+   [
+    41,
+    42
+   ],
+   [
+    41,
+    43
+   ],
+   [
+    42,
+    43
+   ],
+   [
+    46,
+    48
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Renater2010.graphml",
+   "raw_nodes": 43,
+   "raw_simple_edges": 56,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

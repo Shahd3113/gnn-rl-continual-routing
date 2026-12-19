@@ -1,0 +1,39 @@
+{
+ "family": "renater2010",
+ "models": {
+  "1": "results/d1_events/20261219T173509Z_seed9_smoke/histories/renater2010/h1/model.pt",
+  "3": "results/d1_events/20261219T173509Z_seed9_smoke/histories/renater2010/h3/model.pt"
+ },
+ "regimes": [
+  "results/d1_events/20261219T173509Z_seed9_smoke/histories/renater2010/sequence/stage0",
+  "results/d1_events/20261219T173509Z_seed9_smoke/histories/renater2010/sequence/stage1",
+  "results/d1_events/20261219T173509Z_seed9_smoke/histories/renater2010/sequence/stage2"
+ ],
+ "sequence": [
+  {
+   "stage": 0,
+   "regime": "renater2010",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "renater2010_mix1",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+capacity_redraw=0.25+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "renater2010_mix2",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.1+capacity_redraw=1.0+load_level=1.25",
+   "bin": "composed"
+  }
+ ],
+ "seconds": {
+  "calibration": 11.2,
+  "base_policy": 3.7,
+  "history": 6.9,
+  "refs": 0.9
+ }
+}

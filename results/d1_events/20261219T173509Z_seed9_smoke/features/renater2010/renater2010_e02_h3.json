@@ -1,0 +1,52 @@
+{
+ "family": "renater2010",
+ "event_id": "renater2010_e02",
+ "h": 3,
+ "drift": {
+  "0": 0.007109004739336511,
+  "1": 0.44281914893617025,
+  "2": 0.4252400548696845
+ },
+ "features": {
+  "d_M_cur": 0.4252400548696845,
+  "d_M_base": 0.007109004739336511,
+  "d_M_hist_mean": 0.29172273618173045,
+  "d_node_edit_fraction": 0.0,
+  "d_edge_edit_fraction": 0.10714285714285714,
+  "d_spectral_w1": 0.03450005325473467,
+  "d_capacity_w1": 1.9928571428571427,
+  "d_latency_w1": 2.59,
+  "d_capacity_changed_fraction": 0.84,
+  "d_latency_changed_fraction": 0.54,
+  "d_demand_tv": 0.0,
+  "d_load_ratio": 0.8,
+  "b_zs_p_norm": 0.28717948717948716,
+  "b_zs_delivery": 0.4666666666666667,
+  "b_zs_latency": 0.6153846153846153,
+  "b_zs_drop": -0.18717948717948715,
+  "b_entropy_new": 0.6325213313102722,
+  "b_entropy_change": 0.15947803854942322,
+  "b_dijkstra_disagree": 0.2727272727272727,
+  "b_dijkstra_disagree_change": -0.023569023569023573,
+  "r_cov_alignment": 0.6419604569233026,
+  "r_mahalanobis_ratio": 1.085603505289188,
+  "r_mean_shift": 0.5759819716955026,
+  "g_pg_cos": 0.8504332900047302,
+  "g_pg_norm_ratio": 0.4785015881061554,
+  "g_v_cos": 0.8979904055595398,
+  "g_v_norm_ratio": 4.043277263641357,
+  "v_td_new": 0.11895999312400818,
+  "v_td_ratio": 0.9962390533465911,
+  "v_explained_var_new": 0.1589059829711914
+ },
+ "label_before_test": {
+  "0": 0.1915422885572139,
+  "1": 0.5,
+  "2": 0.2,
+  "3": 0.2784602784602785
+ },
+ "seconds": {
+  "descriptors_and_before": 1.5,
+  "features": 0.9
+ }
+}

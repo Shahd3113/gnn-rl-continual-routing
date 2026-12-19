@@ -156,3 +156,36 @@ For a GNN routing policy that meets a shifted version of a network it has not be
 - The intended headline, if D1-H1 holds, is: "A cheap zero-shot check, calibrated at topology level, gives a keep-or-adapt rule whose miss rate on unseen topologies is controlled; event-level calibration does not (if D1-H4′ holds); the learned pre-update features do not improve it (if D1-H2 fails)."
 - No result may be described as a success of the FEW features unless D1-H2 holds.
 - §3 (data and stop rules), §6 and §7 (steps P3–P5) are unchanged.
+
+---
+
+## Amendment A2 (2026-12-19): technical, found while building P3, before any data on calibration or test networks
+
+*None of these changes touches a hypothesis, a threshold, the score or the topology lists.*
+
+**A2.1 Seed values.**
+- The seeds in §3.2 (label seeds 1000–1002) cannot be used as written. The simulator reserves training-seed ranges by *run-seed index*:
+  - replay scenario seeds need run-seed indices below 20;
+  - action environment seeds are (1000 + 10·seed)·1000 + i, and must stay below the evaluation range that starts at 10,000,000.
+- Label seed 1000 would reach the evaluation range, and the replay memory would refuse it.
+- **New values:**
+  - label (action) seed indices **{6, 7, 8}**;
+  - base and history policy seed index **9**. §3.2 fixed no history seed; this fills that gap.
+- These indices are disjoint from every training or action run-seed index used in Phases 2–4 (0–5). Their replay-memory indices (16–18) and environment-seed ranges are disjoint from Phase 4's.
+- Feature seed 2000, regime seed 3000 and selection seed 3000 are unchanged.
+- `run_d1_events.check_seed_layout` enforces all of this, and a test covers it.
+- **Note:** evaluation episodes (test, validation, feature and calibration blocks) use the same fixed blocks as Phases 1–4. They are disjoint from every training seed, which is what rule 5 requires.
+
+**A2.2 Event shortfall rule.**
+- On some Zoo networks, a shift type has fewer than 2 distinct regimes in a bin under the fixed Phase 2 edges. For example, in the smoke run, Globenet had no S1 or S2 regime with M ≤ 0.0125.
+- Rule: such a (type, bin) cell is filled with the same type's distinct regimes nearest to that bin from outside it (lowest M for "small", highest M for "large"). A regime is never reused.
+- The actual bin is kept in `bin`, and the requested bin in `bin_requested`, in `events.csv`.
+- Bins only stratify the event draw. The D1 loss and hypotheses do not use them.
+
+**A2.3 Smoke and timing runs.** These run only on the two spare networks drawn after the 18 (Globenet, Renater2010). No pipeline test produces data on calibration or test networks.
+
+**A2.4 Settings fixed in the run config** (`configs/experiments/d1_events.yaml`; §3.2 implied them but did not state them):
+- Phase 2 calibration protocol: 300 episodes, 3 repetitions, full generator set.
+- Base-policy budget: 300,000 PPO steps.
+- History: 2-shift Q-MIX at the large bin, Phase 3 DFR settings.
+- Features: zero-update tier only, no probe tier.

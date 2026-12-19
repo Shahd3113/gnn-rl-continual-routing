@@ -455,3 +455,12 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - That bug was fixed (versions are now compared as year, month) and covered by a test before anything was done with either draw. The draw above comes from the fixed script, and it is the only one used.
 - `scripts/prepare_d1_data.py` downloaded the 18 files plus 2 spare networks (Globenet, Renater2010: the next two in the draw order, used only for the smoke and timing runs). It processed them into `data/processed/topologies/`.
   - The manifest with SHA-256 checksums is in `data/manifests/d1_topologyzoo.json`. Sizes match the selection table.
+- 2026-12-19: **Amendment A2** (technical) appended to the addendum: seed indices {6, 7, 8} / 9 replace 1000–1002 (the simulator's reserved seed ranges), the event shortfall rule, smoke and timing runs on spare networks only, and the settings fixed in `configs/experiments/d1_events.yaml`. No hypothesis, threshold, score or topology list changed.
+- D1 P3 code:
+  - `scripts/run_d1_events.py`: per topology: calibration of M with fixed Phase 2 bin edges; base policy; 2-shift Q-MIX DFR history; events; features and labels through the Phase 4 `feature_task` / `label_task`, unchanged.
+  - `scripts/analyze_d1.py`: `freeze` runs the §3.3 stop rules, scores, topology- and event-level CRC thresholds at ε 0.20 / 0.10 and the supporting leave-one-topology-out H4′, and writes models with hashes. `test` runs H1, H4′, H2 and H3 with Holm.
+  - `src/few/early_warning/d1.py` holds the helpers.
+  - Tests: `tests/test_d1.py`, plus `tests/test_d1_analysis.py`, an end-to-end freeze→test check on synthetic runs (not results).
+- Smoke run `results/d1_events/20261219T173509Z_seed9_smoke` (2 spare networks, tiny budgets): all 4 steps finish.
+  - `analyze_d1.py freeze` on it stops at the §3.3 rule, as it should with 1 seed and 2 topologies.
+  - Its labels come from policies trained for 4,096 steps and mean nothing.

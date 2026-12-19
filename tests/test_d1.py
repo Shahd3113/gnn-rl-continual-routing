@@ -69,3 +69,41 @@ def test_zoo_version_parsing():
     assert m.network_and_version("Arpanet196912") == ("arpanet", (1969, 12))
     assert m.network_and_version("Cogentco") == ("cogentco", (-1, -1))
     assert m.network_and_version("Ai3") == ("ai3", (-1, -1))
+
+
+def test_d1_seed_layout():
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    import pytest
+    import yaml
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "scripts"))
+    spec = importlib.util.spec_from_file_location("d1ev", root / "scripts" / "run_d1_events.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    cfg = yaml.safe_load((root / "configs" / "experiments" / "d1_events.yaml").read_text())
+    m.check_seed_layout(cfg)                                   # the committed config passes
+    for bad in ({"seeds": [1000, 1001, 1002]}, {"seeds": [0, 7, 8]}, {"history_seed": 16}):
+        with pytest.raises(ValueError):
+            m.check_seed_layout({**cfg, **bad})
+
+
+def test_event_level_crc_and_tables():
+    rng = np.random.default_rng(3)
+    df = pd.DataFrame({"family": np.repeat([f"T{i}" for i in range(10)], 30), "b": rng.integers(0, 2, 300)})
+    df["s"] = np.clip(0.6 * df["b"] + 0.4 * rng.random(300), 0, 1)
+    tau = d1.crc_threshold_events(df, "s", eps=0.2)
+    n = int(df["b"].sum())
+    assert np.isfinite(tau) and n / (n + 1) * d1.pooled_miss_rate(df["b"], df["s"], tau) + 1 / (n + 1) <= 0.2
+    tab = d1.per_topology_table(df, "s", tau)
+    assert len(tab) == 10 and ((tab["excess_risk"] >= 0) & (tab["excess_risk"] <= 0.8)).all()
+
+
+def test_h1_and_holm():
+    ok = d1.h1_validity(np.array([0.1, 0.15, 0.05, 0.2, 0.1, 0.0, 0.12, 0.1]), eps=0.2, n_boot=2000)
+    bad = d1.h1_validity(np.array([0.5, 0.6, 0.4, 0.7, 0.5, 0.45, 0.55, 0.6]), eps=0.2, n_boot=2000)
+    assert not ok["failed"] and bad["failed"] and bad["p_fail"] < 0.05
+    h = d1.holm({"a": 0.01, "b": 0.04, "c": 0.5})
+    assert h == {"a": 0.03, "b": 0.08, "c": 0.5}

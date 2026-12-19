@@ -1,0 +1,78 @@
+# D1 (proposal v4 addendum §3.2, amendment A1): event dataset on the 18 selected Topology Zoo networks.
+# Fixed before any data on these networks exists. Same simulator, encoder, actions and DFR settings
+# as the Phase 4 event dataset (configs/experiments/fews_events.yaml); new, disjoint seeds.
+experiment: d1_events
+workers: 4
+torch_threads: 1
+topologies_file: configs/d1/topologies.json   # calibration + test lists (scripts/select_d1_topologies.py)
+splits: [calibration, test]                   # which lists to run (P4: calibration only; P5: test)
+setting: {name: c8_u85, capacity_max: 8, target_max_util: 0.85}   # Phase 2/3/4 base setting
+regime_seed: 3000            # addendum §3.2: base-regime attributes, gravity masses, generator draws
+history_seed: 9              # amendment A2: run-seed index of the base (h = 1) and history (h = 3) policies
+selection_seed: 3000         # event draw per (type, bin)
+seeds: [6, 7, 8]             # amendment A2 (replaces 1000-1002): label (action) seed indices
+feature_seed: 2000           # addendum §3.2
+k_hops: 2
+fdist: true                  # GraphSAGE-PPO + F-dist, as in Phase 3/4
+bins_from: results/shift_calibration/20261213T230140Z_seed0/bins.json   # fixed Phase 2 edges (v3 bins)
+calibration:                 # magnitude M of every candidate regime: Phase 2 protocol (scripts/calibrate_shifts.py)
+  episodes: 300
+  eval_block: 1
+  reps: 3
+  generator_set: full
+  generator_sets_from: results/shift_calibration/20261213T230140Z_seed0/config.yaml
+base_policy:                 # Phase 2 single-regime training budget (configs/experiments/single_regime.yaml)
+  ppo: {total_steps: 300000, num_envs: 16, num_steps: 128, eval_every_updates: 20}
+  hidden: 64
+  val_episodes: 100
+history:                     # h = 3: Q-MIX (all types change) with DFR, 2 adapted stages (Phase 3 settings)
+  n_shifts: 2
+  bin: large
+  order_seed: 0
+  magnitude_episodes: 200
+  continual_from: configs/experiments/continual.yaml
+histories: [1, 3]            # addendum §3.2
+events:
+  bins: [small, large]       # addendum §3.2 "low, high": the v3 small and large bins
+  per_type_bin: 2            # S1/S2/S3 × 2 bins × 2 draws = 12 events per topology
+retrain:
+  histories: [1]
+  draws_per_type_bin: 1      # 6 events per topology (the first draw of each type × bin)
+actions:
+  adapt:   {steps: 20480, replay_fraction: 0.25}
+  retrain: {steps: 100352, replay_fraction: 0.50}
+dfr: {budget: 160, scenarios_per_regime: 2000, lam_d: 0.5, lam_f: 0.5, tau: 5.0, floor: 0.05,
+      refresh_updates: 5, probe_episodes: 30, num_envs: 16, num_steps: 128}
+episodes: {test: 200, val: 50, feat: 200, magnitude: 200}
+features:                    # zero-update tier only: the primary score uses b_zs_p_norm, the
+  episodes: 200              # secondary hurdle the few_zero_update set (addendum §4, A1.1)
+  old_episodes_per_regime: 100
+  grad_envs: 16
+  grad_steps: 64
+  probe: false
+variants:
+  smoke:                     # pipeline check and timing on 2 calibration topologies, tiny budgets
+    workers: 4
+    splits: [calibration]
+    smoke_topologies: 2
+    seeds: [6]
+    calibration: {episodes: 30, reps: 1}
+    base_policy: {ppo: {total_steps: 4096, num_envs: 8, num_steps: 128, eval_every_updates: 2}, val_episodes: 10}
+    history:
+      magnitude_episodes: 20
+      continual_overrides: {stage_steps: 2048, budget: 16, scenarios_per_stage: 50, refresh_updates: 1,
+                            probe_episodes: 10, test_episodes: 30, val_episodes: 10, eval_every_updates: 1,
+                            eval_width: 8}
+      ppo_overrides: {num_envs: 8}
+    events: {per_type_bin: 1}
+    actions:
+      adapt:   {steps: 2048, replay_fraction: 0.25}
+      retrain: {steps: 4096, replay_fraction: 0.50}
+    dfr: {scenarios_per_regime: 50, refresh_updates: 1, probe_episodes: 10, num_envs: 8}
+    episodes: {test: 30, val: 10, feat: 30, magnitude: 30}
+    features: {episodes: 30, old_episodes_per_regime: 15, grad_envs: 4, grad_steps: 16}
+  timing:                    # full budgets on 1 topology x 2 events: measured time per job (rule 3)
+    splits: [calibration]
+    smoke_topologies: 1
+    timing_events: 2
+    seeds: [6]

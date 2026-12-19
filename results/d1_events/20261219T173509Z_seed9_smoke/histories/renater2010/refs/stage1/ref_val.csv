@@ -1,0 +1,11 @@
+seed,src,dst,outcome,delivered,hops,latency_ticks,return,n_failed_links
+12000000,13,4,dead_end,False,3,,-1.04,0
+12000001,14,22,dead_end,False,1,,-1.0,0
+12000002,34,39,delivered,True,3,13.0,0.959811320754717,0
+12000003,15,3,dead_end,False,12,,-1.2246875,0
+12000004,25,20,delivered,True,3,12.0,0.9586792452830188,0
+12000005,34,7,delivered,True,6,30.0,0.8938030660377358,0
+12000006,22,13,dead_end,False,4,,-1.06,0
+12000007,42,20,delivered,True,4,17.0,0.9386792452830188,0
+12000008,0,25,delivered,True,3,25.0,0.9555542452830188,0
+12000009,10,0,dead_end,False,3,,-1.04,0

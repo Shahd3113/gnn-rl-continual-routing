@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "renater2010",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "renater2010",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "renater2010_mix1",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+capacity_redraw=0.25+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "renater2010_mix2",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.1+capacity_redraw=1.0+load_level=1.25",
+   "bin": "composed"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "renater2010",
+  "event_id": "renater2010_e02",
+  "h": 1,
+  "action": "retrain",
+  "seed": 6,
+  "y_G": 0.05020939465374097,
+  "y_F": -0.05445620493940789,
+  "p_new_before": 0.22129144851657945,
+  "p_new_after": 0.2715008431703204,
+  "p_old0_before": 0.13170731707317074,
+  "p_old0_after": 0.18616352201257863,
+  "c": 4096,
+  "train_seconds": 4.0,
+  "seconds": 4.7,
+  "replay_episodes_r0": 279
+ },
+ "action_config": {
+  "steps": 4096,
+  "replay_fraction": 0.5,
+  "budget": 160,
+  "scenarios_per_regime": 50,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 1,
+  "probe_episodes": 10,
+  "num_envs": 8,
+  "num_steps": 128
+ }
+}
