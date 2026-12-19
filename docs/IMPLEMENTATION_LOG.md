@@ -440,3 +440,8 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - Both scores detect beneficial adaptations well (AUC 0.84–0.96). The learned score does not add over the zero-shot check. That makes pre-registered D1-H2 (coverage gain ≥ 0.10 over zero-shot) unlikely.
   - Descriptive, with the best in-family τ (optimistic): the highest coverage at a miss rate ≤ 0.2 is 0.86 / 0.64 / 0.66 for the hurdle and 0.85 / 0.78 / 0.68 for zero-shot.
   - As the addendum requires, no new compute is started; the decision goes back to the researcher.
+- 2026-12-19: **Amendment A1 to the D1 addendum** (researcher's option A after the P2 no-go). It was made before any calibration or test data exists.
+  - The primary score becomes the frozen zero-shot score (empirical CDF of 1 − P_norm_zero_shot over the 345 design rows: `configs/d1/zero_shot_score_reference.csv`, `d1.zero_shot_score`, with a test).
+  - Primary hypotheses: D1-H1 (validity) and D1-H4′ (event-level vs topology-level calibration: excess risk, paired Wilcoxon on the 8 test topologies).
+  - D1-H2 (learned score) becomes secondary and is expected to fail.
+  - `# DEVIATION:` this changes the pre-registered primary score and hypotheses. The original text is kept in the addendum, and A1 is appended below it with the date and the reason.

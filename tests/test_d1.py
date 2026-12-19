@@ -47,3 +47,11 @@ def test_crc_threshold_respects_bound_and_is_inf_when_too_few_topologies():
 def test_rank_normalise():
     assert d1.rank_normalise(np.array([3.0, 1.0, 2.0])).tolist() == [1.0, 0.0, 0.5]
     assert d1.rank_normalise(np.array([1.0, 1.0])).tolist() == [0.5, 0.5]
+
+
+def test_zero_shot_score_monotone_and_bounded():
+    ref = np.array([0.0, 0.25, 0.5, 0.75])
+    s = d1.zero_shot_score(np.array([1.5, 1.0, 0.85, 0.75, -1.0]), ref)
+    assert s[0] == 0.0 and s[-1] == 1.0
+    assert all(a <= b for a, b in zip(s, s[1:]))   # lower zero-shot performance -> higher score
+    assert d1.zero_shot_score(np.array([0.75]), ref)[0] == 0.375   # tie with 0.25 -> mid-rank

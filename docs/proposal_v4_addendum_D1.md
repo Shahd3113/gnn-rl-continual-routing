@@ -120,3 +120,39 @@ For a GNN routing policy that meets a shifted version of a network it has not be
 | P3 | Topology selection script (§3.1), event and label pipeline for new topologies, calibration and evaluation code, tests; smoke test with a measured time estimate | — |
 | P4 | Calibration-topology runs on Kaggle; label quality checks (§3.3); freeze τ̂ and commit | Kaggle |
 | P5 | Test-topology runs; single evaluation; report | Kaggle |
+
+---
+
+## Amendment A1 (2026-12-19): made after the P2 no-go, before any calibration or test data
+
+*Decided by the researcher (option A) after step P2 (`results/d1_feasibility/20261219T170417Z_seed0`).*
+*P2 found that the learned hurdle score does not beat the zero-shot score on held-out families (AUC difference ≥ 0.03 in only 1 of 3).*
+*No data from the new topologies exists yet. The text of §0–§7 above is kept unchanged for the record. Where this amendment differs from it, this amendment applies.*
+
+**A1.1 Primary score.**
+- The primary score is now the **zero-shot score**: s_zs(e) = F_design(1 − P_norm_zero_shot(e)).
+  - F_design is the empirical CDF (mid-rank for ties) of the 345 design-data values of 1 − P_norm_zero_shot.
+  - It is frozen in `configs/d1/zero_shot_score_reference.csv` and implemented in `few.early_warning.d1.zero_shot_score`.
+  - Values outside the design range map to 0 or 1.
+- This replaces the within-set rank normalisation of §4, which would have used test-set information.
+- The D1-hurdle (§4) becomes a **secondary** score. It is fitted exactly as in §4.
+
+**A1.2 Primary hypotheses** (Holm across the two):
+- **D1-H1 (validity)**, as in §5, but for the zero-shot score calibrated by topology-level conformal risk control (ε = 0.20).
+- **D1-H4′ (grouping matters)**, promoted from secondary and made testable:
+  - Two rules use the same score and the same 10 calibration topologies:
+    - **event-level** conformal risk control: all calibration events pooled and treated as exchangeable; the loss is the pooled miss rate, with n = the number of pooled beneficial events;
+    - **topology-level** conformal risk control (§2).
+  - Metric: per-topology excess risk max(0, L_T − ε) on the 8 test topologies.
+  - Test: one-sided paired Wilcoxon, testing whether event-level excess risk is greater than topology-level excess risk, p < 0.05. Counts of topologies with L_T > ε are also reported.
+  - **Supporting analysis:** the same comparison by leave-one-topology-out over the 10 calibration topologies. It is labelled supporting, because those topologies also fix τ̂.
+
+**A1.3 Secondary hypotheses** (Holm within the family):
+- **D1-H2 (efficiency of the learned score)**, unchanged in form: hurdle coverage minus zero-shot coverage ≥ 0.10. Given P2, it is **expected to fail**. It is reported in all cases.
+- **D1-H3 (regret)**, unchanged.
+- The ε = 0.10 analysis is unchanged.
+
+**A1.4 Reporting.**
+- The intended headline, if D1-H1 holds, is: "A cheap zero-shot check, calibrated at topology level, gives a keep-or-adapt rule whose miss rate on unseen topologies is controlled; event-level calibration does not (if D1-H4′ holds); the learned pre-update features do not improve it (if D1-H2 fails)."
+- No result may be described as a success of the FEW features unless D1-H2 holds.
+- §3 (data and stop rules), §6 and §7 (steps P3–P5) are unchanged.

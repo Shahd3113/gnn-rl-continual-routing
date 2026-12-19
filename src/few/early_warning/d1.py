@@ -74,3 +74,17 @@ def rank_normalise(x: np.ndarray) -> np.ndarray:
         return np.full(len(x), 0.5)
     r = x.rank(method="average").to_numpy()
     return (r - r.min()) / (r.max() - r.min())
+
+
+def zero_shot_score(p_zs: np.ndarray, reference: np.ndarray) -> np.ndarray:
+    """Primary D1 score after amendment A1: frozen empirical CDF of ``1 - P_norm_zero_shot``.
+
+    ``reference`` holds the design-data values of ``1 - P_norm_zero_shot``
+    (``configs/d1/zero_shot_score_reference.csv``); the map is fixed and uses no calibration or
+    test data. Ties share the mid-rank; values outside the design range map to 0 or 1.
+    """
+    ref = np.sort(np.asarray(reference, dtype=float))
+    x = 1.0 - np.asarray(p_zs, dtype=float)
+    lo = np.searchsorted(ref, x, side="left")
+    hi = np.searchsorted(ref, x, side="right")
+    return (lo + hi) / (2.0 * len(ref))
