@@ -6,6 +6,8 @@ You need two files:
 
 Nothing else has to be downloaded. The Phase 3 guide is `KAGGLE_PHASE3.md`.
 
+**Current step (D1 P4, calibration topologies): see `KAGGLE_D1.md`.** This file documents the completed Phase 4 run.
+
 ## What is already done (in the ZIP)
 
 | Step | Run folder | Status |

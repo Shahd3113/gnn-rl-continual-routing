@@ -464,3 +464,20 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 - Smoke run `results/d1_events/20261219T173509Z_seed9_smoke` (2 spare networks, tiny budgets): all 4 steps finish.
   - `analyze_d1.py freeze` on it stops at the §3.3 rule, as it should with 1 seed and 2 topologies.
   - Its labels come from policies trained for 4,096 steps and mean nothing.
+- Timing run `results/d1_events/20261219T173646Z_seed9_timing` (variant `timing`: full budgets, spare network Globenet only, 2 events, seed index 6, 4-core container). Total 1,025 s.
+  - Step 1 per topology: calibration 429 s, base policy 308 s, history 123 s, refs 8 s.
+  - Features: 4 jobs in 20 s.
+  - Labels: adapt 26.5–31.9 s per job (n = 4), retrain 134 s (n = 1).
+  - The run started from commit 441d0b4 with uncommitted P3 code (`-dirty` in `meta.json`). That code was committed unchanged as 6588179 before the run ended.
+  - Extrapolation: P4 (10 topologies, 900 label jobs) about 4.0 h here and about 10–11 h on Kaggle; P5 (8 topologies, 720 jobs) about 3.1 h here and about 8 h on Kaggle.
+  - The Kaggle factor of about 2.6 is inferred from Phase 4 (16.5 Kaggle hours against about 6.4 h estimated here). It was not measured for D1. Details are in `KAGGLE_D1.md`.
+- Finding to report: on Globenet, calibration gave **no small-bin regimes** under the fixed Phase 2 edges [0.01246, 0.12044]. S1 had 24 large and 21 medium regimes, S2 14 / 16, S3 14 / 13.
+  - So every "small" event on Globenet is filled from the medium bin by the A2.2 shortfall rule (`bin` vs `bin_requested` in `events.csv`).
+  - The edges were set on SNDlib networks. The same may happen on the calibration and test networks.
+  - No rule is changed: the A2.2 rule already covers it and every filled event is recorded.
+- The P4 notebook `notebooks/d1_p4_calibration.ipynb` was checked in a mock Kaggle layout, from the ZIP:
+  - smoke mode ran end to end in 176 s, with 86 tests passed;
+  - the freeze stop rule fired as expected;
+  - full mode with `SESSION_HOURS = 0.06` stopped at the budget and wrote `d1_checkpoint.zip`;
+  - a second session with `PREVIOUS_RUN = 'auto'` found the run inside that zip and resumed it.
+- The Kaggle guide is `KAGGLE_D1.md`. **P3 ends here. P4 (calibration runs on Kaggle) is not started; it waits for the researcher's approval.**
