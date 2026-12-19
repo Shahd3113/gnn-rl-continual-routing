@@ -398,3 +398,18 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - Under the proposal (§Gate B and the risk table), Part B is written as a negative result rather than going on to the E6 triage.
   - The zero-shot-only predictor matches or beats FEW for y_G ("H5 rejected → a zero-shot check is the practical recommendation").
   - Whether to follow that is the researcher's decision.
+
+**2026-12-18/19: Research pivot investigation and D1 pre-registration.**
+- At the researcher's request, an audit and literature review of the project after Gate B. No code, config or result file was changed during it, and no experiment was run.
+  - The only computations were summary statistics on the 1,380 per-seed labels parsed from the Kaggle logs, rounded to 3 decimals.
+  - Report: `docs/research/RESEARCH_PIVOT_REPORT.md`.
+- Main label findings (exploratory):
+  - y_G is zero-inflated: about 73% of adapt events have |y_G| < 0.005, and the median is 0.
+  - y_F at h = 1 is noise (split-seed ρ 0.135).
+  - The same shift's adapt gain correlates only 0.13–0.35 across histories.
+- Gate B stays a negative result, and H4/H5 stay as recorded.
+- 2026-12-19: the researcher accepted direction D1 (certified keep-or-adapt decisions under topology shift).
+  - Pre-registration: `docs/proposal_v4_addendum_D1.md`. It contains new hypotheses D1-H1..H4, δ = 0.01, ε = 0.20, a topology-level conformal risk control loss, a topology selection rule with seed 20261219, new disjoint seeds, stop rules, and steps P1–P5.
+  - ε and δ were chosen with the design data (Phase 4 events) only. On that data, always-keep misses all beneficial events, and the always-keep gain forgone is about 0.009–0.011 P_norm.
+  - The loss differs from §6.1 of the pivot report. The reason is recorded in the report's erratum.
+- Next step P2 (feasibility check) needs `phase4_results.zip`, which has not yet arrived.
