@@ -445,3 +445,13 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - Primary hypotheses: D1-H1 (validity) and D1-H4′ (event-level vs topology-level calibration: excess risk, paired Wilcoxon on the 8 test topologies).
   - D1-H2 (learned score) becomes secondary and is expected to fail.
   - `# DEVIATION:` this changes the pre-registered primary score and hypotheses. The original text is kept in the addendum, and A1 is appended below it with the date and the reason.
+
+**2026-12-19: D1 step P3 (part 1): topology selection, committed before any data on these networks.**
+- `scripts/select_d1_topologies.py` was run on the 261 GraphML files of the Topology Zoo archive (`sources/`, sparse clone of the Zoo author's GitHub repository). Output: `configs/d1/topologies.json`. Of the 261 files, 78 are eligible.
+  - Calibration (10): EliBackbone, Missouri, PionierL3, HiberniaGlobal, Cwix, Karen, Garr201201, AsnetAm, Packetexchange, Esnet.
+  - Test (8): Ntt, Agis, BeyondTheNetwork, Arpanet19728, Shentel, BtNorthAmerica, Darkstrand, Funet.
+- `# DEVIATION` (clarification of addendum §3.1): only the latest dated version of each network is eligible. The Zoo holds e.g. 31 versions of GARR, and these are not independent topologies.
+  - A first run parsed versions of unequal length wrongly (Arpanet 19728 compared as smaller than 196912), giving 77 eligible networks and a different draw.
+  - That bug was fixed (versions are now compared as year, month) and covered by a test before anything was done with either draw. The draw above comes from the fixed script, and it is the only one used.
+- `scripts/prepare_d1_data.py` downloaded the 18 files plus 2 spare networks (Globenet, Renater2010: the next two in the draw order, used only for the smoke and timing runs). It processed them into `data/processed/topologies/`.
+  - The manifest with SHA-256 checksums is in `data/manifests/d1_topologyzoo.json`. Sizes match the selection table.

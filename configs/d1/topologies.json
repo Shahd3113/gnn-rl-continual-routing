@@ -1,0 +1,3836 @@
+{
+ "rule": "proposal v4 addendum \u00a73.1 (+ latest-version clarification)",
+ "seed": 20261219,
+ "n_files": 261,
+ "n_eligible": 78,
+ "calibration": [
+  {
+   "name": "EliBackbone",
+   "nodes": 20,
+   "edges": 30
+  },
+  {
+   "name": "Missouri",
+   "nodes": 67,
+   "edges": 83
+  },
+  {
+   "name": "PionierL3",
+   "nodes": 38,
+   "edges": 45
+  },
+  {
+   "name": "HiberniaGlobal",
+   "nodes": 55,
+   "edges": 81
+  },
+  {
+   "name": "Cwix",
+   "nodes": 36,
+   "edges": 41
+  },
+  {
+   "name": "Karen",
+   "nodes": 25,
+   "edges": 28
+  },
+  {
+   "name": "Garr201201",
+   "nodes": 61,
+   "edges": 75
+  },
+  {
+   "name": "AsnetAm",
+   "nodes": 65,
+   "edges": 77
+  },
+  {
+   "name": "Packetexchange",
+   "nodes": 21,
+   "edges": 27
+  },
+  {
+   "name": "Esnet",
+   "nodes": 68,
+   "edges": 79
+  }
+ ],
+ "test": [
+  {
+   "name": "Ntt",
+   "nodes": 32,
+   "edges": 63
+  },
+  {
+   "name": "Agis",
+   "nodes": 25,
+   "edges": 30
+  },
+  {
+   "name": "BeyondTheNetwork",
+   "nodes": 53,
+   "edges": 65
+  },
+  {
+   "name": "Arpanet19728",
+   "nodes": 29,
+   "edges": 32
+  },
+  {
+   "name": "Shentel",
+   "nodes": 28,
+   "edges": 35
+  },
+  {
+   "name": "BtNorthAmerica",
+   "nodes": 36,
+   "edges": 76
+  },
+  {
+   "name": "Darkstrand",
+   "nodes": 28,
+   "edges": 31
+  },
+  {
+   "name": "Funet",
+   "nodes": 26,
+   "edges": 30
+  }
+ ],
+ "draw_order": [
+  "EliBackbone",
+  "Missouri",
+  "PionierL3",
+  "HiberniaGlobal",
+  "Cwix",
+  "Karen",
+  "Garr201201",
+  "AsnetAm",
+  "Packetexchange",
+  "Esnet",
+  "Ntt",
+  "Agis",
+  "BeyondTheNetwork",
+  "Arpanet19728",
+  "Shentel",
+  "BtNorthAmerica",
+  "Darkstrand",
+  "Funet",
+  "Globenet",
+  "Renater2010",
+  "Janetbackbone",
+  "DeutscheTelekom",
+  "PionierL1",
+  "CrlNetworkServices",
+  "Iinet",
+  "Iris",
+  "Aconet",
+  "HiberniaUs",
+  "Oxford",
+  "Bandcon",
+  "Digex",
+  "BtLatinAmerica",
+  "Integra",
+  "AttMpls",
+  "Biznet",
+  "Quest",
+  "Iij",
+  "Palmetto",
+  "Bellsouth",
+  "Bellcanada",
+  "Uunet",
+  "GtsRomania",
+  "Janetlense",
+  "IowaStatewideFiberMap",
+  "Switch",
+  "Uninett2011",
+  "Canerie",
+  "Tw",
+  "Internode",
+  "Ntelos",
+  "Sunet",
+  "Cesnet201006",
+  "Niif",
+  "Dfn",
+  "SwitchL3",
+  "Belnet2010",
+  "Surfnet",
+  "GtsPoland",
+  "Grnet",
+  "HurricaneElectric",
+  "NetworkUsa",
+  "Cernet",
+  "UsSignal",
+  "Arnes",
+  "Intranetwork",
+  "WideJpn",
+  "Bics",
+  "Chinanet",
+  "Abvt",
+  "Tinet",
+  "BtAsiaPac",
+  "Marnet",
+  "Xeex",
+  "Columbus",
+  "Evolink",
+  "Xspedius",
+  "Intellifiber",
+  "BtEurope"
+ ],
+ "table": [
+  {
+   "file": "Aarnet.graphml",
+   "name": "Aarnet",
+   "network": "aarnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 19,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Abilene.graphml",
+   "name": "Abilene",
+   "network": "abilene",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 11,
+   "edges": 14,
+   "error": null,
+   "eligible": false,
+   "reasons": "excluded network;node count"
+  },
+  {
+   "file": "Abvt.graphml",
+   "name": "Abvt",
+   "network": "abvt",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 23,
+   "edges": 31,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Aconet.graphml",
+   "name": "Aconet",
+   "network": "aconet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 23,
+   "edges": 31,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Agis.graphml",
+   "name": "Agis",
+   "network": "agis",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 25,
+   "edges": 30,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Ai3.graphml",
+   "name": "Ai3",
+   "network": "ai3",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 10,
+   "edges": 9,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Airtel.graphml",
+   "name": "Airtel",
+   "network": "airtel",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 16,
+   "edges": 26,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Amres.graphml",
+   "name": "Amres",
+   "network": "amres",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 25,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Ans.graphml",
+   "name": "Ans",
+   "network": "ans",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 18,
+   "edges": 25,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Arn.graphml",
+   "name": "Arn",
+   "network": "arn",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 30,
+   "edges": 29,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Arnes.graphml",
+   "name": "Arnes",
+   "network": "arnes",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 34,
+   "edges": 46,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Arpanet196912.graphml",
+   "name": "Arpanet196912",
+   "network": "arpanet",
+   "version": [
+    1969,
+    12
+   ],
+   "nodes": 4,
+   "edges": 4,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count;edge ratio"
+  },
+  {
+   "file": "Arpanet19706.graphml",
+   "name": "Arpanet19706",
+   "network": "arpanet",
+   "version": [
+    1970,
+    6
+   ],
+   "nodes": 9,
+   "edges": 10,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count"
+  },
+  {
+   "file": "Arpanet19719.graphml",
+   "name": "Arpanet19719",
+   "network": "arpanet",
+   "version": [
+    1971,
+    9
+   ],
+   "nodes": 18,
+   "edges": 22,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count"
+  },
+  {
+   "file": "Arpanet19723.graphml",
+   "name": "Arpanet19723",
+   "network": "arpanet",
+   "version": [
+    1972,
+    3
+   ],
+   "nodes": 25,
+   "edges": 28,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Arpanet19728.graphml",
+   "name": "Arpanet19728",
+   "network": "arpanet",
+   "version": [
+    1972,
+    8
+   ],
+   "nodes": 29,
+   "edges": 32,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "AsnetAm.graphml",
+   "name": "AsnetAm",
+   "network": "asnetam",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 65,
+   "edges": 77,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Atmnet.graphml",
+   "name": "Atmnet",
+   "network": "atmnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 21,
+   "edges": 22,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "AttMpls.graphml",
+   "name": "AttMpls",
+   "network": "attmpls",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 25,
+   "edges": 56,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Azrena.graphml",
+   "name": "Azrena",
+   "network": "azrena",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 22,
+   "edges": 21,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Bandcon.graphml",
+   "name": "Bandcon",
+   "network": "bandcon",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 21,
+   "edges": 28,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Basnet.graphml",
+   "name": "Basnet",
+   "network": "basnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 7,
+   "edges": 6,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Bbnplanet.graphml",
+   "name": "Bbnplanet",
+   "network": "bbnplanet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 27,
+   "edges": 28,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Bellcanada.graphml",
+   "name": "Bellcanada",
+   "network": "bellcanada",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 48,
+   "edges": 64,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Bellsouth.graphml",
+   "name": "Bellsouth",
+   "network": "bellsouth",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 51,
+   "edges": 66,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Belnet2003.graphml",
+   "name": "Belnet2003",
+   "network": "belnet",
+   "version": [
+    2003,
+    0
+   ],
+   "nodes": 23,
+   "edges": 39,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Belnet2004.graphml",
+   "name": "Belnet2004",
+   "network": "belnet",
+   "version": [
+    2004,
+    0
+   ],
+   "nodes": 23,
+   "edges": 39,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Belnet2005.graphml",
+   "name": "Belnet2005",
+   "network": "belnet",
+   "version": [
+    2005,
+    0
+   ],
+   "nodes": 23,
+   "edges": 41,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Belnet2006.graphml",
+   "name": "Belnet2006",
+   "network": "belnet",
+   "version": [
+    2006,
+    0
+   ],
+   "nodes": 23,
+   "edges": 41,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Belnet2007.graphml",
+   "name": "Belnet2007",
+   "network": "belnet",
+   "version": [
+    2007,
+    0
+   ],
+   "nodes": 21,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Belnet2008.graphml",
+   "name": "Belnet2008",
+   "network": "belnet",
+   "version": [
+    2008,
+    0
+   ],
+   "nodes": 21,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Belnet2009.graphml",
+   "name": "Belnet2009",
+   "network": "belnet",
+   "version": [
+    2009,
+    0
+   ],
+   "nodes": 21,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Belnet2010.graphml",
+   "name": "Belnet2010",
+   "network": "belnet",
+   "version": [
+    2010,
+    0
+   ],
+   "nodes": 22,
+   "edges": 25,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "BeyondTheNetwork.graphml",
+   "name": "BeyondTheNetwork",
+   "network": "beyondthenetwork",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 53,
+   "edges": 65,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Bics.graphml",
+   "name": "Bics",
+   "network": "bics",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 33,
+   "edges": 48,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Biznet.graphml",
+   "name": "Biznet",
+   "network": "biznet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 29,
+   "edges": 33,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Bren.graphml",
+   "name": "Bren",
+   "network": "bren",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 37,
+   "edges": 38,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "BsonetEurope.graphml",
+   "name": "BsonetEurope",
+   "network": "bsoneteurope",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 18,
+   "edges": 23,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "BtAsiaPac.graphml",
+   "name": "BtAsiaPac",
+   "network": "btasiapac",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 20,
+   "edges": 31,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "BtEurope.graphml",
+   "name": "BtEurope",
+   "network": "bteurope",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 24,
+   "edges": 37,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "BtLatinAmerica.graphml",
+   "name": "BtLatinAmerica",
+   "network": "btlatinamerica",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 45,
+   "edges": 50,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "BtNorthAmerica.graphml",
+   "name": "BtNorthAmerica",
+   "network": "btnorthamerica",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 36,
+   "edges": 76,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Canerie.graphml",
+   "name": "Canerie",
+   "network": "canerie",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 32,
+   "edges": 41,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Carnet.graphml",
+   "name": "Carnet",
+   "network": "carnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 44,
+   "edges": 43,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Cernet.graphml",
+   "name": "Cernet",
+   "network": "cernet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 41,
+   "edges": 58,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Cesnet1993.graphml",
+   "name": "Cesnet1993",
+   "network": "cesnet",
+   "version": [
+    1993,
+    0
+   ],
+   "nodes": 10,
+   "edges": 9,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count;edge ratio"
+  },
+  {
+   "file": "Cesnet1997.graphml",
+   "name": "Cesnet1997",
+   "network": "cesnet",
+   "version": [
+    1997,
+    0
+   ],
+   "nodes": 13,
+   "edges": 12,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count;edge ratio"
+  },
+  {
+   "file": "Cesnet1999.graphml",
+   "name": "Cesnet1999",
+   "network": "cesnet",
+   "version": [
+    1999,
+    0
+   ],
+   "nodes": 13,
+   "edges": 12,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count;edge ratio"
+  },
+  {
+   "file": "Cesnet2001.graphml",
+   "name": "Cesnet2001",
+   "network": "cesnet",
+   "version": [
+    2001,
+    0
+   ],
+   "nodes": 23,
+   "edges": 23,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;edge ratio"
+  },
+  {
+   "file": "Cesnet200304.graphml",
+   "name": "Cesnet200304",
+   "network": "cesnet",
+   "version": [
+    2003,
+    4
+   ],
+   "nodes": 29,
+   "edges": 33,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Cesnet200511.graphml",
+   "name": "Cesnet200511",
+   "network": "cesnet",
+   "version": [
+    2005,
+    11
+   ],
+   "nodes": 39,
+   "edges": 44,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Cesnet200603.graphml",
+   "name": "Cesnet200603",
+   "network": "cesnet",
+   "version": [
+    2006,
+    3
+   ],
+   "nodes": 39,
+   "edges": 44,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Cesnet200706.graphml",
+   "name": "Cesnet200706",
+   "network": "cesnet",
+   "version": [
+    2007,
+    6
+   ],
+   "nodes": 44,
+   "edges": 51,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Cesnet201006.graphml",
+   "name": "Cesnet201006",
+   "network": "cesnet",
+   "version": [
+    2010,
+    6
+   ],
+   "nodes": 52,
+   "edges": 63,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Chinanet.graphml",
+   "name": "Chinanet",
+   "network": "chinanet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 42,
+   "edges": 66,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Claranet.graphml",
+   "name": "Claranet",
+   "network": "claranet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 15,
+   "edges": 18,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Cogentco.graphml",
+   "name": "Cogentco",
+   "network": "cogentco",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 197,
+   "edges": 243,
+   "error": null,
+   "eligible": false,
+   "reasons": "excluded network;node count"
+  },
+  {
+   "file": "Colt.graphml",
+   "name": "Colt",
+   "network": "colt",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 153,
+   "edges": 177,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Columbus.graphml",
+   "name": "Columbus",
+   "network": "columbus",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 70,
+   "edges": 85,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Compuserve.graphml",
+   "name": "Compuserve",
+   "network": "compuserve",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 14,
+   "edges": 17,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "CrlNetworkServices.graphml",
+   "name": "CrlNetworkServices",
+   "network": "crlnetworkservices",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 33,
+   "edges": 38,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Cudi.graphml",
+   "name": "Cudi",
+   "network": "cudi",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 51,
+   "edges": 52,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Cwix.graphml",
+   "name": "Cwix",
+   "network": "cwix",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 36,
+   "edges": 41,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Cynet.graphml",
+   "name": "Cynet",
+   "network": "cynet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 30,
+   "edges": 29,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Darkstrand.graphml",
+   "name": "Darkstrand",
+   "network": "darkstrand",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 28,
+   "edges": 31,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Dataxchange.graphml",
+   "name": "Dataxchange",
+   "network": "dataxchange",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 6,
+   "edges": 11,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Deltacom.graphml",
+   "name": "Deltacom",
+   "network": "deltacom",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 113,
+   "edges": 161,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "DeutscheTelekom.graphml",
+   "name": "DeutscheTelekom",
+   "network": "deutschetelekom",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 30,
+   "edges": 55,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Dfn.graphml",
+   "name": "Dfn",
+   "network": "dfn",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 58,
+   "edges": 87,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "DialtelecomCz.graphml",
+   "name": "DialtelecomCz",
+   "network": "dialtelecomcz",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 138,
+   "edges": 151,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Digex.graphml",
+   "name": "Digex",
+   "network": "digex",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 31,
+   "edges": 35,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Easynet.graphml",
+   "name": "Easynet",
+   "network": "easynet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 19,
+   "edges": 26,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Eenet.graphml",
+   "name": "Eenet",
+   "network": "eenet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 13,
+   "edges": 13,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "EliBackbone.graphml",
+   "name": "EliBackbone",
+   "network": "elibackbone",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 20,
+   "edges": 30,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Epoch.graphml",
+   "name": "Epoch",
+   "network": "epoch",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 6,
+   "edges": 7,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Ernet.graphml",
+   "name": "Ernet",
+   "network": "ernet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 30,
+   "edges": 32,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Esnet.graphml",
+   "name": "Esnet",
+   "network": "esnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 68,
+   "edges": 79,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Eunetworks.graphml",
+   "name": "Eunetworks",
+   "network": "eunetworks",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 14,
+   "edges": 16,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Evolink.graphml",
+   "name": "Evolink",
+   "network": "evolink",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 37,
+   "edges": 45,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Fatman.graphml",
+   "name": "Fatman",
+   "network": "fatman",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 17,
+   "edges": 21,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Fccn.graphml",
+   "name": "Fccn",
+   "network": "fccn",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 23,
+   "edges": 25,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Forthnet.graphml",
+   "name": "Forthnet",
+   "network": "forthnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 62,
+   "edges": 62,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Funet.graphml",
+   "name": "Funet",
+   "network": "funet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 26,
+   "edges": 30,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Gambia.graphml",
+   "name": "Gambia",
+   "network": "gambia",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 28,
+   "edges": 28,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Garr199901.graphml",
+   "name": "Garr199901",
+   "network": "garr",
+   "version": [
+    1999,
+    1
+   ],
+   "nodes": 16,
+   "edges": 18,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count"
+  },
+  {
+   "file": "Garr199904.graphml",
+   "name": "Garr199904",
+   "network": "garr",
+   "version": [
+    1999,
+    4
+   ],
+   "nodes": 23,
+   "edges": 25,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;edge ratio"
+  },
+  {
+   "file": "Garr199905.graphml",
+   "name": "Garr199905",
+   "network": "garr",
+   "version": [
+    1999,
+    5
+   ],
+   "nodes": 23,
+   "edges": 25,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;edge ratio"
+  },
+  {
+   "file": "Garr200109.graphml",
+   "name": "Garr200109",
+   "network": "garr",
+   "version": [
+    2001,
+    9
+   ],
+   "nodes": 22,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;edge ratio"
+  },
+  {
+   "file": "Garr200112.graphml",
+   "name": "Garr200112",
+   "network": "garr",
+   "version": [
+    2001,
+    12
+   ],
+   "nodes": 24,
+   "edges": 26,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;edge ratio"
+  },
+  {
+   "file": "Garr200212.graphml",
+   "name": "Garr200212",
+   "network": "garr",
+   "version": [
+    2002,
+    12
+   ],
+   "nodes": 27,
+   "edges": 28,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;edge ratio"
+  },
+  {
+   "file": "Garr200404.graphml",
+   "name": "Garr200404",
+   "network": "garr",
+   "version": [
+    2004,
+    4
+   ],
+   "nodes": 22,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;edge ratio"
+  },
+  {
+   "file": "Garr200902.graphml",
+   "name": "Garr200902",
+   "network": "garr",
+   "version": [
+    2009,
+    2
+   ],
+   "nodes": 54,
+   "edges": 68,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr200908.graphml",
+   "name": "Garr200908",
+   "network": "garr",
+   "version": [
+    2009,
+    8
+   ],
+   "nodes": 54,
+   "edges": 68,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr200909.graphml",
+   "name": "Garr200909",
+   "network": "garr",
+   "version": [
+    2009,
+    9
+   ],
+   "nodes": 55,
+   "edges": 69,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr200912.graphml",
+   "name": "Garr200912",
+   "network": "garr",
+   "version": [
+    2009,
+    12
+   ],
+   "nodes": 54,
+   "edges": 68,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201001.graphml",
+   "name": "Garr201001",
+   "network": "garr",
+   "version": [
+    2010,
+    1
+   ],
+   "nodes": 54,
+   "edges": 68,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201003.graphml",
+   "name": "Garr201003",
+   "network": "garr",
+   "version": [
+    2010,
+    3
+   ],
+   "nodes": 54,
+   "edges": 68,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201004.graphml",
+   "name": "Garr201004",
+   "network": "garr",
+   "version": [
+    2010,
+    4
+   ],
+   "nodes": 54,
+   "edges": 68,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201005.graphml",
+   "name": "Garr201005",
+   "network": "garr",
+   "version": [
+    2010,
+    5
+   ],
+   "nodes": 55,
+   "edges": 69,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201007.graphml",
+   "name": "Garr201007",
+   "network": "garr",
+   "version": [
+    2010,
+    7
+   ],
+   "nodes": 55,
+   "edges": 69,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201008.graphml",
+   "name": "Garr201008",
+   "network": "garr",
+   "version": [
+    2010,
+    8
+   ],
+   "nodes": 55,
+   "edges": 69,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201010.graphml",
+   "name": "Garr201010",
+   "network": "garr",
+   "version": [
+    2010,
+    10
+   ],
+   "nodes": 56,
+   "edges": 70,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201012.graphml",
+   "name": "Garr201012",
+   "network": "garr",
+   "version": [
+    2010,
+    12
+   ],
+   "nodes": 56,
+   "edges": 70,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201101.graphml",
+   "name": "Garr201101",
+   "network": "garr",
+   "version": [
+    2011,
+    1
+   ],
+   "nodes": 56,
+   "edges": 70,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201102.graphml",
+   "name": "Garr201102",
+   "network": "garr",
+   "version": [
+    2011,
+    2
+   ],
+   "nodes": 57,
+   "edges": 71,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201103.graphml",
+   "name": "Garr201103",
+   "network": "garr",
+   "version": [
+    2011,
+    3
+   ],
+   "nodes": 58,
+   "edges": 72,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201104.graphml",
+   "name": "Garr201104",
+   "network": "garr",
+   "version": [
+    2011,
+    4
+   ],
+   "nodes": 59,
+   "edges": 74,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201105.graphml",
+   "name": "Garr201105",
+   "network": "garr",
+   "version": [
+    2011,
+    5
+   ],
+   "nodes": 59,
+   "edges": 74,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201107.graphml",
+   "name": "Garr201107",
+   "network": "garr",
+   "version": [
+    2011,
+    7
+   ],
+   "nodes": 59,
+   "edges": 74,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201108.graphml",
+   "name": "Garr201108",
+   "network": "garr",
+   "version": [
+    2011,
+    8
+   ],
+   "nodes": 59,
+   "edges": 74,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201109.graphml",
+   "name": "Garr201109",
+   "network": "garr",
+   "version": [
+    2011,
+    9
+   ],
+   "nodes": 59,
+   "edges": 74,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201110.graphml",
+   "name": "Garr201110",
+   "network": "garr",
+   "version": [
+    2011,
+    10
+   ],
+   "nodes": 59,
+   "edges": 74,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201111.graphml",
+   "name": "Garr201111",
+   "network": "garr",
+   "version": [
+    2011,
+    11
+   ],
+   "nodes": 60,
+   "edges": 74,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201112.graphml",
+   "name": "Garr201112",
+   "network": "garr",
+   "version": [
+    2011,
+    12
+   ],
+   "nodes": 61,
+   "edges": 75,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Garr201201.graphml",
+   "name": "Garr201201",
+   "network": "garr",
+   "version": [
+    2012,
+    1
+   ],
+   "nodes": 61,
+   "edges": 75,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Gblnet.graphml",
+   "name": "Gblnet",
+   "network": "gblnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 8,
+   "edges": 7,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Geant2001.graphml",
+   "name": "Geant2001",
+   "network": "geant",
+   "version": [
+    2001,
+    0
+   ],
+   "nodes": 27,
+   "edges": 38,
+   "error": null,
+   "eligible": false,
+   "reasons": "excluded network;older version"
+  },
+  {
+   "file": "Geant2009.graphml",
+   "name": "Geant2009",
+   "network": "geant",
+   "version": [
+    2009,
+    0
+   ],
+   "nodes": 34,
+   "edges": 52,
+   "error": null,
+   "eligible": false,
+   "reasons": "excluded network;older version"
+  },
+  {
+   "file": "Geant2010.graphml",
+   "name": "Geant2010",
+   "network": "geant",
+   "version": [
+    2010,
+    0
+   ],
+   "nodes": 37,
+   "edges": 56,
+   "error": null,
+   "eligible": false,
+   "reasons": "excluded network;older version"
+  },
+  {
+   "file": "Geant2012.graphml",
+   "name": "Geant2012",
+   "network": "geant",
+   "version": [
+    2012,
+    0
+   ],
+   "nodes": 40,
+   "edges": 61,
+   "error": null,
+   "eligible": false,
+   "reasons": "excluded network"
+  },
+  {
+   "file": "Getnet.graphml",
+   "name": "Getnet",
+   "network": "getnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 7,
+   "edges": 8,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Globalcenter.graphml",
+   "name": "Globalcenter",
+   "network": "globalcenter",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 9,
+   "edges": 36,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Globenet.graphml",
+   "name": "Globenet",
+   "network": "globenet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 67,
+   "edges": 95,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Goodnet.graphml",
+   "name": "Goodnet",
+   "network": "goodnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 17,
+   "edges": 31,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Grena.graphml",
+   "name": "Grena",
+   "network": "grena",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 16,
+   "edges": 15,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Gridnet.graphml",
+   "name": "Gridnet",
+   "network": "gridnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 9,
+   "edges": 20,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Grnet.graphml",
+   "name": "Grnet",
+   "network": "grnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 37,
+   "edges": 42,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "GtsCe.graphml",
+   "name": "GtsCe",
+   "network": "gtsce",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 149,
+   "edges": 193,
+   "error": null,
+   "eligible": false,
+   "reasons": "excluded network;node count"
+  },
+  {
+   "file": "GtsCzechRepublic.graphml",
+   "name": "GtsCzechRepublic",
+   "network": "gtsczechrepublic",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 32,
+   "edges": 33,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "GtsHungary.graphml",
+   "name": "GtsHungary",
+   "network": "gtshungary",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 30,
+   "edges": 31,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "GtsPoland.graphml",
+   "name": "GtsPoland",
+   "network": "gtspoland",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 33,
+   "edges": 37,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "GtsRomania.graphml",
+   "name": "GtsRomania",
+   "network": "gtsromania",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 21,
+   "edges": 24,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "GtsSlovakia.graphml",
+   "name": "GtsSlovakia",
+   "network": "gtsslovakia",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 35,
+   "edges": 37,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Harnet.graphml",
+   "name": "Harnet",
+   "network": "harnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 21,
+   "edges": 23,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Heanet.graphml",
+   "name": "Heanet",
+   "network": "heanet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 7,
+   "edges": 11,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "HiberniaCanada.graphml",
+   "name": "HiberniaCanada",
+   "network": "hiberniacanada",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 13,
+   "edges": 14,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "HiberniaGlobal.graphml",
+   "name": "HiberniaGlobal",
+   "network": "hiberniaglobal",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 55,
+   "edges": 81,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "HiberniaIreland.graphml",
+   "name": "HiberniaIreland",
+   "network": "hiberniaireland",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 8,
+   "edges": 8,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "HiberniaNireland.graphml",
+   "name": "HiberniaNireland",
+   "network": "hibernianireland",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 18,
+   "edges": 21,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "HiberniaUk.graphml",
+   "name": "HiberniaUk",
+   "network": "hiberniauk",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 15,
+   "edges": 15,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "HiberniaUs.graphml",
+   "name": "HiberniaUs",
+   "network": "hiberniaus",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 22,
+   "edges": 29,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Highwinds.graphml",
+   "name": "Highwinds",
+   "network": "highwinds",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 18,
+   "edges": 31,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "HostwayInternational.graphml",
+   "name": "HostwayInternational",
+   "network": "hostwayinternational",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 16,
+   "edges": 21,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "HurricaneElectric.graphml",
+   "name": "HurricaneElectric",
+   "network": "hurricaneelectric",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 24,
+   "edges": 37,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Ibm.graphml",
+   "name": "Ibm",
+   "network": "ibm",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 18,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Iij.graphml",
+   "name": "Iij",
+   "network": "iij",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 37,
+   "edges": 65,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Iinet.graphml",
+   "name": "Iinet",
+   "network": "iinet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 31,
+   "edges": 35,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Ilan.graphml",
+   "name": "Ilan",
+   "network": "ilan",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 14,
+   "edges": 15,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Integra.graphml",
+   "name": "Integra",
+   "network": "integra",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 27,
+   "edges": 36,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Intellifiber.graphml",
+   "name": "Intellifiber",
+   "network": "intellifiber",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 73,
+   "edges": 95,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Internetmci.graphml",
+   "name": "Internetmci",
+   "network": "internetmci",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 19,
+   "edges": 33,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Internode.graphml",
+   "name": "Internode",
+   "network": "internode",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 66,
+   "edges": 77,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Interoute.graphml",
+   "name": "Interoute",
+   "network": "interoute",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 110,
+   "edges": 146,
+   "error": null,
+   "eligible": false,
+   "reasons": "excluded network;node count"
+  },
+  {
+   "file": "Intranetwork.graphml",
+   "name": "Intranetwork",
+   "network": "intranetwork",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 39,
+   "edges": 51,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Ion.graphml",
+   "name": "Ion",
+   "network": "ion",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 125,
+   "edges": 146,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "IowaStatewideFiberMap.graphml",
+   "name": "IowaStatewideFiberMap",
+   "network": "iowastatewidefibermap",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 33,
+   "edges": 41,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Iris.graphml",
+   "name": "Iris",
+   "network": "iris",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 51,
+   "edges": 64,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Istar.graphml",
+   "name": "Istar",
+   "network": "istar",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 23,
+   "edges": 23,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Itnet.graphml",
+   "name": "Itnet",
+   "network": "itnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 11,
+   "edges": 10,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "JanetExternal.graphml",
+   "name": "JanetExternal",
+   "network": "janetexternal",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 10,
+   "edges": 9,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Janetbackbone.graphml",
+   "name": "Janetbackbone",
+   "network": "janetbackbone",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 29,
+   "edges": 45,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Janetlense.graphml",
+   "name": "Janetlense",
+   "network": "janetlense",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 20,
+   "edges": 34,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Jgn2Plus.graphml",
+   "name": "Jgn2Plus",
+   "network": "jgn2plus",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 18,
+   "edges": 17,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Karen.graphml",
+   "name": "Karen",
+   "network": "karen",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 25,
+   "edges": 28,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Kdl.graphml",
+   "name": "Kdl",
+   "network": "kdl",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 754,
+   "edges": 895,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "KentmanApr2007.graphml",
+   "name": "KentmanApr2007",
+   "network": "kentmanapr",
+   "version": [
+    2007,
+    0
+   ],
+   "nodes": 22,
+   "edges": 23,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "KentmanAug2005.graphml",
+   "name": "KentmanAug2005",
+   "network": "kentmanaug",
+   "version": [
+    2005,
+    0
+   ],
+   "nodes": 27,
+   "edges": 29,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "KentmanFeb2008.graphml",
+   "name": "KentmanFeb2008",
+   "network": "kentmanfeb",
+   "version": [
+    2008,
+    0
+   ],
+   "nodes": 26,
+   "edges": 27,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "KentmanJan2011.graphml",
+   "name": "KentmanJan2011",
+   "network": "kentmanjan",
+   "version": [
+    2011,
+    0
+   ],
+   "nodes": 38,
+   "edges": 38,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "KentmanJul2005.graphml",
+   "name": "KentmanJul2005",
+   "network": "kentmanjul",
+   "version": [
+    2005,
+    0
+   ],
+   "nodes": 16,
+   "edges": 17,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Kreonet.graphml",
+   "name": "Kreonet",
+   "network": "kreonet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 13,
+   "edges": 12,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "LambdaNet.graphml",
+   "name": "LambdaNet",
+   "network": "lambdanet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 42,
+   "edges": 46,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Latnet.graphml",
+   "name": "Latnet",
+   "network": "latnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 69,
+   "edges": 74,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Layer42.graphml",
+   "name": "Layer42",
+   "network": "layer42",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 6,
+   "edges": 7,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Litnet.graphml",
+   "name": "Litnet",
+   "network": "litnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 43,
+   "edges": 43,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Marnet.graphml",
+   "name": "Marnet",
+   "network": "marnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 20,
+   "edges": 27,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Marwan.graphml",
+   "name": "Marwan",
+   "network": "marwan",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 16,
+   "edges": 17,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Missouri.graphml",
+   "name": "Missouri",
+   "network": "missouri",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 67,
+   "edges": 83,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Mren.graphml",
+   "name": "Mren",
+   "network": "mren",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 6,
+   "edges": 5,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Myren.graphml",
+   "name": "Myren",
+   "network": "myren",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 37,
+   "edges": 39,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Napnet.graphml",
+   "name": "Napnet",
+   "network": "napnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 6,
+   "edges": 7,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Navigata.graphml",
+   "name": "Navigata",
+   "network": "navigata",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 13,
+   "edges": 17,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Netrail.graphml",
+   "name": "Netrail",
+   "network": "netrail",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 7,
+   "edges": 10,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "NetworkUsa.graphml",
+   "name": "NetworkUsa",
+   "network": "networkusa",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 35,
+   "edges": 39,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Nextgen.graphml",
+   "name": "Nextgen",
+   "network": "nextgen",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 17,
+   "edges": 19,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Niif.graphml",
+   "name": "Niif",
+   "network": "niif",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 36,
+   "edges": 41,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Noel.graphml",
+   "name": "Noel",
+   "network": "noel",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 19,
+   "edges": 25,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Nordu1989.graphml",
+   "name": "Nordu1989",
+   "network": "nordu",
+   "version": [
+    1989,
+    0
+   ],
+   "nodes": 7,
+   "edges": 6,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count;edge ratio"
+  },
+  {
+   "file": "Nordu1997.graphml",
+   "name": "Nordu1997",
+   "network": "nordu",
+   "version": [
+    1997,
+    0
+   ],
+   "nodes": 14,
+   "edges": 13,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count;edge ratio"
+  },
+  {
+   "file": "Nordu2005.graphml",
+   "name": "Nordu2005",
+   "network": "nordu",
+   "version": [
+    2005,
+    0
+   ],
+   "nodes": 9,
+   "edges": 9,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count;edge ratio"
+  },
+  {
+   "file": "Nordu2010.graphml",
+   "name": "Nordu2010",
+   "network": "nordu",
+   "version": [
+    2010,
+    0
+   ],
+   "nodes": 15,
+   "edges": 15,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Nsfcnet.graphml",
+   "name": "Nsfcnet",
+   "network": "nsfcnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 9,
+   "edges": 10,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Nsfnet.graphml",
+   "name": "Nsfnet",
+   "network": "nsfnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 13,
+   "edges": 15,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Ntelos.graphml",
+   "name": "Ntelos",
+   "network": "ntelos",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 47,
+   "edges": 58,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Ntt.graphml",
+   "name": "Ntt",
+   "network": "ntt",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 32,
+   "edges": 63,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Oteglobe.graphml",
+   "name": "Oteglobe",
+   "network": "oteglobe",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 83,
+   "edges": 99,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Oxford.graphml",
+   "name": "Oxford",
+   "network": "oxford",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 20,
+   "edges": 26,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Pacificwave.graphml",
+   "name": "Pacificwave",
+   "network": "pacificwave",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 18,
+   "edges": 22,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Packetexchange.graphml",
+   "name": "Packetexchange",
+   "network": "packetexchange",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 21,
+   "edges": 27,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Padi.graphml",
+   "name": "Padi",
+   "network": "padi",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 7,
+   "edges": 6,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Palmetto.graphml",
+   "name": "Palmetto",
+   "network": "palmetto",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 45,
+   "edges": 64,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Peer1.graphml",
+   "name": "Peer1",
+   "network": "peer1",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 16,
+   "edges": 20,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Pern.graphml",
+   "name": "Pern",
+   "network": "pern",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 127,
+   "edges": 129,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "PionierL1.graphml",
+   "name": "PionierL1",
+   "network": "pionierl1",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 36,
+   "edges": 41,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "PionierL3.graphml",
+   "name": "PionierL3",
+   "network": "pionierl3",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 38,
+   "edges": 45,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Psinet.graphml",
+   "name": "Psinet",
+   "network": "psinet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 24,
+   "edges": 25,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Quest.graphml",
+   "name": "Quest",
+   "network": "quest",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 20,
+   "edges": 31,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "RedBestel.graphml",
+   "name": "RedBestel",
+   "network": "redbestel",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 84,
+   "edges": 93,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Rediris.graphml",
+   "name": "Rediris",
+   "network": "rediris",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 19,
+   "edges": 31,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Renam.graphml",
+   "name": "Renam",
+   "network": "renam",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 5,
+   "edges": 4,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Renater1999.graphml",
+   "name": "Renater1999",
+   "network": "renater",
+   "version": [
+    1999,
+    0
+   ],
+   "nodes": 24,
+   "edges": 23,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;edge ratio"
+  },
+  {
+   "file": "Renater2001.graphml",
+   "name": "Renater2001",
+   "network": "renater",
+   "version": [
+    2001,
+    0
+   ],
+   "nodes": 24,
+   "edges": 27,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Renater2004.graphml",
+   "name": "Renater2004",
+   "network": "renater",
+   "version": [
+    2004,
+    0
+   ],
+   "nodes": 30,
+   "edges": 36,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Renater2006.graphml",
+   "name": "Renater2006",
+   "network": "renater",
+   "version": [
+    2006,
+    0
+   ],
+   "nodes": 33,
+   "edges": 43,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Renater2008.graphml",
+   "name": "Renater2008",
+   "network": "renater",
+   "version": [
+    2008,
+    0
+   ],
+   "nodes": 33,
+   "edges": 43,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Renater2010.graphml",
+   "name": "Renater2010",
+   "network": "renater",
+   "version": [
+    2010,
+    0
+   ],
+   "nodes": 43,
+   "edges": 56,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Restena.graphml",
+   "name": "Restena",
+   "network": "restena",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 19,
+   "edges": 21,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Reuna.graphml",
+   "name": "Reuna",
+   "network": "reuna",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 37,
+   "edges": 36,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Rhnet.graphml",
+   "name": "Rhnet",
+   "network": "rhnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 16,
+   "edges": 18,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Rnp.graphml",
+   "name": "Rnp",
+   "network": "rnp",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 31,
+   "edges": 34,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Roedunet.graphml",
+   "name": "Roedunet",
+   "network": "roedunet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 42,
+   "edges": 46,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "RoedunetFibre.graphml",
+   "name": "RoedunetFibre",
+   "network": "roedunetfibre",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 48,
+   "edges": 52,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Sago.graphml",
+   "name": "Sago",
+   "network": "sago",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 18,
+   "edges": 17,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Sanet.graphml",
+   "name": "Sanet",
+   "network": "sanet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 43,
+   "edges": 45,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Sanren.graphml",
+   "name": "Sanren",
+   "network": "sanren",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 7,
+   "edges": 7,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Savvis.graphml",
+   "name": "Savvis",
+   "network": "savvis",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 19,
+   "edges": 20,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Shentel.graphml",
+   "name": "Shentel",
+   "network": "shentel",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 28,
+   "edges": 35,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Sinet.graphml",
+   "name": "Sinet",
+   "network": "sinet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 74,
+   "edges": 76,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Singaren.graphml",
+   "name": "Singaren",
+   "network": "singaren",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 11,
+   "edges": 10,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Spiralight.graphml",
+   "name": "Spiralight",
+   "network": "spiralight",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 15,
+   "edges": 16,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Sprint.graphml",
+   "name": "Sprint",
+   "network": "sprint",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 11,
+   "edges": 18,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Sunet.graphml",
+   "name": "Sunet",
+   "network": "sunet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 26,
+   "edges": 32,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Surfnet.graphml",
+   "name": "Surfnet",
+   "network": "surfnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 50,
+   "edges": 68,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Switch.graphml",
+   "name": "Switch",
+   "network": "switch",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 74,
+   "edges": 92,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "SwitchL3.graphml",
+   "name": "SwitchL3",
+   "network": "switchl3",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 42,
+   "edges": 63,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Syringa.graphml",
+   "name": "Syringa",
+   "network": "syringa",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 74,
+   "edges": 74,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "TLex.graphml",
+   "name": "TLex",
+   "network": "tlex",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 12,
+   "edges": 13,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "TataNld.graphml",
+   "name": "TataNld",
+   "network": "tatanld",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 145,
+   "edges": 186,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Telcove.graphml",
+   "name": "Telcove",
+   "network": "telcove",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 71,
+   "edges": 70,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Telecomserbia.graphml",
+   "name": "Telecomserbia",
+   "network": "telecomserbia",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 6,
+   "edges": 6,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "Tinet.graphml",
+   "name": "Tinet",
+   "network": "tinet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 53,
+   "edges": 89,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Tw.graphml",
+   "name": "Tw",
+   "network": "tw",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 71,
+   "edges": 115,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Twaren.graphml",
+   "name": "Twaren",
+   "network": "twaren",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 20,
+   "edges": 20,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Ulaknet.graphml",
+   "name": "Ulaknet",
+   "network": "ulaknet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 82,
+   "edges": 82,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "UniC.graphml",
+   "name": "UniC",
+   "network": "unic",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 25,
+   "edges": 27,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Uninet.graphml",
+   "name": "Uninet",
+   "network": "uninet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 13,
+   "edges": 18,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count"
+  },
+  {
+   "file": "Uninett2010.graphml",
+   "name": "Uninett2010",
+   "network": "uninett",
+   "version": [
+    2010,
+    0
+   ],
+   "nodes": 74,
+   "edges": 101,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version"
+  },
+  {
+   "file": "Uninett2011.graphml",
+   "name": "Uninett2011",
+   "network": "uninett",
+   "version": [
+    2011,
+    0
+   ],
+   "nodes": 69,
+   "edges": 96,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Uran.graphml",
+   "name": "Uran",
+   "network": "uran",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 24,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "UsCarrier.graphml",
+   "name": "UsCarrier",
+   "network": "uscarrier",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 158,
+   "edges": 189,
+   "error": null,
+   "eligible": false,
+   "reasons": "excluded network;node count"
+  },
+  {
+   "file": "UsSignal.graphml",
+   "name": "UsSignal",
+   "network": "ussignal",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 61,
+   "edges": 78,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Uunet.graphml",
+   "name": "Uunet",
+   "network": "uunet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 49,
+   "edges": 84,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Vinaren.graphml",
+   "name": "Vinaren",
+   "network": "vinaren",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 25,
+   "edges": 26,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "VisionNet.graphml",
+   "name": "VisionNet",
+   "network": "visionnet",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 24,
+   "edges": 23,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "VtlWavenet2008.graphml",
+   "name": "VtlWavenet2008",
+   "network": "vtlwavenet",
+   "version": [
+    2008,
+    0
+   ],
+   "nodes": 88,
+   "edges": 92,
+   "error": null,
+   "eligible": false,
+   "reasons": "older version;node count;edge ratio"
+  },
+  {
+   "file": "VtlWavenet2011.graphml",
+   "name": "VtlWavenet2011",
+   "network": "vtlwavenet",
+   "version": [
+    2011,
+    0
+   ],
+   "nodes": 92,
+   "edges": 96,
+   "error": null,
+   "eligible": false,
+   "reasons": "node count;edge ratio"
+  },
+  {
+   "file": "WideJpn.graphml",
+   "name": "WideJpn",
+   "network": "widejpn",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 30,
+   "edges": 33,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Xeex.graphml",
+   "name": "Xeex",
+   "network": "xeex",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 24,
+   "edges": 34,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "Xspedius.graphml",
+   "name": "Xspedius",
+   "network": "xspedius",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 34,
+   "edges": 49,
+   "error": null,
+   "eligible": true,
+   "reasons": ""
+  },
+  {
+   "file": "York.graphml",
+   "name": "York",
+   "network": "york",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 23,
+   "edges": 24,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  },
+  {
+   "file": "Zamren.graphml",
+   "name": "Zamren",
+   "network": "zamren",
+   "version": [
+    -1,
+    -1
+   ],
+   "nodes": 35,
+   "edges": 34,
+   "error": null,
+   "eligible": false,
+   "reasons": "edge ratio"
+  }
+ ]
+}

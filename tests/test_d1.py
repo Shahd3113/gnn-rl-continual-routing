@@ -55,3 +55,17 @@ def test_zero_shot_score_monotone_and_bounded():
     assert s[0] == 0.0 and s[-1] == 1.0
     assert all(a <= b for a, b in zip(s, s[1:]))   # lower zero-shot performance -> higher score
     assert d1.zero_shot_score(np.array([0.75]), ref)[0] == 0.375   # tie with 0.25 -> mid-rank
+
+
+def test_zoo_version_parsing():
+    import importlib.util
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "scripts" / "select_d1_topologies.py"
+    spec = importlib.util.spec_from_file_location("sel", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert m.network_and_version("Garr201201") == ("garr", (2012, 1))
+    assert m.network_and_version("Arpanet19706") == ("arpanet", (1970, 6))
+    assert m.network_and_version("Arpanet196912") == ("arpanet", (1969, 12))
+    assert m.network_and_version("Cogentco") == ("cogentco", (-1, -1))
+    assert m.network_and_version("Ai3") == ("ai3", (-1, -1))
