@@ -413,3 +413,4 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - ε and δ were chosen with the design data (Phase 4 events) only. On that data, always-keep misses all beneficial events, and the always-keep gain forgone is about 0.009–0.011 P_norm.
   - The loss differs from §6.1 of the pivot report. The reason is recorded in the report's erratum.
 - Next step P2 (feasibility check) needs `phase4_results.zip`, which has not yet arrived.
+- 2026-12-19: the researcher approved `docs/proposal_v4_addendum_D1.md` as written (step P1 closed). From this point, any change to it is a dated deviation.
