@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "germany50",
+  "event_id": "germany50_e22",
+  "h": 3,
+  "action": "adapt",
+  "seed": 2,
+  "y_G": 0.0941027970356203,
+  "y_F": -0.0278744770798602,
+  "p_new_before": 0.7920674157303371,
+  "p_new_after": 0.8861702127659574,
+  "p_old0_before": 0.9702842377260982,
+  "p_old1_before": 0.5245586832061069,
+  "p_old2_before": 0.9024918918918918,
+  "p_old0_after": 0.9665379665379665,
+  "p_old1_after": 0.6027823464912281,
+  "p_old2_after": 0.9116379310344829,
+  "c": 20480,
+  "train_seconds": 63.3,
+  "seconds": 74.9,
+  "replay_episodes_r0": 283,
+  "replay_episodes_r1": 554,
+  "replay_episodes_r2": 337
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

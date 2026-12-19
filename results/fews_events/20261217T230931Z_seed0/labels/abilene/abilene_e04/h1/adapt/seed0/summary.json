@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "abilene",
+  "event_id": "abilene_e04",
+  "h": 1,
+  "action": "adapt",
+  "seed": 0,
+  "y_G": 0.0,
+  "y_F": 0.0,
+  "p_new_before": 0.984036021285305,
+  "p_new_after": 0.984036021285305,
+  "p_old0_before": 0.9754656974102679,
+  "p_old0_after": 0.9754656974102679,
+  "c": 20480,
+  "train_seconds": 53.0,
+  "seconds": 56.7,
+  "replay_episodes_r0": 2100
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

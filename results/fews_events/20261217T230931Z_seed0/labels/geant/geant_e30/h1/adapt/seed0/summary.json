@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "geant",
+  "event_id": "geant_e30",
+  "h": 1,
+  "action": "adapt",
+  "seed": 0,
+  "y_G": 0.0,
+  "y_F": -0.0013385247661797939,
+  "p_new_before": 0.7069294605809129,
+  "p_new_after": 0.7069294605809129,
+  "p_old0_before": 0.9496833216045037,
+  "p_old0_after": 0.9510218463706835,
+  "c": 20480,
+  "train_seconds": 82.5,
+  "seconds": 86.9,
+  "replay_episodes_r0": 2854
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

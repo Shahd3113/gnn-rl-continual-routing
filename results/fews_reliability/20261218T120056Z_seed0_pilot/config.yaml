@@ -1,0 +1,11 @@
+events_run: results/fews_events/20261215T002417Z_seed0_pilot
+group_a:
+- 0
+- 1
+- 2
+group_b:
+- 3
+- 4
+- 5
+stop_rule: 0.4
+variant: pilot

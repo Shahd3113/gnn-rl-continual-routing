@@ -12,8 +12,8 @@ Nothing else has to be downloaded. The Phase 3 guide is `KAGGLE_PHASE3.md`.
 |---|---|---|
 | Label-reliability pilot (GÉANT, 20 events, 6 seeds, 240 label jobs) | `results/fews_events/20261215T002417Z_seed0_pilot` | complete |
 | Reliability analysis + stop rule | `results/fews_reliability/20261215T015137Z_seed0_pilot` | complete: y_G reliable, **y_F triggers the stop rule** (open decision, `docs/IMPLEMENTATION_LOG.md`) |
-| **Event dataset:** 115 events × h ∈ {1,3,5} × 3 seeds; adapt at every h, retrain at h = 1; 345 feature jobs + 1,380 label jobs | `results/fews_events/20261217T230931Z_seed0` | complete on Kaggle in 2 sessions (11.3 h + 5.2 h); files not yet in the repository |
-| **E5 + Gate B** | `results/fews_e5/20261218T164810Z_seed0` | complete on Kaggle: **H4 not met** for y_G or y_F (`docs/IMPLEMENTATION_LOG.md`); files not yet in the repository |
+| **Event dataset:** 115 events × h ∈ {1,3,5} × 3 seeds; adapt at every h, retrain at h = 1; 345 feature jobs + 1,380 label jobs | `results/fews_events/20261217T230931Z_seed0` | complete on Kaggle in 2 sessions (11.3 h + 5.2 h); files added to the repository 2026-12-19 |
+| **E5 + Gate B** | `results/fews_e5/20261218T164810Z_seed0` | complete on Kaggle: **H4 not met** for y_G or y_F (`docs/IMPLEMENTATION_LOG.md`); files added to the repository 2026-12-19 |
 
 ## Why it takes several sessions, and how the notebook handles it
 

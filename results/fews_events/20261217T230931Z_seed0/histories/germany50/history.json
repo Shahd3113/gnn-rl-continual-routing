@@ -1,0 +1,24 @@
+{
+ "family": "germany50",
+ "source": {
+  "sequence": "Q-MIX",
+  "method": "dfr",
+  "seed": 0
+ },
+ "models": {
+  "1": "results/single_regime/20261213T232208Z_seed0/germany50/sage_ppo_fdist/seed0/model.pt",
+  "3": "results/fews_events/20261217T230931Z_seed0/histories/germany50/h3/model.pt",
+  "5": "results/fews_events/20261217T230931Z_seed0/histories/germany50/h5/model.pt"
+ },
+ "regimes": [
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/germany50/stage0",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/germany50/stage1",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/germany50/stage2",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/germany50/stage3",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/germany50/stage4"
+ ],
+ "check": {
+  "compared_entries": 25,
+  "max_abs_diff_vs_phase3": 0.04929626666202824
+ }
+}

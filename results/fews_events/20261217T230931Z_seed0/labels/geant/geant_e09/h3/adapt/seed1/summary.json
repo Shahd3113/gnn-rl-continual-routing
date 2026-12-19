@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "geant",
+  "event_id": "geant_e09",
+  "h": 3,
+  "action": "adapt",
+  "seed": 1,
+  "y_G": 0.024125825824708236,
+  "y_F": 0.007510089609704729,
+  "p_new_before": 0.9479161589081161,
+  "p_new_after": 0.9720419847328243,
+  "p_old0_before": 0.9420593368237348,
+  "p_old1_before": 0.3740303188708834,
+  "p_old2_before": 0.8550929456625359,
+  "p_old0_after": 0.9420593368237348,
+  "p_old1_after": 0.4353182751540041,
+  "p_old2_after": 0.771274720550301,
+  "c": 20480,
+  "train_seconds": 62.7,
+  "seconds": 70.9,
+  "replay_episodes_r0": 192,
+  "replay_episodes_r1": 1481,
+  "replay_episodes_r2": 310
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

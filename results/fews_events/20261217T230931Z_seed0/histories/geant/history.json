@@ -1,0 +1,24 @@
+{
+ "family": "geant",
+ "source": {
+  "sequence": "Q-MIX",
+  "method": "dfr",
+  "seed": 0
+ },
+ "models": {
+  "1": "results/single_regime/20261213T232208Z_seed0/geant/sage_ppo_fdist/seed0/model.pt",
+  "3": "results/fews_events/20261217T230931Z_seed0/histories/geant/h3/model.pt",
+  "5": "results/fews_events/20261217T230931Z_seed0/histories/geant/h5/model.pt"
+ },
+ "regimes": [
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/geant/stage0",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/geant/stage1",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/geant/stage2",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/geant/stage3",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/geant/stage4"
+ ],
+ "check": {
+  "compared_entries": 25,
+  "max_abs_diff_vs_phase3": 0.05025995514849624
+ }
+}

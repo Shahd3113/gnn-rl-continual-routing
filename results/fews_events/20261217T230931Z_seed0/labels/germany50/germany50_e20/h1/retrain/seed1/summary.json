@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "germany50",
+  "event_id": "germany50_e20",
+  "h": 1,
+  "action": "retrain",
+  "seed": 1,
+  "y_G": 0.15906834716173135,
+  "y_F": 0.003736628244464746,
+  "p_new_before": 0.6425754884547069,
+  "p_new_after": 0.8016438356164383,
+  "p_old0_before": 0.9690322580645161,
+  "p_old0_after": 0.9652956298200513,
+  "c": 100352,
+  "train_seconds": 368.3,
+  "seconds": 374.2,
+  "replay_episodes_r0": 14712
+ },
+ "action_config": {
+  "steps": 100352,
+  "replay_fraction": 0.5,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

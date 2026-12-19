@@ -1,0 +1,11 @@
+{
+  "rule": "hurdle AUC - zero-shot AUC >= 0.03 in >= 2 of 3 held-out families",
+  "per_family_diff": {
+    "abilene": 0.0966,
+    "geant": -0.0054,
+    "germany50": -0.0617
+  },
+  "families_passing": 1,
+  "go": false,
+  "status": "exploratory (design data)"
+}

@@ -414,3 +414,29 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - The loss differs from §6.1 of the pivot report. The reason is recorded in the report's erratum.
 - Next step P2 (feasibility check) needs `phase4_results.zip`, which has not yet arrived.
 - 2026-12-19: the researcher approved `docs/proposal_v4_addendum_D1.md` as written (step P1 closed). From this point, any change to it is a dated deviation.
+
+**2026-12-19: Phase 4 result files added; full-data reliability; D1 step P2 (feasibility check).**
+- `phase4_results.zip` received. Added runs `results/fews_events/20261217T230931Z_seed0`, `results/fews_e5/20261218T164810Z_seed0` and `results/fews_reliability/20261218T120056Z_seed0_pilot`, copied unchanged.
+  - All 1,380 labels in `labels.csv` match the values parsed from the notebook logs exactly (to the 3 decimals printed).
+  - The earlier log notes that these files were "not yet in the repository" are now out of date.
+- Reliability on the full dataset (all 115 events): `results/fews_reliability/20261219T170241Z_seed0`.
+  - Seed 0 vs seeds {1, 2}. `# DEVIATION:` the groups are unequal (1 vs 2 seeds), whereas the script's Spearman–Brown step assumes equal groups. So the "both groups" value is approximate.
+  - Results (pooled over histories): adapt y_G ρ_rel 0.632 [0.533, 0.718]; adapt y_F 0.677 [0.603, 0.745]; retrain y_G 0.729; retrain y_F 0.292 (below the 0.4 stop rule).
+  - Per history (seed 0 vs mean of seeds 1–2): adapt y_G 0.693 / 0.564 / 0.632 (h = 1/3/5); adapt y_F 0.180 / 0.662 / 0.369.
+  - The pooled y_F value is inflated by the differences between histories: y_F grows with h.
+  - Gate B used the pilot reliability (0.850 / 0.328). With the full-data thresholds (ρ* 0.596 for y_G, 0.600 for y_F), **H4 is still not met** (FEW 0.271 and 0.187).
+- Full H5 table (`h5_comparisons.csv`, leave-one-topology-out):
+  - The only Holm-significant gain is retrain y_F: FEW zero-update LGBM vs descriptors +0.355 [0.148, 0.555], p_holm 0.010. **It is on a label whose reliability is 0.292, below the stop rule, so it is not interpreted.**
+  - Adapt y_G few_zero_update vs M_only: +0.165 / +0.172, p_holm 0.09 / 0.08, not significant.
+  - Every comparison against zero-shot is ≤ 0 for adapt y_G.
+- Interval calibration (main protocol, adapt; `scores.csv`):
+  - FEW's intervals are less well calibrated than the zero-shot baseline's. For y_G, interval ECE is 0.098 (LGBM) / 0.173 (ridge) for FEW vs 0.045 / 0.019 for zero-shot.
+  - For y_F, FEW is 0.140 / 0.198 vs M_only 0.062 / 0.030.
+- **D1 step P2** (`scripts/analyze_d1_feasibility.py`, `src/few/early_warning/d1.py`, `tests/test_d1.py`; run `results/d1_feasibility/20261219T170417Z_seed0`). Exploratory, on design data, as pre-registered in addendum §7.
+  - Method: leave-one-family-out AUC for b(e) = 1[g > 0.01]. Hurdle = L2 logistic regression on `few_zero_update` + h, with C chosen by inner leave-one-family-out log-loss. It is compared with the zero-shot score.
+  - AUC, hurdle vs zero-shot: Abilene 0.956 vs 0.859 (9 beneficial of 120); GÉANT 0.862 vs 0.867 (18 of 120); Germany50 0.839 vs 0.901 (24 of 105); pooled 0.890 vs 0.869.
+  - Paired differences: +0.097 [−0.037, 0.342], −0.005 [−0.059, 0.051], −0.062 [−0.118, −0.013].
+  - **Go/no-go: NO-GO.** Only 1 of 3 families passes the +0.03 margin.
+  - Both scores detect beneficial adaptations well (AUC 0.84–0.96). The learned score does not add over the zero-shot check. That makes pre-registered D1-H2 (coverage gain ≥ 0.10 over zero-shot) unlikely.
+  - Descriptive, with the best in-family τ (optimistic): the highest coverage at a miss rate ≤ 0.2 is 0.86 / 0.64 / 0.66 for the hurdle and 0.85 / 0.78 / 0.68 for zero-shot.
+  - As the addendum requires, no new compute is started; the decision goes back to the researcher.
