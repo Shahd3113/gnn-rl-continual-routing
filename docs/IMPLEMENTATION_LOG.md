@@ -558,3 +558,12 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - The margin 0.02 P_norm is fixed now; it is about the Phase 3 mean FT forgetting (0.017).
 - **Also reported (descriptive, no test):** average-over-time ACC, forgetting, zero-shot after change, environment steps, wall seconds, stored scenarios, and the frozen (no-adaptation) baseline computed from the stage-0 column of the existing A matrices.
 - **Adaptation speed for PR** is measured from scratch at retrain stages, so it is not comparable with fine-tuning methods; it is reported but not compared.
+- **Implementation (commit c3a4858f):**
+  - `pr` added to `src/few/continual/runner.py`; `--reuse-sequences` added to `scripts/run_continual.py`; variants `pr`, `pr_natural` and `pr_smoke`; 3 new tests (89 pass).
+  - Regression check: re-running the Phase 3 smoke variant gives FT/uniform/DFR A matrices **bit-identical** to `results/continual/20261214T135810Z_seed0_smoke` (6 of 6 files).
+  - Mixture: at a retrain at stage j, round(16/(j+1)) slots train on regime j in training mode and the rest play seeded scenarios of regimes 0..j−1, with the regime drawn uniformly (about 1/(j+1) of slots per regime).
+  - PR evaluates validation every 10 updates during a retrain (FT/uniform/DFR: every 2), to save time; this only affects the adaptation curve.
+- **Run launched** 2026-12-20 18:57 UTC on this container (4 cores): `results/continual/20261220T185718Z_seed0_pr`. Pairing checked on the first stage: the stage-0 values for Q-S1 abilene seeds 0-2 equal the Phase 3 values (0.975 / 0.922, 0.918, 0.922).
+- **Analysis script** `scripts/analyze_final.py` committed before any PR result was read.
+  - It makes the "Holm over 2 contrasts" rule operational: non-inferiority p = share of bootstrap means ≤ −0.02; a contrast is supported if Holm p < 0.025 (equal to the CI rule with one contrast, stricter with two) and replay uses fewer steps.
+  - It was exercised only on the smoke output, which was then deleted.
