@@ -43,9 +43,22 @@ Course project 7: continual graph RL for evolving networks.
 - Disk: about 2 GB with data and results.
 
 ```bash
-pip install -e ".[fews]" -r requirements.txt
+pip install -e ".[fews]" -r requirements.txt     # or, for the exact tested versions:
+# pip install -r requirements-lock.txt && pip install -e . --no-deps
 pytest -q          # 89 tests
 ```
+
+**One-command reproduction** (`scripts/reproduce.sh`, run from the repository root):
+
+| Level | Command | Time (4 CPU cores) | What it does / expected output |
+|---|---|---|---|
+| tests | `bash scripts/reproduce.sh tests` | ~2 min | `89 passed` |
+| data | `bash scripts/reproduce.sh data` | ~8 min, needs internet | `data/processed/...`; manifests in `data/manifests/` (raw SHA-256 checked) |
+| check | `bash scripts/reproduce.sh check` | ~1 min | Re-derives the Phase 3, final-comparison and D1 numbers from the included raw results into new `results/analysis_*`, `results/d1_*` folders; they should match the committed ones |
+| smoke | `bash scripts/reproduce.sh smoke` | ~10 min (after `data`) | Tiny end-to-end run of every pipeline; output folders end in `_smoke` and are **not** results |
+| full | `bash scripts/reproduce.sh full` | hours (prints commands only) | The full experiment commands below |
+
+`docs/IMPLEMENTATION_STATUS.md` records the clean-environment validation of these levels.
 
 **Exact versions** used for the runs are recorded in every run's `meta.json`:
 
@@ -58,7 +71,17 @@ pytest -q          # 89 tests
 | scikit-learn | — | **1.6.1** (required to load `results/d1_freeze/*/models.pkl`) |
 | lightgbm | — | 4.6.0 |
 
-## Data (downloaded by script; nothing is redistributed)
+## Packages
+
+| Package | Contents | Needed for |
+|---|---|---|
+| `FEW_project7_main.zip` | Source, configs, tests, notebooks, docs, all experimental result folders with `config.yaml`/`meta.json`, and the policy checkpoints (`model.pt`). Smoke and timing outputs are removed | Everything |
+| `FEW_project7_processed_data.zip` (optional) | `data/processed/` and `data/manifests/`; unzip over the repository | Running without internet, in place of `reproduce.sh data`. These are derived from the public datasets below; check their terms before any public redistribution |
+| `FEW_project7_smoke_reference.zip` (optional) | The committed `*_smoke` / `*_timing` outputs; unzip over the repository | Only for the bit-identity check of the smoke runs. **These are not results** |
+
+The packages are built from a commit with `bash scripts/make_release.sh` (`release/SHA256SUMS` lists their hashes, and `RELEASE_COMMIT` gives the commit).
+
+## Data (downloaded by script)
 
 | Dataset | Use | Link |
 |---|---|---|

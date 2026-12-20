@@ -11,3 +11,4 @@ results/**/tensorboard/
 results/**/papers/
 *.zip
 results/**/regimes/
+release/
