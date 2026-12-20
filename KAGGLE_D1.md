@@ -72,3 +72,21 @@ How the Kaggle figure was obtained:
 - This factor is inferred, not measured for D1.
 - Most calibration and test networks are smaller than Globenet, so these estimates are probably on the high side.
 - From session 2 on, the notebook prints a time-left estimate based on your own finished jobs.
+
+# D1 step P5 (test topologies) on Kaggle
+
+You need `few-continual-graph-rl-d1-p5.zip` (a new dataset: it contains the committed P4 freeze) and `notebooks/d1_p5_test.ipynb`. It works the same way as P4.
+
+1. Upload the ZIP as a new private dataset, e.g. `few-d1-p5`. Import `d1_p5_test.ipynb`. Settings: *Add Input* → `few-d1-p5` only; *Internet* on; CPU.
+2. Optional, about 5 min: with `SMOKE = True`, *Run All*. You should see:
+   - `frozen folder OK: … | committed in: f206d79 …`;
+   - 86 tests passed;
+   - a smoke results table with the line "these numbers mean nothing".
+3. First code cell: `SMOKE = False`, `PREVIOUS_RUN = None`, `SESSION_HOURS = 11.3`. Then *Save & Run All (Commit)*.
+4. If the version ends with `EVENT DATASET NOT COMPLETE YET`: attach that version's output, keep `few-d1-p5`, set `PREVIOUS_RUN = 'auto'`, run again.
+   - The third cell lists every event run it finds. The P4 run shows `splits=['calibration']` and is never resumed. Only a run with `splits=['test']` is.
+5. When the event dataset is complete, the notebook runs `analyze_d1.py test` with the frozen thresholds unchanged and prints the pre-registered decisions. Send me `d1_p5_results.zip`.
+
+The setup cell installs scikit-learn 1.6.1 and LightGBM 4.6.0, the versions used for the freeze. It stops if the frozen folder is not the committed one, unchanged.
+
+**Expected time:** P4 took 10.5 h on Kaggle for 10 topologies (mean 46 nodes). The 8 test topologies are smaller (mean 32 nodes), so P5 should take about 7–8.5 h: probably **one session**.

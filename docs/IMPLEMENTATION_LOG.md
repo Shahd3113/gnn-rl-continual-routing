@@ -507,3 +507,16 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - event-level coverage is higher (it keeps more events). This direction agrees with D1-H4′; the confirmatory test is P5 on the 8 test topologies.
 - At ε = 0.10 the topology-level zero-shot τ is 0.005, so in practice it almost always adapts (coverage near 0). Report this as a limitation of a 10-topology calibration at that ε, not as a finding.
 - **Frozen folder committed before any test-topology data.** P5 waits for the researcher's approval.
+
+**2026-12-20: D1 step P5 approved by the researcher** ("Approve P5"). Kit built; the run itself is on Kaggle.
+- `notebooks/d1_p5_test.ipynb` was generated from the P4 notebook by checked string edits (builder script kept outside the repository). Changes from the P4 notebook:
+  - it runs `run_d1_events.py --splits test`, then `analyze_d1.py test` with `results/d1_freeze/20261220T060204Z_seed0`;
+  - on resume it accepts only event runs whose config has `splits: [test]`, so the P4 calibration run in the ZIP is never resumed;
+  - it pins scikit-learn 1.6.1 and LightGBM 4.6.0, the freeze's versions;
+  - it checks that `frozen.json` has its committed SHA-256 and that the folder is committed unchanged in git.
+- Version note: `models.pkl` written with scikit-learn 1.6.1 does not load under 1.10 (`SimpleImputer` attribute error). Hence the pin. Locally the test step was run with 1.6.1.
+- Checks in a mock Kaggle layout from the ZIP:
+  - smoke mode ran in 127 s: frozen-folder check, 86 tests, smoke event run on the spare networks, `analyze_d1.py test` on it (numbers meaningless), results ZIP;
+  - full mode with a 0.06 h budget stopped and saved `d1_p5_checkpoint.zip`;
+  - the second session with `PREVIOUS_RUN = 'auto'` listed the P4 run as `splits=['calibration']`, skipped it, and resumed the test run.
+- No test-topology result exists yet.
