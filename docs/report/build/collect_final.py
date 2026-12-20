@@ -83,6 +83,38 @@ def d1_figure(per: pd.DataFrame, eps: float, out: Path) -> None:
     plt.close(fig)
 
 
+def graph_example(out: Path) -> None:
+    """Abilene base regime and stage 2 of Q-S1 (shared-risk link-group failure), real geography."""
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from few.continual.sequences import StageSequence
+    seq = StageSequence.load(ROOT / "results/continual/20261214T144744Z_seed0/sequences/Q-S1/abilene")
+    r0, r2 = seq.regimes[0], seq.regimes[2]
+    pos = {n: list(xy) for n, xy in zip(r0.topo.nodes, r0.topo.lonlat)}
+    pos["ATLAM5"][0] += 1.6                        # two PoPs in Atlanta: separate them for legibility
+    pos["ATLAM5"][1] -= 1.2
+    e0, e2 = set(r0.edge_names()), set(r2.edge_names())
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.7), dpi=200)
+    for ax, title, edges in ((axes[0], "R_0: Abilene base regime", e0),
+                             (axes[1], f"Stage 2 of Q-S1: {len(e0 - e2)} links fail together (S1)", e0)):
+        for a, b in sorted(edges):
+            gone = ax is axes[1] and (a, b) not in e2
+            ax.plot([pos[a][0], pos[b][0]], [pos[a][1], pos[b][1]], zorder=1,
+                    color=C_EVENT if gone else "#9aa5b1", lw=2.2 if gone else 1.4, ls=(0, (3, 2)) if gone else "-")
+        xs, ys = zip(*pos.values())
+        ax.scatter(xs, ys, s=42, color=C_TOPO, edgecolor="white", linewidth=1.5, zorder=3)
+        for n, (x, y) in pos.items():
+            ax.annotate(n[:4], (x, y), xytext=(4, 4), textcoords="offset points", fontsize=6, color=INK2)
+        ax.set_title(title, fontsize=8.5, color=INK, loc="left")
+        ax.set_aspect(1.25)
+        ax.axis("off")
+    fig.text(0.01, 0.01, "Node positions: real longitude/latitude (SNDlib). Dashed orange: failed links.", fontsize=6.5,
+             color=INK2)
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--final", required=True)
@@ -122,6 +154,7 @@ def main() -> None:
                "regret_mean": regret.groupby("lam_c")[["r_d1", "r_partB"]].mean().reset_index()
                .to_dict(orient="records")}
     d1_figure(per, 0.2, FIGS / "fig_d1_per_topology.png")
+    graph_example(FIGS / "fig_graph_example.png")
 
     topo = json.loads((ROOT / "configs/d1/topologies.json").read_text())
     d["data"] = {"d1_calibration": [(x["name"], x["nodes"]) for x in topo["calibration"]],
