@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "funet",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "funet",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "funet_mix1",
+   "shift": "MIX",
+   "generator": "remove_nodes=0.1+capacity_redraw=0.5+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "funet_mix2",
+   "shift": "MIX",
+   "generator": "remove_nodes=0.1+capacity_redraw=0.25+hotspot=8.0",
+   "bin": "composed"
+  }
+ ]
+}

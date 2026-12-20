@@ -1,0 +1,216 @@
+{
+ "name": "shentel_hot4c16_r0",
+ "family": "shentel",
+ "demand_scale": 0.0007921536013358638,
+ "meta": {
+  "shift": "S3",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "shentel",
+  "provenance": {
+   "topology": "shentel",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "hotspot",
+  "params": {
+   "factor": 4.0,
+   "radius": 1,
+   "center": 16
+  },
+  "parent": "shentel",
+  "region": [
+   "Petersburg",
+   "None"
+  ]
+ },
+ "topo": {
+  "name": "shentel",
+  "nodes": [
+   "None",
+   "None",
+   "None",
+   "None",
+   "None",
+   "Leesburg",
+   "Ashburn",
+   "Herndon",
+   "Warrenton",
+   "Front Royal",
+   "Winchester",
+   "Berryville",
+   "Hagerstown",
+   "Shepherdstown",
+   "Martinsburg",
+   "Edinburg",
+   "Petersburg",
+   "Franklin",
+   "Harrisonburg",
+   "Covington (Planned)",
+   "Charleston (Planned)",
+   "Summersville",
+   "Sutton",
+   "Glenville",
+   "Weston",
+   "None",
+   "None",
+   "None"
+  ],
+  "edges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    26
+   ],
+   [
+    0,
+    27
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    1,
+    26
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    25
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    18
+   ],
+   [
+    3,
+    25
+   ],
+   [
+    4,
+    18
+   ],
+   [
+    4,
+    27
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    26
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    10,
+    26
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    15,
+    25
+   ],
+   [
+    16,
+    27
+   ],
+   [
+    17,
+    27
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    23,
+    24
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Shentel.graphml",
+   "raw_nodes": 28,
+   "raw_simple_edges": 35,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

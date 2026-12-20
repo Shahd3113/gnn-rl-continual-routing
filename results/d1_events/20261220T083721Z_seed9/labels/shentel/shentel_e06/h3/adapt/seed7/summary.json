@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "shentel",
+  "event_id": "shentel_e06",
+  "h": 3,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": -0.0021157717511680607,
+  "y_F": -0.0050718821769995355,
+  "p_new_before": 0.9588677576293676,
+  "p_new_after": 0.9567519858781995,
+  "p_old0_before": 0.9460345479762955,
+  "p_old1_before": 1.0,
+  "p_old2_before": 0.873618452666987,
+  "p_old0_after": 0.9519157574219742,
+  "p_old1_after": 1.0,
+  "p_old2_after": 0.8829528897523069,
+  "c": 20480,
+  "train_seconds": 46.7,
+  "seconds": 56.0,
+  "replay_episodes_r0": 187,
+  "replay_episodes_r1": 272,
+  "replay_episodes_r2": 817
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

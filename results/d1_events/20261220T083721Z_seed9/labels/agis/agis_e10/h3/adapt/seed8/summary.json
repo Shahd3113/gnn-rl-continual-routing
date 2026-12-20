@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "agis",
+  "event_id": "agis_e10",
+  "h": 3,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": 0.13494176937709434,
+  "y_F": 0.029354781857762562,
+  "p_new_before": 0.7766383789400761,
+  "p_new_after": 0.9115801483171705,
+  "p_old0_before": 0.942488262910798,
+  "p_old1_before": 0.7689550186603811,
+  "p_old2_before": 1.0499999999999998,
+  "p_old0_after": 0.9561800428673493,
+  "p_old1_after": 0.7116433375749864,
+  "p_old2_after": 1.0055555555555555,
+  "c": 20480,
+  "train_seconds": 50.1,
+  "seconds": 58.8,
+  "replay_episodes_r0": 201,
+  "replay_episodes_r1": 246,
+  "replay_episodes_r2": 820
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

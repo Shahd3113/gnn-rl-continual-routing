@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "funet",
+  "event_id": "funet_e09",
+  "h": 1,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": -0.0016221938068466946,
+  "y_F": 0.006301844263959189,
+  "p_new_before": 0.9134978874805426,
+  "p_new_after": 0.9118756936736959,
+  "p_old0_before": 0.8272921108742004,
+  "p_old0_after": 0.8209902666102412,
+  "c": 20480,
+  "train_seconds": 42.7,
+  "seconds": 46.9,
+  "replay_episodes_r0": 1246
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

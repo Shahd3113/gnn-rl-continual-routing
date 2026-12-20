@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "darkstrand",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "darkstrand",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "darkstrand_mix1",
+   "shift": "MIX",
+   "generator": "remove_links=0.05+capacity_degree=1.0+mass_reassignment=0.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "darkstrand_mix2",
+   "shift": "MIX",
+   "generator": "remove_nodes=0.2+capacity_degree=1.0+load_level=1.5",
+   "bin": "composed"
+  }
+ ]
+}

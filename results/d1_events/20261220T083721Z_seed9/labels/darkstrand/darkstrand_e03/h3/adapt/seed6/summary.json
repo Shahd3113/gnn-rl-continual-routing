@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "darkstrand",
+  "event_id": "darkstrand_e03",
+  "h": 3,
+  "action": "adapt",
+  "seed": 6,
+  "y_G": 0.024751869476546506,
+  "y_F": -0.012889136355271816,
+  "p_new_before": 0.9361590754588716,
+  "p_new_after": 0.9609109449354181,
+  "p_old0_before": 0.9759238521836506,
+  "p_old1_before": 1.0156780496352924,
+  "p_old2_before": 1.0224719101123596,
+  "p_old0_after": 0.9759238521836506,
+  "p_old1_after": 1.0711993912853777,
+  "p_old2_after": 1.0056179775280898,
+  "c": 20480,
+  "train_seconds": 43.6,
+  "seconds": 52.9,
+  "replay_episodes_r0": 166,
+  "replay_episodes_r1": 714,
+  "replay_episodes_r2": 210
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

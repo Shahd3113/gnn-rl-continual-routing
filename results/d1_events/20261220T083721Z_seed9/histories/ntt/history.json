@@ -1,0 +1,39 @@
+{
+ "family": "ntt",
+ "models": {
+  "1": "results/d1_events/20261220T083721Z_seed9/histories/ntt/h1/model.pt",
+  "3": "results/d1_events/20261220T083721Z_seed9/histories/ntt/h3/model.pt"
+ },
+ "regimes": [
+  "results/d1_events/20261220T083721Z_seed9/histories/ntt/sequence/stage0",
+  "results/d1_events/20261220T083721Z_seed9/histories/ntt/sequence/stage1",
+  "results/d1_events/20261220T083721Z_seed9/histories/ntt/sequence/stage2"
+ ],
+ "sequence": [
+  {
+   "stage": 0,
+   "regime": "ntt",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "ntt_mix1",
+   "shift": "MIX",
+   "generator": "add_nodes=0.2+capacity_redraw=1.0+hotspot=8.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "ntt_mix2",
+   "shift": "MIX",
+   "generator": "add_nodes=0.2+capacity_redraw=0.25+hotspot=8.0",
+   "bin": "composed"
+  }
+ ],
+ "seconds": {
+  "calibration": 882.4,
+  "base_policy": 1092.2,
+  "history": 433.0,
+  "refs": 15.4
+ }
+}

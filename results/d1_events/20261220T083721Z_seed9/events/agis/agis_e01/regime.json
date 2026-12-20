@@ -1,0 +1,207 @@
+{
+ "name": "agis_addN0.05_r0",
+ "family": "agis",
+ "demand_scale": 0.001393551395040128,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "agis",
+  "provenance": {
+   "topology": "agis",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "add_nodes",
+  "params": {
+   "fraction": 0.05
+  },
+  "target_count": 1,
+  "achieved_count": 1,
+  "achieved_fraction": 0.04,
+  "unit": "nodes",
+  "added": [
+   [
+    "new0",
+    "Detroit",
+    "Chicago"
+   ]
+  ],
+  "parent": "agis"
+ },
+ "topo": {
+  "name": "agis_addN0.05",
+  "nodes": [
+   "Seattle",
+   "Salt Lake City",
+   "Chicago",
+   "Minneapolis",
+   "Detroit",
+   "Pittsburg",
+   "Philadelphia",
+   "Pennsauken",
+   "New York",
+   "Boston",
+   "Washington, DC",
+   "Atlanta",
+   "Miami",
+   "Houston",
+   "Dallas",
+   "St Louis",
+   "Mexico City",
+   "Phoenix",
+   "San Diego",
+   "Los Angeles",
+   "Fresno",
+   "Sacramento",
+   "Stockton",
+   "Santa Clara",
+   "San Francisco",
+   "new0"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    24
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    2,
+    19
+   ],
+   [
+    2,
+    25
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    25
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    7,
+    19
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    17,
+    19
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    21
+   ],
+   [
+    19,
+    23
+   ],
+   [
+    20,
+    23
+   ],
+   [
+    21,
+    23
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    23,
+    24
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Agis.graphml",
+   "raw_nodes": 25,
+   "raw_simple_edges": 30,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

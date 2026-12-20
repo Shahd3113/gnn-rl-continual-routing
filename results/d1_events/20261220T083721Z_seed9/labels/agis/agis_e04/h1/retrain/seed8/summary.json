@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "agis",
+  "event_id": "agis_e04",
+  "h": 1,
+  "action": "retrain",
+  "seed": 8,
+  "y_G": -0.0015763069158696297,
+  "y_F": 0.0015815601064870233,
+  "p_new_before": 0.9563679245283019,
+  "p_new_after": 0.9547916176124323,
+  "p_old0_before": 0.9532288698955366,
+  "p_old0_after": 0.9516473097890495,
+  "c": 100352,
+  "train_seconds": 279.7,
+  "seconds": 283.8,
+  "replay_episodes_r0": 14503
+ },
+ "action_config": {
+  "steps": 100352,
+  "replay_fraction": 0.5,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

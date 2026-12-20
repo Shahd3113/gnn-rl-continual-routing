@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "shentel",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "shentel",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "shentel_mix1",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.2+latency_rescale=0.25+load_level=0.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "shentel_mix2",
+   "shift": "MIX",
+   "generator": "add_links=0.1+latency_rescale=0.5+mass_reassignment=1.0",
+   "bin": "composed"
+  }
+ ]
+}

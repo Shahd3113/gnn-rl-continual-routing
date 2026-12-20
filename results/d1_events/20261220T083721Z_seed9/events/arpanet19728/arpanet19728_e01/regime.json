@@ -1,0 +1,219 @@
+{
+ "name": "arpanet19728_addN0.05_r2",
+ "family": "arpanet19728",
+ "demand_scale": 0.0011394086006083879,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "arpanet19728",
+  "provenance": {
+   "topology": "arpanet19728",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "add_nodes",
+  "params": {
+   "fraction": 0.05
+  },
+  "target_count": 1,
+  "achieved_count": 1,
+  "achieved_fraction": 0.034482758620689655,
+  "unit": "nodes",
+  "added": [
+   [
+    "new0",
+    "USC",
+    "SDC"
+   ]
+  ],
+  "parent": "arpanet19728"
+ },
+ "topo": {
+  "name": "arpanet19728_addN0.05",
+  "nodes": [
+   "SRI",
+   "UCSB",
+   "UCLA",
+   "Stanford",
+   "USC",
+   "UTAH",
+   "Lincoln",
+   "MIT",
+   "BBN",
+   "HARVARD",
+   "CARNEGIE",
+   "CASE",
+   "ILLINOIS",
+   "MITRE",
+   "BBN",
+   "NBS",
+   "ETAC",
+   "AFGWC",
+   "Tinker",
+   "AMES",
+   "AMES",
+   "RAND",
+   "McClellan",
+   "RADC",
+   "SDC",
+   "BELVOIR",
+   "SAAC",
+   "NOAA {[Boulder, Colorado}}",
+   "ARPA",
+   "new0"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    20
+   ],
+   [
+    0,
+    22
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    21
+   ],
+   [
+    2,
+    24
+   ],
+   [
+    3,
+    20
+   ],
+   [
+    3,
+    21
+   ],
+   [
+    4,
+    24
+   ],
+   [
+    4,
+    27
+   ],
+   [
+    4,
+    29
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    5,
+    22
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    23
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    9,
+    15
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    25
+   ],
+   [
+    11,
+    17
+   ],
+   [
+    11,
+    23
+   ],
+   [
+    13,
+    26
+   ],
+   [
+    13,
+    28
+   ],
+   [
+    14,
+    14
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    17,
+    27
+   ],
+   [
+    18,
+    21
+   ],
+   [
+    20,
+    20
+   ],
+   [
+    24,
+    29
+   ],
+   [
+    25,
+    26
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Arpanet19728.graphml",
+   "raw_nodes": 29,
+   "raw_simple_edges": 32,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

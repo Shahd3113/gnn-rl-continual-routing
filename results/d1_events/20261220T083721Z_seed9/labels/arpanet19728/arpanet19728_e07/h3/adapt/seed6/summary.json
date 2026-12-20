@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "arpanet19728",
+  "event_id": "arpanet19728_e07",
+  "h": 3,
+  "action": "adapt",
+  "seed": 6,
+  "y_G": 0.0015740950263887221,
+  "y_F": 0.0,
+  "p_new_before": 0.812757731958763,
+  "p_new_after": 0.8143318269851517,
+  "p_old0_before": 0.9399080947331213,
+  "p_old1_before": 1.0108695652173914,
+  "p_old2_before": 1.1477272727272727,
+  "p_old0_after": 0.9399080947331213,
+  "p_old1_after": 1.0108695652173914,
+  "p_old2_after": 1.1477272727272727,
+  "c": 20480,
+  "train_seconds": 43.0,
+  "seconds": 52.2,
+  "replay_episodes_r0": 146,
+  "replay_episodes_r1": 453,
+  "replay_episodes_r2": 612
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

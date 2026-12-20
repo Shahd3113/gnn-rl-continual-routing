@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "beyondthenetwork",
+  "event_id": "beyondthenetwork_e10",
+  "h": 3,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": 0.0018693676813202886,
+  "y_F": -0.00582959899036221,
+  "p_new_before": 0.9373009554140128,
+  "p_new_after": 0.9391703230953331,
+  "p_old0_before": 0.980888786553074,
+  "p_old1_before": 0.9465465465465466,
+  "p_old2_before": 0.7400616137744767,
+  "p_old0_after": 0.9838337182448038,
+  "p_old1_after": 0.9459783913565426,
+  "p_old2_after": 0.7551736342438374,
+  "c": 20480,
+  "train_seconds": 62.8,
+  "seconds": 72.4,
+  "replay_episodes_r0": 331,
+  "replay_episodes_r1": 380,
+  "replay_episodes_r2": 1087
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

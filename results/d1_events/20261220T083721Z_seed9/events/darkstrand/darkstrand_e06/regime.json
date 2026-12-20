@@ -1,0 +1,206 @@
+{
+ "name": "darkstrand_capheavy0.25_r2",
+ "family": "darkstrand",
+ "demand_scale": 0.0016380102173310035,
+ "meta": {
+  "shift": "S2",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "darkstrand",
+  "provenance": {
+   "topology": "darkstrand",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "capacity_redraw",
+  "params": {
+   "fraction": 0.25,
+   "dist": "heavy"
+  },
+  "parent": "darkstrand",
+  "achieved_fraction": 0.25806451612903225,
+  "changed_edges": [
+   0,
+   5,
+   6,
+   7,
+   15,
+   20,
+   21,
+   24
+  ]
+ },
+ "topo": {
+  "name": "darkstrand",
+  "nodes": [
+   "Seattle",
+   "Portland",
+   "Sunny Vale",
+   "Boise",
+   "Salt Lake City",
+   "Denver",
+   "Albuquerque",
+   "Phoenix",
+   "Los Angeles",
+   "El Paso/Las Cruces",
+   "San Antonio",
+   "Dallas",
+   "Tulsa",
+   "Kansas City",
+   "Houston",
+   "Baton Rouge",
+   "Pensacola",
+   "Jacksonville",
+   "Atlanta",
+   "Raleigh",
+   "Chicago",
+   "Cleveland",
+   "Syracuse",
+   "New York",
+   "Philadelphia",
+   "Washington DC",
+   "Pittsburgh",
+   "Raton"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    5,
+    27
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    6,
+    27
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    13,
+    20
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    25
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    26
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    25,
+    26
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Darkstrand.graphml",
+   "raw_nodes": 28,
+   "raw_simple_edges": 31,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

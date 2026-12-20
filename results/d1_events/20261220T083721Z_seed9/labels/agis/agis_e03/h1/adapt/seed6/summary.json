@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "agis",
+  "event_id": "agis_e03",
+  "h": 1,
+  "action": "adapt",
+  "seed": 6,
+  "y_G": 0.14497317721094571,
+  "y_F": 0.0076330149732568575,
+  "p_new_before": 0.5742857142857143,
+  "p_new_after": 0.71925889149666,
+  "p_old0_before": 0.9532288698955366,
+  "p_old0_after": 0.9455958549222797,
+  "c": 20480,
+  "train_seconds": 51.9,
+  "seconds": 56.2,
+  "replay_episodes_r0": 1490
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

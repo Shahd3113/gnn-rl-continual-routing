@@ -1,0 +1,39 @@
+{
+ "family": "funet",
+ "models": {
+  "1": "results/d1_events/20261220T083721Z_seed9/histories/funet/h1/model.pt",
+  "3": "results/d1_events/20261220T083721Z_seed9/histories/funet/h3/model.pt"
+ },
+ "regimes": [
+  "results/d1_events/20261220T083721Z_seed9/histories/funet/sequence/stage0",
+  "results/d1_events/20261220T083721Z_seed9/histories/funet/sequence/stage1",
+  "results/d1_events/20261220T083721Z_seed9/histories/funet/sequence/stage2"
+ ],
+ "sequence": [
+  {
+   "stage": 0,
+   "regime": "funet",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "funet_mix1",
+   "shift": "MIX",
+   "generator": "remove_nodes=0.1+capacity_redraw=0.5+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "funet_mix2",
+   "shift": "MIX",
+   "generator": "remove_nodes=0.1+capacity_redraw=0.25+hotspot=8.0",
+   "bin": "composed"
+  }
+ ],
+ "seconds": {
+  "calibration": 861.3,
+  "base_policy": 447.6,
+  "history": 139.1,
+  "refs": 8.4
+ }
+}

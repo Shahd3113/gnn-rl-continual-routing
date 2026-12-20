@@ -1,0 +1,332 @@
+{
+ "name": "beyondthenetwork_rmN0.1_r1",
+ "family": "beyondthenetwork",
+ "demand_scale": 0.0005891785515006878,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "beyondthenetwork",
+  "provenance": {
+   "topology": "beyondthenetwork",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_nodes",
+  "params": {
+   "fraction": 0.1
+  },
+  "target_count": 4,
+  "achieved_count": 4,
+  "achieved_fraction": 0.07547169811320754,
+  "unit": "nodes",
+  "removed": [
+   "BtN London POP",
+   "Denver",
+   "SIX",
+   "NY-IIX"
+  ],
+  "parent": "beyondthenetwork"
+ },
+ "topo": {
+  "name": "beyondthenetwork_rmN0.1",
+  "nodes": [
+   "Minneapolis",
+   "Chicago",
+   "Kansas City",
+   "Atlanta",
+   "Raleigh",
+   "Ashburn",
+   "Vienna",
+   "Washington",
+   "Baltimore",
+   "Philadelphia",
+   "New York",
+   "Boston",
+   "Detroit",
+   "Seattle",
+   "Portland",
+   "Sacramento",
+   "San Jose",
+   "Sunnyvale",
+   "Los Angeles",
+   "San Diego",
+   "Phoenix",
+   "San Antonio",
+   "Dallas",
+   "Houston",
+   "New Orleans",
+   "Miami",
+   "Tampa",
+   "Ameritech AADS",
+   "MAE East",
+   "MAE Central",
+   "PAIX",
+   "PAIX",
+   "PAIX",
+   "MAE West",
+   "BtN Frankfurt POP",
+   "PAIX",
+   "Pittsburgh",
+   "BtN Hong Kong POP",
+   "BtN Hong Kong POP",
+   "Chicago",
+   "Atlanta",
+   "Dallas",
+   "New York",
+   "Miami",
+   "AShburn",
+   "Los Angeles",
+   "San Jose",
+   "Seattle"
+  ],
+  "edges": [
+   [
+    0,
+    39
+   ],
+   [
+    2,
+    39
+   ],
+   [
+    2,
+    41
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    40
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    40
+   ],
+   [
+    5,
+    44
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    28
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    36
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    36
+   ],
+   [
+    9,
+    42
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    42
+   ],
+   [
+    12,
+    39
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    47
+   ],
+   [
+    15,
+    46
+   ],
+   [
+    17,
+    45
+   ],
+   [
+    17,
+    46
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    19,
+    45
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    45
+   ],
+   [
+    21,
+    23
+   ],
+   [
+    21,
+    41
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    23,
+    41
+   ],
+   [
+    24,
+    26
+   ],
+   [
+    24,
+    41
+   ],
+   [
+    26,
+    43
+   ],
+   [
+    27,
+    39
+   ],
+   [
+    29,
+    41
+   ],
+   [
+    33,
+    46
+   ],
+   [
+    34,
+    42
+   ],
+   [
+    35,
+    40
+   ],
+   [
+    35,
+    43
+   ],
+   [
+    35,
+    46
+   ],
+   [
+    35,
+    47
+   ],
+   [
+    36,
+    39
+   ],
+   [
+    38,
+    45
+   ],
+   [
+    39,
+    39
+   ],
+   [
+    39,
+    42
+   ],
+   [
+    39,
+    47
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    40,
+    41
+   ],
+   [
+    40,
+    43
+   ],
+   [
+    41,
+    41
+   ],
+   [
+    41,
+    45
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    43,
+    43
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    46,
+    46
+   ],
+   [
+    47,
+    47
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/BeyondTheNetwork.graphml",
+   "raw_nodes": 53,
+   "raw_simple_edges": 65,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

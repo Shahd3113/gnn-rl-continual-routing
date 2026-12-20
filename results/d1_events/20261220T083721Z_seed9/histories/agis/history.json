@@ -1,0 +1,39 @@
+{
+ "family": "agis",
+ "models": {
+  "1": "results/d1_events/20261220T083721Z_seed9/histories/agis/h1/model.pt",
+  "3": "results/d1_events/20261220T083721Z_seed9/histories/agis/h3/model.pt"
+ },
+ "regimes": [
+  "results/d1_events/20261220T083721Z_seed9/histories/agis/sequence/stage0",
+  "results/d1_events/20261220T083721Z_seed9/histories/agis/sequence/stage1",
+  "results/d1_events/20261220T083721Z_seed9/histories/agis/sequence/stage2"
+ ],
+ "sequence": [
+  {
+   "stage": 0,
+   "regime": "agis",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "agis_mix1",
+   "shift": "MIX",
+   "generator": "remove_links=0.1+capacity_redraw=0.5+hotspot=8.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "agis_mix2",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+latency_rescale=0.5+hotspot=8.0",
+   "bin": "composed"
+  }
+ ],
+ "seconds": {
+  "calibration": 807.3,
+  "base_policy": 664.5,
+  "history": 245.3,
+  "refs": 13.7
+ }
+}

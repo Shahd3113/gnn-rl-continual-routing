@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "beyondthenetwork",
+  "event_id": "beyondthenetwork_e08",
+  "h": 1,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": 0.0017172298577655676,
+  "y_F": 0.0,
+  "p_new_before": 0.9853083317224048,
+  "p_new_after": 0.9870255615801704,
+  "p_old0_before": 0.980888786553074,
+  "p_old0_after": 0.980888786553074,
+  "c": 20480,
+  "train_seconds": 59.1,
+  "seconds": 64.3,
+  "replay_episodes_r0": 1379
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

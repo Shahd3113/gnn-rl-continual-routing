@@ -1,0 +1,48 @@
+{
+ "family": "funet",
+ "event_id": "funet_e09",
+ "h": 1,
+ "drift": {
+  "0": 0.015000000000000013
+ },
+ "features": {
+  "d_M_cur": 0.015000000000000013,
+  "d_M_base": 0.015000000000000013,
+  "d_M_hist_mean": 0.015000000000000013,
+  "d_node_edit_fraction": 0.0,
+  "d_edge_edit_fraction": 0.0,
+  "d_spectral_w1": 0.0,
+  "d_capacity_w1": 0.0,
+  "d_latency_w1": 0.0,
+  "d_capacity_changed_fraction": 0.0,
+  "d_latency_changed_fraction": 0.0,
+  "d_demand_tv": 0.6267772186359493,
+  "d_load_ratio": 0.9999999999999998,
+  "b_zs_p_norm": 0.9136244333094727,
+  "b_zs_delivery": 1.0,
+  "b_zs_latency": 0.9136244333094727,
+  "b_zs_drop": -0.08914094228803993,
+  "b_entropy_new": 0.029854167252779007,
+  "b_entropy_change": -0.003000941127538681,
+  "b_dijkstra_disagree": 0.06787878787878787,
+  "b_dijkstra_disagree_change": -0.051063943398745204,
+  "r_cov_alignment": 0.9966979419320167,
+  "r_mahalanobis_ratio": 1.3390461926660915,
+  "r_mean_shift": 0.15695009026473972,
+  "g_pg_cos": -0.7501862049102783,
+  "g_pg_norm_ratio": 0.4138939678668976,
+  "g_v_cos": 0.9429150819778442,
+  "g_v_norm_ratio": 1.974940299987793,
+  "v_td_new": 0.011175287887454033,
+  "v_td_ratio": 1.151427859425202,
+  "v_explained_var_new": 0.944377064704895
+ },
+ "label_before_test": {
+  "0": 0.8272921108742004,
+  "1": 0.9134978874805426
+ },
+ "seconds": {
+  "descriptors_and_before": 7.6,
+  "features": 11.9
+ }
+}

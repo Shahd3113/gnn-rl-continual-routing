@@ -520,3 +520,26 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - full mode with a 0.06 h budget stopped and saved `d1_p5_checkpoint.zip`;
   - the second session with `PREVIOUS_RUN = 'auto'` listed the P4 run as `splits=['calibration']`, skipped it, and resumed the test run.
 - No test-topology result exists yet.
+
+**2026-12-20: D1 step P5, confirmatory test on the 8 test topologies** (Kaggle, one session, 29,228 s ≈ 8.1 h, commit 683bc30; frozen folder `results/d1_freeze/20261220T060204Z_seed0` verified by the notebook before the run). Runs added unchanged: `results/d1_events/20261220T083721Z_seed9` (96 events, 192 features, 720 label jobs) and `results/d1_test/20261220T155614Z_seed0`.
+- Checks, recomputed independently from the files:
+  - zero-shot scores (max difference 1e-16);
+  - beneficial labels (seed-mean y_G > 0.01; 58 of 192 rows: 31 at h = 1, 27 at h = 3);
+  - per-topology miss rate and coverage;
+  - bootstrap bounds (different RNG, same values to 3 decimals);
+  - both Wilcoxon p-values.
+- Label quality: ρ_rel(y_G) = 0.756; all 8 topologies have ≥ 2 beneficial events. No stop rule.
+- **Pre-registered decisions (A1), primary ε = 0.20, frozen thresholds unchanged:**
+  - **D1-H1 (validity): holds by the pre-registered rule, i.e. it is not refuted.** Mean topology miss rate 0.185. Bootstrap 5th/95th percentiles 0.077 / 0.300. P(bootstrap mean ≤ ε) = 0.62, Holm-adjusted p_fail = 0.62. Mean coverage 0.448.
+    - The rule only declares failure when the lower bound exceeds ε. The upper bound is 0.30 > ε, so the data are also consistent with a true mean miss rate above 0.20. Validity is not demonstrated, only not refuted.
+    - 3 of 8 topologies exceed ε: Shentel 0.60, Darkstrand 0.286, Funet 0.286. The guarantee is on the mean over topologies, not per topology.
+  - **D1-H4′ (event-level vs topology-level): not supported.** Wilcoxon p = 0.125, Holm 0.25.
+    - The excess-risk differences are positive on 3 topologies (Shentel 0.40, Darkstrand 0.286, Agis 0.10) and zero on 5. None is negative.
+    - With only 3 non-zero differences, 0.125 is the smallest one-sided p the test can give, so it could not reach 0.05 on these data.
+    - Event level: mean excess 0.170 vs 0.071; 4 vs 3 topologies above ε; coverage 0.557 vs 0.448.
+  - **D1-H2 (secondary): fails**, as expected after P2. Hurdle coverage 0.125 vs zero-shot 0.448 (difference −0.32, p = 0.99).
+  - **D1-H3 (secondary): fails at every λ_c.** The D1 rule's regret is higher than the Part B zero-shot ridge rule's (e.g. 0.0046 vs 0.0040 at λ_c = 0). Holm p = 1.0.
+- Secondary ε = 0.10, not part of the primary Holm family:
+  - H1 not refuted, but only because the topology-level threshold (0.005) keeps almost nothing: coverage 0.026;
+  - the event-level rule keeps 0.448 of events with 5 of 8 topologies above ε;
+  - the H4′ direction is the same: 6 positive differences, 0 negative, p = 0.031 unadjusted. Descriptive only.

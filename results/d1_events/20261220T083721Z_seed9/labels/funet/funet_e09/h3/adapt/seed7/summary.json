@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "funet",
+  "event_id": "funet_e09",
+  "h": 3,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": 0.011490012680002382,
+  "y_F": -0.022477453793734187,
+  "p_new_before": 0.920663379650381,
+  "p_new_after": 0.9321533923303834,
+  "p_old0_before": 0.8431116905693176,
+  "p_old1_before": 0.925713527147219,
+  "p_old2_before": 0.8681546249424757,
+  "p_old0_after": 0.8848346636259976,
+  "p_old1_after": 0.925713527147219,
+  "p_old2_after": 0.8938640132669983,
+  "c": 20480,
+  "train_seconds": 44.5,
+  "seconds": 53.0,
+  "replay_episodes_r0": 101,
+  "replay_episodes_r1": 1052,
+  "replay_episodes_r2": 124
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

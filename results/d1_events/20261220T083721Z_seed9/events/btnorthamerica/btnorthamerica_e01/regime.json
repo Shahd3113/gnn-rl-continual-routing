@@ -1,0 +1,308 @@
+{
+ "name": "btnorthamerica_rmN0.2_r1",
+ "family": "btnorthamerica",
+ "demand_scale": 0.0010196656735849293,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "btnorthamerica",
+  "provenance": {
+   "topology": "btnorthamerica",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_nodes",
+  "params": {
+   "fraction": 0.2
+  },
+  "target_count": 7,
+  "achieved_count": 7,
+  "achieved_fraction": 0.19444444444444445,
+  "unit": "nodes",
+  "removed": [
+   "Tucson",
+   "Boise",
+   "Chicago",
+   "Albuquerque",
+   "Sioux City",
+   "Helena",
+   "Dallas"
+  ],
+  "parent": "btnorthamerica"
+ },
+ "topo": {
+  "name": "btnorthamerica_rmN0.2",
+  "nodes": [
+   "Sunnyvale",
+   "Billings",
+   "Fargo",
+   "Minneapolis",
+   "Omaha",
+   "?",
+   "Kansas",
+   "Denver",
+   "?",
+   "Cheyenne",
+   "Salt Lake",
+   "Spokane",
+   "Seattle",
+   "Portland",
+   "Eugene",
+   "Burbank",
+   "Los Angeles",
+   "Phoenix",
+   "Houston",
+   "Tampa",
+   "Atlanta",
+   "Cermak",
+   "Washington",
+   "Newark",
+   "New York",
+   "Boston",
+   "Eckington",
+   "Europe",
+   "Tukwita"
+  ],
+  "edges": [
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    15
+   ],
+   [
+    0,
+    16
+   ],
+   [
+    0,
+    18
+   ],
+   [
+    0,
+    26
+   ],
+   [
+    0,
+    28
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    21
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    21
+   ],
+   [
+    6,
+    23
+   ],
+   [
+    6,
+    26
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    7,
+    17
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    10,
+    21
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    12,
+    17
+   ],
+   [
+    12,
+    28
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    15
+   ],
+   [
+    13,
+    28
+   ],
+   [
+    14,
+    28
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    15,
+    18
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    18,
+    20
+   ],
+   [
+    18,
+    23
+   ],
+   [
+    18,
+    26
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    19,
+    26
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    22
+   ],
+   [
+    20,
+    26
+   ],
+   [
+    21,
+    26
+   ],
+   [
+    22,
+    24
+   ],
+   [
+    22,
+    26
+   ],
+   [
+    22,
+    27
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    23,
+    25
+   ],
+   [
+    23,
+    26
+   ],
+   [
+    23,
+    27
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    24,
+    26
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/BtNorthAmerica.graphml",
+   "raw_nodes": 36,
+   "raw_simple_edges": 76,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

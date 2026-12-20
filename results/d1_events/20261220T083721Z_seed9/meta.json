@@ -1,0 +1,32 @@
+{
+  "experiment": "d1_events",
+  "run_id": "20261220T083721Z_seed9",
+  "seed": 9,
+  "utc_start": "2026-12-20T08:37:21.013415+00:00",
+  "git_commit": "683bc30021bb1786fac70c1fca240c830c077113",
+  "code_hash": "fb33e282af81ac25",
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "networkx": "3.7",
+    "gymnasium": "1.2.0",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.3",
+    "torch": "2.11.0+cpu",
+    "torch_geometric": "2.8.1",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "shap": "0.54.1",
+    "matplotlib": "3.10.0"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "utc_end": "2026-12-20T15:56:08.274699+00:00",
+  "label_jobs": 720,
+  "seconds": 26327.2
+}
