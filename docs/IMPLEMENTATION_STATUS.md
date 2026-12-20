@@ -88,6 +88,14 @@ Caveat: torch, torch-geometric and scikit-learn came from the container's system
 | Recompute D1 freeze | `analyze_d1.py freeze ...` | `frozen.json` thresholds and decisions identical. The scores differ by ≤ 1e-15 (floating point), so the pickle hash differs |
 | Recompute D1 test | `analyze_d1.py test ...` | `results.json`, `per_topology.csv`, `regret.csv` identical; `test_scores.csv` within 1e-16 |
 
+**Release-package check:**
+- **Setup:** `FEW_project7_main.zip` and `FEW_project7_processed_data.zip`, built from commit `deba9932`, were extracted into an empty directory with a new virtualenv. These commands were run from there:
+  - `bash scripts/reproduce.sh tests` gives **89 passed**.
+  - `bash scripts/reproduce.sh check` takes 20 s. The regenerated files are byte-identical to the committed ones: Phase 3 `report.json`, `A_all.csv` and E2/E4 tables; final-comparison `per_run.csv`, `methods.csv`, `by_sequence.csv`, `decision.json`; D1 `results.json`, `per_topology.csv`, `regret.csv`. D1 `frozen.json` matches apart from the pickle hash. The independent verifier gives INCONCLUSIVE.
+  - `bash scripts/reproduce.sh smoke` runs all 9 pipelines in about 5 min. Continual smoke 6/6 and PR smoke `A.csv` are byte-identical to `FEW_project7_smoke_reference.zip`.
+- **Bug found by this check (fixed in `deba9932`):** `analyze_phase3.py` without arguments picked up the PR run as input. Its default now skips it, and the commands name the inputs.
+- **Later commits:** they change documentation only.
+
 **Determinism:** for a fixed seed and the same package versions, training on CPU reproduced bit-for-bit across two separate environments (the smoke checks above). Full runs were not re-executed in the clean copy, because of their cost (hours).
 
 ## 5. Known limitations
