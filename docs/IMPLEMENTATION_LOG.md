@@ -600,3 +600,13 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - `scripts/analyze_phase3.py` without arguments analyses the *latest* continual run, and after this phase that is the PR run. Its defaults now skip `*_pr` runs.
   - The README and `scripts/reproduce.sh` now name the Phase 3 inputs explicitly.
   - No committed result was affected: the committed Phase 3 analysis predates the PR run.
+
+**2026-12-20: Exploratory extension, PR on the 3 natural sequences: implemented, NOT run (the user runs it).**
+- **Protocol** fixed before any run: `docs/research/EXTENSION_NATURAL_PR_PROTOCOL.md`. It is descriptive only. It does not touch the Phase 3 pre-registration, the controlled PR decision (INCONCLUSIVE), D1 or Phase 4.
+- **Pairing bug fixed before running.** With only `--reuse-sequences`, `run_continual.py` would have pre-trained 3 *new* AS-733 stage-0 policies, because they are not Phase 2 policies. The Q-NAT-T runs would then not have been paired with Phase 3. New:
+  - `--reuse-pretrained <run>` reuses `<run>/pretrained/<family>/seed<k>/model.pt` after checking that the checkpoint's regime equals stage 0;
+  - `require_pretrained: true` (variant `pr_natural`) stops instead of pre-training;
+  - `--dry-run` prints the plan and compares each stage-0 checkpoint with Phase 3's `summary.csv` without training or writing.
+  - The dry run on `pr_natural` reports 9 jobs, all matching Phase 3 (abilene/geant: Phase 2 policies; AS-733: Phase 3 pre-training).
+- **Analysis:** `scripts/analyze_natural_pr.py` (descriptive; stops unless the PR stage-0 column equals FT's for every unit). Tests: `tests/test_natural_pr.py`, 8 tests, no training; they use a synthetic PR run built from Phase 3 FT matrices.
+- **Default behaviour of `run_continual.py` is unchanged.** `analyze_phase3.py`'s default input now skips any `*_pr*` run.

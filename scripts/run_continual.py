@@ -20,6 +20,13 @@ Usage:
     python scripts/run_continual.py --resume results/continual/<run_id>
     # final phase: periodic retraining (PR), paired with the Phase 3 runs
     python scripts/run_continual.py --variant pr --reuse-sequences results/continual/20261214T144744Z_seed0
+    # extension (exploratory): PR on the 3 natural sequences, same stage-0 policies as Phase 3
+    python scripts/run_continual.py --variant pr_natural --dry-run \
+        --reuse-sequences results/continual/20261214T144744Z_seed0 \
+        --reuse-pretrained results/continual/20261214T144744Z_seed0      # checks the plan, trains nothing
+    python scripts/run_continual.py --variant pr_natural \
+        --reuse-sequences results/continual/20261214T144744Z_seed0 \
+        --reuse-pretrained results/continual/20261214T144744Z_seed0
 """
 from __future__ import annotations
 
@@ -113,6 +120,44 @@ def find_pretrained(cfg: dict, family: str, seed: int, base_name: str) -> Path |
     return None
 
 
+def find_reused_pretrained(reuse_run: Path | None, family: str, seed: int, base_name: str) -> Path | None:
+    """A stage-0 policy that an earlier continual run pre-trained itself (AS-733), so a new method is paired
+    with that run. The checkpoint's own metadata must name the same base regime."""
+    if reuse_run is None:
+        return None
+    p = (Path(reuse_run) / "pretrained" / family / f"seed{seed}" / "model.pt").resolve()
+    if not p.exists():
+        return None
+    regime = torch.load(p, map_location="cpu").get("regime")
+    if regime != base_name:
+        raise RuntimeError(f"reused stage-0 model {p} was trained on regime {regime!r}, not {base_name!r}")
+    return p
+
+
+def resolve_stage0(cfg: dict, seq_dirs: dict, own_dir: Path | None, reuse_run: Path | None):
+    """Stage-0 model per (family, seed): Phase 2 policy, else a reused earlier pre-training, else this run's
+    own pre-training (to be trained). Returns (models, sources, pretrain_jobs)."""
+    models, sources, pre_jobs = {}, {}, []
+    for (name, fam), d in seq_dirs.items():
+        seq0 = json.loads((Path(d) / "sequence.json").read_text())["stages"][0]["regime"]
+        for seed in cfg["seeds"]:
+            key = (fam, int(seed))
+            if key in models:
+                continue
+            p = find_pretrained(cfg, fam, int(seed), seq0)
+            src = "phase2_single_regime"
+            if p is None:
+                p, src = find_reused_pretrained(reuse_run, fam, int(seed), seq0), "reused_pretrained"
+            if p is None:
+                own = (own_dir or Path("<new run>")) / "pretrained" / fam / f"seed{seed}" / "model.pt"
+                p = own
+                src = "this_run_existing" if own.exists() else "TRAIN_FROM_SCRATCH"
+                if not own.exists():
+                    pre_jobs.append((cfg, str(d), int(seed), str(own.parent)))
+            models[key], sources[key] = p, src
+    return models, sources, pre_jobs
+
+
 def pretrain_task(args) -> str:
     cfg, seq_dir, seed, out = args
     torch.set_num_threads(int(cfg["torch_threads"]))
@@ -170,6 +215,58 @@ def job(args) -> dict:
     return row
 
 
+def dry_run(args) -> None:
+    """Plan check without side effects: which sequences are reused, which stage-0 policy each job starts from,
+    and whether anything would be trained from scratch. Reads files only; trains and writes nothing."""
+    cfg = load_config(Path(args.config), args.variant)
+    specs = [s for s in cfg["sequences"] if not args.sequences or s["name"] in args.sequences]
+    if not args.reuse_sequences:
+        raise SystemExit("--dry-run needs --reuse-sequences (new sequences would have to be built first)")
+    src = Path(args.reuse_sequences)
+    seq_dirs, problems = {}, []
+    for s in specs:
+        for fam in s["families"]:
+            d = src / "sequences" / s["name"] / fam
+            need = ["sequence.json", "m_pairs.csv", "ref_test_stage0.csv", "stage0.json"]
+            miss = [f for f in need if not (d / f).exists()]
+            if miss:
+                problems.append(f"{d}: missing {miss}")
+            else:
+                seq_dirs[(s["name"], fam)] = d
+    models, sources, pre_jobs = resolve_stage0(cfg, seq_dirs, None, Path(args.reuse_pretrained)
+                                               if args.reuse_pretrained else None)
+    # the reference run's own record of which stage-0 policy each (sequence, family, seed) used
+    ref = src / "summary.csv"
+    ref_df = pd.read_csv(ref) if ref.exists() else None
+    print(f"variant {args.variant}: methods {cfg['methods']}, seeds {cfg['seeds']}, "
+          f"stage_steps {cfg['continual']['stage_steps']}, pr_steps {cfg['continual'].get('pr_steps')}")
+    print(f"{'sequence':8s} {'family':10s} seed  stage-0 source         same as reference run   model")
+    n_jobs = 0
+    for (name, fam), d in seq_dirs.items():
+        K = len(json.loads((d / "sequence.json").read_text())["stages"]) - 1
+        for seed in cfg["seeds"]:
+            p, srcname = models[(fam, int(seed))], sources[(fam, int(seed))]
+            same = "?"
+            if ref_df is not None:
+                r = ref_df[(ref_df.sequence == name) & (ref_df.family == fam) & (ref_df.seed == int(seed))]
+                if len(r):
+                    rp = Path(str(r.iloc[0]["pretrained"]))
+                    tail = lambda q: Path(*Path(q).parts[-6:])      # compare repository-relative tails
+                    same = "yes" if tail(rp) == tail(p) else "NO"
+                    if same == "NO":
+                        problems.append(f"{name}/{fam}/seed{seed}: stage-0 {p} differs from reference {rp}")
+            print(f"{name:8s} {fam:10s} {seed:>4}  {srcname:22s} {same:22s}  {p}  (K={K})")
+            n_jobs += len(cfg["methods"])
+    if pre_jobs:
+        problems.append(f"{len(pre_jobs)} stage-0 policies would be TRAINED FROM SCRATCH (pass --reuse-pretrained)")
+    print(f"{n_jobs} jobs would run ({len(cfg['methods'])} method(s) x {len(seq_dirs)} sequence(s) x "
+          f"{len(cfg['seeds'])} seeds); nothing was trained or written.")
+    if problems:
+        print("PROBLEMS:\n  " + "\n  ".join(problems))
+        raise SystemExit(1)
+    print("OK: every job starts from the same stage-0 policy as the reference run.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/experiments/continual.yaml")
@@ -179,12 +276,23 @@ def main() -> None:
     ap.add_argument("--reuse-sequences", default=None,
                     help="earlier run directory whose sequences/ (regimes, references, M) are copied unchanged, "
                          "so new methods are paired with its runs")
+    ap.add_argument("--reuse-pretrained", default=None,
+                    help="earlier run directory whose pretrained/<family>/seed<k>/model.pt (stage-0 policies it "
+                         "trained itself, e.g. AS-733) are reused, so new methods are paired with its runs")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="print and check the job plan (sequences, stage-0 policies, jobs); create and train nothing")
     args = ap.parse_args()
+    if args.dry_run:
+        dry_run(args)
+        return
     if args.resume:
         run = Path(args.resume)
         cfg = yaml.safe_load((run / "config.yaml").read_text())
     else:
         cfg = load_config(Path(args.config), args.variant)
+        for k, v in (("reuse_sequences", args.reuse_sequences), ("reuse_pretrained", args.reuse_pretrained)):
+            if v:
+                cfg[k] = v          # recorded in config.yaml, so --resume reuses the same inputs
         run = make_run_dir("continual", cfg, int(cfg["seeds"][0]))
     set_seeds(int(cfg["seeds"][0]))
     t_start = time.time()
@@ -209,22 +317,12 @@ def main() -> None:
     mags.to_csv(run / "sequence_magnitudes.csv", index=False)
 
     # 2. stage-0 policies
-    models, pre_jobs = {}, []
-    for (name, fam), d in seq_dirs.items():
-        seq0 = json.loads((d / "sequence.json").read_text())["stages"][0]["regime"]
-        for seed in cfg["seeds"]:
-            key = (fam, int(seed))
-            if key in models:
-                continue
-            p = find_pretrained(cfg, fam, int(seed), seq0)
-            own = run / "pretrained" / fam / f"seed{seed}" / "model.pt"
-            if p is not None:
-                models[key] = p
-            elif own.exists():
-                models[key] = own
-            else:
-                models[key] = own
-                pre_jobs.append((cfg, str(d), int(seed), str(own.parent)))
+    reuse_pre = args.reuse_pretrained or cfg.get("reuse_pretrained")
+    models, _, pre_jobs = resolve_stage0(cfg, seq_dirs, run, Path(reuse_pre) if reuse_pre else None)
+    if pre_jobs and cfg.get("require_pretrained"):
+        raise SystemExit("this variant must reuse existing stage-0 policies, but these would be trained from scratch: "
+                         + ", ".join(f"{Path(j[3]).parent.name}/seed{j[2]}" for j in pre_jobs)
+                         + ". Pass --reuse-pretrained <Phase 3 run> (see --dry-run).")
     with ProcessPoolExecutor(max_workers=workers) as ex:
         list(ex.map(pretrain_task, pre_jobs))
 
