@@ -596,3 +596,7 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - FT/uniform/DFR values in `per_run.csv` equal the Phase 3 `summary.csv` (max difference 3e-16).
 - **Not done:** PR on the 3 natural sequences (optional `pr_natural`). It needs a small change so that Q-NAT-T reuses the Phase 3 `pretrained/` stage-0 policy; see `docs/research/REAL_WORLD_DATA_FEASIBILITY.md` §4.
 - **Plot-only change after the results:** in `scripts/analyze_final.py`, FT/uniform/DFR (equal step counts) are now dodged horizontally in `fig_final_acc_vs_steps.png`, and their labels moved, because uniform and DFR overlapped exactly. No computation changed: `per_run.csv`, `methods.csv`, `by_sequence.csv` and `decision.json` are byte-identical to the first analysis run, which was not committed. The committed analysis is `results/analysis_final/20261220T210115Z_seed0`.
+- **Bug found by the release check (fixed):**
+  - `scripts/analyze_phase3.py` without arguments analyses the *latest* continual run, and after this phase that is the PR run. Its defaults now skip `*_pr` runs.
+  - The README and `scripts/reproduce.sh` now name the Phase 3 inputs explicitly.
+  - No committed result was affected: the committed Phase 3 analysis predates the PR run.

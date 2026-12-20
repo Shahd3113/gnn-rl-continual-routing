@@ -111,7 +111,7 @@ Results go to `results/<experiment>/<run_id>/`, with:
 | Single-regime policies (stage-0 checkpoints) | `python scripts/train_single_regime.py` and `--variant seeds34` | `results/single_regime/20261213T232208Z_seed0`, `.../20261214T134947Z_seed3_seeds34` |
 | E1 zero-shot absorption | `python scripts/eval_absorption.py` | `results/absorption/20261214T143509Z_seed0` |
 | E2/E4 continual: fine-tuning, uniform replay, DFR (225 runs) | `python scripts/run_continual.py` | `results/continual/20261214T144744Z_seed0` |
-| Phase 3 analysis + figures | `python scripts/analyze_phase3.py` | `results/analysis_phase3/20261214T205318Z_seed0` |
+| Phase 3 analysis + figures | `python scripts/analyze_phase3.py --absorption results/absorption/20261214T143509Z_seed0 --continual results/continual/20261214T144744Z_seed0` | `results/analysis_phase3/20261214T205318Z_seed0` |
 | **Periodic retraining** (36 runs, paired with Phase 3) | `python scripts/run_continual.py --variant pr --reuse-sequences results/continual/20261214T144744Z_seed0` | `results/continual/20261220T185718Z_seed0_pr` |
 | **Final comparison** (all baselines) + figure | `python scripts/analyze_final.py --pr results/continual/20261220T185718Z_seed0_pr` | `results/analysis_final/20261220T210115Z_seed0` (verify: `python scripts/verify_final_independent.py results/continual/20261220T185718Z_seed0_pr results/analysis_final/20261220T210115Z_seed0`) |
 | Phase 4 FEW event dataset | `python scripts/run_fews_events.py` | `results/fews_events/20261217T230931Z_seed0` |

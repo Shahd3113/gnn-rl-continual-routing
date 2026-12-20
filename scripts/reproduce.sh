@@ -33,7 +33,7 @@ case "$level" in
     ;;
   check)
     # Re-derive every reported number from committed raw outputs (no training).
-    run python scripts/analyze_phase3.py
+    run python scripts/analyze_phase3.py --absorption results/absorption/20261214T143509Z_seed0 --continual results/continual/20261214T144744Z_seed0
     run python scripts/analyze_final.py --pr "$PR_RUN"
     run python scripts/verify_final_independent.py "$PR_RUN" results/analysis_final/20261220T210115Z_seed0
     run python scripts/analyze_d1.py freeze --cal "$D1_CAL" --design "$DESIGN"   # re-derives thresholds; writes a NEW folder, the committed one stays authoritative
@@ -61,7 +61,7 @@ Full experiments (CPU hours on 4 cores; see README "Compute"):
   python scripts/eval_absorption.py
   python scripts/run_continual.py                       # 225 runs, ~6 h
   python scripts/run_continual.py --variant pr --reuse-sequences results/continual/20261214T144744Z_seed0   # 36 runs, ~3 h
-  python scripts/analyze_phase3.py
+  python scripts/analyze_phase3.py --absorption <absorption run> --continual <continual run>
   python scripts/analyze_final.py --pr <new pr run>
   python scripts/run_fews_events.py                     # ~16 h (Kaggle notebook in notebooks/)
   python scripts/run_d1_events.py --splits calibration   # Kaggle

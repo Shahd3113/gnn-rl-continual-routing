@@ -38,6 +38,7 @@ BINS = ["small", "medium", "large"]
 def latest(exp: str, smoke: bool) -> Path:
     runs = sorted(d for d in (ROOT / "results" / exp).iterdir()
                   if d.is_dir() and d.name.endswith("_smoke") == smoke and not d.name.endswith("_pilot")
+                  and not d.name.endswith("_pr")     # periodic-retraining runs are analysed by analyze_final.py
                   and (d / "meta.json").exists())
     return runs[-1]
 
