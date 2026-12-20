@@ -12,3 +12,9 @@ torch_geometric>=2.5
 # tests and notebook
 pytest>=7
 matplotlib>=3.7
+# Phase 4 / D1 (also the `fews` extra in pyproject.toml). PINNED: the frozen D1 model file
+# results/d1_freeze/20261220T060204Z_seed0/models.pkl was written with these versions and
+# does not load under newer scikit-learn (SimpleImputer attribute change).
+scikit-learn==1.6.1
+lightgbm==4.6.0
+shap>=0.44
