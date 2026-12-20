@@ -1,0 +1,436 @@
+{
+ "name": "asnetam_srlg0.1_r2",
+ "family": "asnetam",
+ "demand_scale": 0.0003378987388927405,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "asnetam",
+  "provenance": {
+   "topology": "asnetam",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "srlg_failure",
+  "params": {
+   "fraction": 0.1,
+   "group_size": 3
+  },
+  "target_count": 8,
+  "achieved_count": 8,
+  "achieved_fraction": 0.1038961038961039,
+  "unit": "links",
+  "groups": [
+   [
+    [
+     "?",
+     "Inst. Radiophysics"
+    ]
+   ],
+   [
+    [
+     "National Academy",
+     "State Engineering University"
+    ]
+   ],
+   [
+    [
+     "?",
+     "Inst. Informatics"
+    ]
+   ],
+   [
+    [
+     "ARENA",
+     "National Academy"
+    ],
+    [
+     "National Academy",
+     "Yeveran Physics Inst."
+    ]
+   ],
+   [
+    [
+     "?",
+     "?"
+    ]
+   ],
+   [
+    [
+     "ARENA",
+     "Agricultural Academy"
+    ]
+   ],
+   [
+    [
+     "?",
+     "TV station"
+    ]
+   ]
+  ],
+  "parent": "asnetam"
+ },
+ "topo": {
+  "name": "asnetam_srlg0.1",
+  "nodes": [
+   "Agricultural Academy",
+   "Ecological Center",
+   "Intitute of Botany",
+   "Institute of Zoology",
+   "ARENA",
+   "Yerevan University",
+   "State Engineering University",
+   "Yerevan Medical University",
+   "Institute of Applied Physics",
+   "Inst. of Molecular Biology",
+   "Inst. Radio Meas.",
+   "Isnt. Chemical Physics",
+   "?",
+   "Drug Agency",
+   "Inst. of Health",
+   "Inst. Informatics",
+   "Inst. Biochem",
+   "Inst. Geophysics",
+   "?",
+   "Organic chem",
+   "General Chem",
+   "Molecular Structure",
+   "Inst. Microbiology",
+   "Astrophysical Obs.",
+   "Inst. Radiophysics",
+   "?",
+   "engineering center",
+   "research",
+   "Organic Chem",
+   "SCS",
+   "ASHMS",
+   "Inst. Physiology",
+   "Yeveran Physics Inst.",
+   "ArmESFo",
+   "National Academy",
+   "NSSPA",
+   "Min. of Education",
+   "National Stats. science",
+   "Inst. Math.",
+   "Inst. Mechanics",
+   "American Uni.",
+   "None",
+   "Hist",
+   "Oriental",
+   "Hydroecol",
+   "Art",
+   "education",
+   "Engineer academy",
+   "Geophys. Obser.",
+   "ISTC",
+   "ICT",
+   "Geological",
+   "Library",
+   "Lib Net",
+   "Museum",
+   "Gallery",
+   "TV station",
+   "Inst. Phylosophy",
+   "EEMC MNP",
+   "?",
+   "Linguistic Inst",
+   "Economy",
+   "Literature",
+   "Encycloped.",
+   "?"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    34
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    15
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    10,
+    64
+   ],
+   [
+    11,
+    15
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    13,
+    64
+   ],
+   [
+    14,
+    64
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    15,
+    22
+   ],
+   [
+    15,
+    23
+   ],
+   [
+    15,
+    24
+   ],
+   [
+    15,
+    34
+   ],
+   [
+    15,
+    56
+   ],
+   [
+    19,
+    64
+   ],
+   [
+    20,
+    64
+   ],
+   [
+    21,
+    28
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    26,
+    64
+   ],
+   [
+    27,
+    64
+   ],
+   [
+    29,
+    31
+   ],
+   [
+    29,
+    34
+   ],
+   [
+    30,
+    34
+   ],
+   [
+    31,
+    32
+   ],
+   [
+    31,
+    34
+   ],
+   [
+    32,
+    33
+   ],
+   [
+    34,
+    35
+   ],
+   [
+    34,
+    37
+   ],
+   [
+    34,
+    38
+   ],
+   [
+    34,
+    39
+   ],
+   [
+    34,
+    40
+   ],
+   [
+    34,
+    41
+   ],
+   [
+    34,
+    51
+   ],
+   [
+    34,
+    52
+   ],
+   [
+    34,
+    54
+   ],
+   [
+    34,
+    55
+   ],
+   [
+    36,
+    37
+   ],
+   [
+    37,
+    56
+   ],
+   [
+    41,
+    42
+   ],
+   [
+    41,
+    43
+   ],
+   [
+    41,
+    44
+   ],
+   [
+    41,
+    45
+   ],
+   [
+    41,
+    46
+   ],
+   [
+    41,
+    47
+   ],
+   [
+    41,
+    48
+   ],
+   [
+    41,
+    49
+   ],
+   [
+    41,
+    50
+   ],
+   [
+    52,
+    53
+   ],
+   [
+    54,
+    56
+   ],
+   [
+    55,
+    56
+   ],
+   [
+    56,
+    57
+   ],
+   [
+    56,
+    58
+   ],
+   [
+    60,
+    64
+   ],
+   [
+    61,
+    64
+   ],
+   [
+    62,
+    64
+   ],
+   [
+    63,
+    64
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/AsnetAm.graphml",
+   "raw_nodes": 65,
+   "raw_simple_edges": 77,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "garr201201",
+  "event_id": "garr201201_e01",
+  "h": 3,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": -0.0023934851742907215,
+  "y_F": 0.0041405193442076715,
+  "p_new_before": 0.8871126414166257,
+  "p_new_after": 0.884719156242335,
+  "p_old0_before": 0.8876641651031895,
+  "p_old1_before": 0.7614574303697283,
+  "p_old2_before": 0.8870317002881845,
+  "p_old0_after": 0.8837263600280179,
+  "p_old1_after": 0.7520524582451187,
+  "p_old2_after": 0.8879529194553427,
+  "c": 20480,
+  "train_seconds": 77.9,
+  "seconds": 90.0,
+  "replay_episodes_r0": 59,
+  "replay_episodes_r1": 552,
+  "replay_episodes_r2": 406
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

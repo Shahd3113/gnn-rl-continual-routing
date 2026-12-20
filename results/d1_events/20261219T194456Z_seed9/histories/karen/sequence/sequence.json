@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "karen",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "karen",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "karen_mix1",
+   "shift": "MIX",
+   "generator": "add_nodes=0.2+capacity_redraw=0.5+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "karen_mix2",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+capacity_redraw=1.0+load_level=1.25",
+   "bin": "composed"
+  }
+ ]
+}

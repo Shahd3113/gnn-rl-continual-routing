@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "cwix",
+  "event_id": "cwix_e06",
+  "h": 1,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": -0.0035832693908339763,
+  "y_F": 0.0,
+  "p_new_before": 0.9243043393656353,
+  "p_new_after": 0.9207210699748013,
+  "p_old0_before": 0.9248353351414181,
+  "p_old0_after": 0.9248353351414181,
+  "c": 20480,
+  "train_seconds": 53.0,
+  "seconds": 57.6,
+  "replay_episodes_r0": 1314
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

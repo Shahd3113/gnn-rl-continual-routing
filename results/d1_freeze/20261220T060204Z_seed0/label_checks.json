@@ -1,0 +1,25 @@
+{
+ "seeds": [
+  6,
+  7,
+  8
+ ],
+ "rho_rel_g": 0.737734235494446,
+ "n_pairs": 240,
+ "beneficial_per_topology": {
+  "asnetam": 4,
+  "cwix": 6,
+  "elibackbone": 14,
+  "esnet": 5,
+  "garr201201": 5,
+  "hiberniaglobal": 15,
+  "karen": 7,
+  "missouri": 3,
+  "packetexchange": 10,
+  "pionierl3": 9
+ },
+ "topologies_with_2plus": 10,
+ "stop_reliability": false,
+ "stop_sparse": false,
+ "stop": false
+}

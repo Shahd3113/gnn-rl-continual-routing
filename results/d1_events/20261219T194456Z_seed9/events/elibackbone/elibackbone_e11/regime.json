@@ -1,0 +1,190 @@
+{
+ "name": "elibackbone_hot4c1_r1",
+ "family": "elibackbone",
+ "demand_scale": 0.005213610367875245,
+ "meta": {
+  "shift": "S3",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "elibackbone",
+  "provenance": {
+   "topology": "elibackbone",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "hotspot",
+  "params": {
+   "factor": 4.0,
+   "radius": 1,
+   "center": 1
+  },
+  "parent": "elibackbone",
+  "region": [
+   "Spokane",
+   "Boise",
+   "Salt Lake City",
+   "Seattle"
+  ]
+ },
+ "topo": {
+  "name": "elibackbone",
+  "nodes": [
+   "Spokane",
+   "Boise",
+   "Salt Lake City",
+   "Minneapolis",
+   "Chicago",
+   "Rochester",
+   "Newark",
+   "Washington DC",
+   "Atlanta",
+   "Houston",
+   "Dallas",
+   "Phoenix",
+   "Las Vegas",
+   "Los Angeles",
+   "Sacramento",
+   "Palo Alto",
+   "Santa Clara",
+   "Portland",
+   "Tacoma",
+   "Seattle"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    19
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    19
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    19
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    19
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    14,
+    18
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    19
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    18,
+    19
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/EliBackbone.graphml",
+   "raw_nodes": 20,
+   "raw_simple_edges": 30,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

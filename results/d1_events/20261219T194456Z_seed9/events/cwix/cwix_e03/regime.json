@@ -1,0 +1,215 @@
+{
+ "name": "cwix_rmN0.1_r2",
+ "family": "cwix",
+ "demand_scale": 0.0009995179483266172,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "cwix",
+  "provenance": {
+   "topology": "cwix",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_nodes",
+  "params": {
+   "fraction": 0.1
+  },
+  "target_count": 3,
+  "achieved_count": 3,
+  "achieved_fraction": 0.08333333333333333,
+  "unit": "nodes",
+  "removed": [
+   "Pittsburgh",
+   "Miami",
+   "Kansas City"
+  ],
+  "parent": "cwix"
+ },
+ "topo": {
+  "name": "cwix_rmN0.1",
+  "nodes": [
+   "Hong Kong",
+   "Tokyo",
+   "San Francisco",
+   "Los Angeles",
+   "Denver",
+   "Chicago",
+   "Cleveland",
+   "Akron",
+   "Richmond",
+   "Baltimore",
+   "Philadelphia",
+   "New York",
+   "Hartford",
+   "Boston",
+   "Dallas",
+   "Houston",
+   "Atlanta",
+   "Raleigh",
+   "Jacksonville",
+   "Orlando",
+   "Fort Lauderdale",
+   "Tampa",
+   "Frankfurt",
+   "Barbados",
+   "Bahrain",
+   "London",
+   "Hong Kong",
+   "Barbados",
+   "Vienna",
+   "London",
+   "Sydney",
+   "Paris"
+  ],
+  "edges": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    2,
+    26
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    17
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    16
+   ],
+   [
+    9,
+    26
+   ],
+   [
+    9,
+    27
+   ],
+   [
+    9,
+    28
+   ],
+   [
+    9,
+    29
+   ],
+   [
+    9,
+    30
+   ],
+   [
+    9,
+    31
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    11,
+    22
+   ],
+   [
+    11,
+    24
+   ],
+   [
+    11,
+    27
+   ],
+   [
+    11,
+    29
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    16,
+    21
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    20,
+    21
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Cwix.graphml",
+   "raw_nodes": 36,
+   "raw_simple_edges": 41,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

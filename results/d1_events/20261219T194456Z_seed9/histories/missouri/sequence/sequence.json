@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "missouri",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "missouri",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "missouri_mix1",
+   "shift": "MIX",
+   "generator": "remove_nodes=0.05+latency_rescale=0.5+mass_reassignment=1.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "missouri_mix2",
+   "shift": "MIX",
+   "generator": "add_links=0.2+latency_rescale=0.5+hotspot=4.0",
+   "bin": "composed"
+  }
+ ]
+}

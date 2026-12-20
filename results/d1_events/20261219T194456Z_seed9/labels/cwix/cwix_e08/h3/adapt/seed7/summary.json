@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "cwix",
+  "event_id": "cwix_e08",
+  "h": 3,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": 0.0,
+  "y_F": 0.0008350677338864928,
+  "p_new_before": 0.9087649402390438,
+  "p_new_after": 0.9087649402390438,
+  "p_old0_before": 0.9347953788917173,
+  "p_old1_before": 0.9963558413719186,
+  "p_old2_before": 0.9653070792311299,
+  "p_old0_after": 0.93296853625171,
+  "p_old1_after": 0.9963558413719186,
+  "p_old2_after": 0.9646287186694777,
+  "c": 20480,
+  "train_seconds": 53.7,
+  "seconds": 62.9,
+  "replay_episodes_r0": 101,
+  "replay_episodes_r1": 408,
+  "replay_episodes_r2": 860
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

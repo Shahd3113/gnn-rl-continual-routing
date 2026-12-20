@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "missouri",
+  "event_id": "missouri_e01",
+  "h": 3,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": -0.0006047177565300377,
+  "y_F": 0.004294696273188792,
+  "p_new_before": 0.8658046479119342,
+  "p_new_after": 0.8651999301554042,
+  "p_old0_before": 0.8988864142538976,
+  "p_old1_before": 0.8662246910228979,
+  "p_old2_before": 0.8292647903503733,
+  "p_old0_after": 0.9003569303985723,
+  "p_old1_after": 0.8586024736174049,
+  "p_old2_after": 0.8225324027916251,
+  "c": 20480,
+  "train_seconds": 64.1,
+  "seconds": 78.3,
+  "replay_episodes_r0": 63,
+  "replay_episodes_r1": 633,
+  "replay_episodes_r2": 134
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

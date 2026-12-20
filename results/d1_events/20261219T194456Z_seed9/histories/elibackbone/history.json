@@ -1,0 +1,39 @@
+{
+ "family": "elibackbone",
+ "models": {
+  "1": "results/d1_events/20261219T194456Z_seed9/histories/elibackbone/h1/model.pt",
+  "3": "results/d1_events/20261219T194456Z_seed9/histories/elibackbone/h3/model.pt"
+ },
+ "regimes": [
+  "results/d1_events/20261219T194456Z_seed9/histories/elibackbone/sequence/stage0",
+  "results/d1_events/20261219T194456Z_seed9/histories/elibackbone/sequence/stage1",
+  "results/d1_events/20261219T194456Z_seed9/histories/elibackbone/sequence/stage2"
+ ],
+ "sequence": [
+  {
+   "stage": 0,
+   "regime": "elibackbone",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "elibackbone_mix1",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.05+capacity_redraw=1.0+load_level=1.25",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "elibackbone_mix2",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.1+capacity_redraw=0.5+hotspot=4.0",
+   "bin": "composed"
+  }
+ ],
+ "seconds": {
+  "calibration": 842.6,
+  "base_policy": 819.9,
+  "history": 294.2,
+  "refs": 14.4
+ }
+}

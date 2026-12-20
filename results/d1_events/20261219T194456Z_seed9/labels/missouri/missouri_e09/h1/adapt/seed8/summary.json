@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "missouri",
+  "event_id": "missouri_e09",
+  "h": 1,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": 0.0038614756831929498,
+  "y_F": -0.0014757746387483728,
+  "p_new_before": 0.8758892084153171,
+  "p_new_after": 0.8797506840985101,
+  "p_old0_before": 0.9004908522980811,
+  "p_old0_after": 0.9019666269368295,
+  "c": 20480,
+  "train_seconds": 50.0,
+  "seconds": 56.6,
+  "replay_episodes_r0": 843
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

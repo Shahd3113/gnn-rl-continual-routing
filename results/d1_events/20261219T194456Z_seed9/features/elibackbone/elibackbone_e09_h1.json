@@ -1,0 +1,48 @@
+{
+ "family": "elibackbone",
+ "event_id": "elibackbone_e09",
+ "h": 1,
+ "drift": {
+  "0": 0.0
+ },
+ "features": {
+  "d_M_cur": 0.0,
+  "d_M_base": 0.0,
+  "d_M_hist_mean": 0.0,
+  "d_node_edit_fraction": 0.0,
+  "d_edge_edit_fraction": 0.0,
+  "d_spectral_w1": 0.0,
+  "d_capacity_w1": 0.0,
+  "d_latency_w1": 0.0,
+  "d_capacity_changed_fraction": 0.0,
+  "d_latency_changed_fraction": 0.0,
+  "d_demand_tv": 0.0,
+  "d_load_ratio": 0.5,
+  "b_zs_p_norm": 0.6943715368912219,
+  "b_zs_delivery": 1.0,
+  "b_zs_latency": 0.6943715368912219,
+  "b_zs_drop": 0.04286526726222484,
+  "b_entropy_new": 0.07587694376707077,
+  "b_entropy_change": -7.449090480804443e-05,
+  "b_dijkstra_disagree": 0.3192982456140351,
+  "b_dijkstra_disagree_change": -0.02355889724310778,
+  "r_cov_alignment": 0.999532956793863,
+  "r_mahalanobis_ratio": 5.345518990071114,
+  "r_mean_shift": 0.2671046376321044,
+  "g_pg_cos": 0.3192247152328491,
+  "g_pg_norm_ratio": 0.8803766965866089,
+  "g_v_cos": -0.9642090201377869,
+  "g_v_norm_ratio": 9.027262687683105,
+  "v_td_new": 0.011177374050021172,
+  "v_td_ratio": 1.349696123046943,
+  "v_explained_var_new": 0.872202455997467
+ },
+ "label_before_test": {
+  "0": 0.7455463182897862,
+  "1": 0.6996719355800776
+ },
+ "seconds": {
+  "descriptors_and_before": 7.7,
+  "features": 12.7
+ }
+}

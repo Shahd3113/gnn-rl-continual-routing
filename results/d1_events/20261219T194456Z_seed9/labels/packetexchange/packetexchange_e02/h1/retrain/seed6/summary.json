@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "packetexchange",
+  "event_id": "packetexchange_e02",
+  "h": 1,
+  "action": "retrain",
+  "seed": 6,
+  "y_G": 0.0,
+  "y_F": 0.0,
+  "p_new_before": 0.9985303380222549,
+  "p_new_after": 0.9985303380222549,
+  "p_old0_before": 0.903234288719432,
+  "p_old0_after": 0.903234288719432,
+  "c": 100352,
+  "train_seconds": 263.6,
+  "seconds": 268.0,
+  "replay_episodes_r0": 14073
+ },
+ "action_config": {
+  "steps": 100352,
+  "replay_fraction": 0.5,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

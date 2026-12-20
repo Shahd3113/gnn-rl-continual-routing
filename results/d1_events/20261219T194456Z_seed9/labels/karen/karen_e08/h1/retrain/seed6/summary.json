@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "karen",
+  "event_id": "karen_e08",
+  "h": 1,
+  "action": "retrain",
+  "seed": 6,
+  "y_G": 0.03592076538418476,
+  "y_F": -0.012812601954693026,
+  "p_new_before": 0.935781990521327,
+  "p_new_after": 0.9717027559055118,
+  "p_old0_before": 0.955820105820106,
+  "p_old0_after": 0.968632707774799,
+  "c": 100352,
+  "train_seconds": 296.8,
+  "seconds": 300.9,
+  "replay_episodes_r0": 15225
+ },
+ "action_config": {
+  "steps": 100352,
+  "replay_fraction": 0.5,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

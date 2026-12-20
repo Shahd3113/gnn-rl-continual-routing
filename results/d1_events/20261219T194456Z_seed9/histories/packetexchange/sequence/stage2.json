@@ -1,0 +1,198 @@
+{
+ "name": "packetexchange_mix2",
+ "family": "packetexchange",
+ "demand_scale": 0.0021111120868561625,
+ "meta": {
+  "shift": "MIX",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "packetexchange",
+  "provenance": {
+   "topology": "packetexchange",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_links=0.1+latency_rescale=0.5+hotspot=8.0",
+  "params": {
+   "factor": 8.0,
+   "radius": 1,
+   "center": 0
+  },
+  "target_count": 3,
+  "achieved_count": 3,
+  "achieved_fraction": 0.5,
+  "unit": "links",
+  "removed": [
+   [
+    "San Francisco",
+    "San Jose"
+   ],
+   [
+    "Los Angeles",
+    "Phoenix"
+   ],
+   [
+    "Ashburn/Washington",
+    "Atlanta"
+   ]
+  ],
+  "parent": "packetexchange",
+  "changed_edges": [
+   0,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   18,
+   20,
+   21,
+   22,
+   23
+  ],
+  "region": [
+   "Seattle",
+   "San Francisco",
+   "Kansas City"
+  ]
+ },
+ "topo": {
+  "name": "packetexchange_rmL0.1",
+  "nodes": [
+   "Seattle",
+   "San Francisco",
+   "San Jose",
+   "Los Angeles",
+   "Las Vegas",
+   "Phoenix",
+   "Dallas",
+   "Atlanta",
+   "Kansas City",
+   "Chicago",
+   "Ashburn/Washington",
+   "New York",
+   "Miami",
+   "London",
+   "Amsterdam",
+   "Frankfurt",
+   "Paris",
+   "Milan",
+   "Hong Kong",
+   "Singapore",
+   "Houston"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    18
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    19
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    18,
+    19
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Packetexchange.graphml",
+   "raw_nodes": 21,
+   "raw_simple_edges": 27,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "name": "cwix_mix2",
+ "family": "cwix",
+ "demand_scale": 0.0009995179483266172,
+ "meta": {
+  "shift": "MIX",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "cwix",
+  "provenance": {
+   "topology": "cwix",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_links=0.05+capacity_upgrade=0.1+hotspot=4.0",
+  "params": {
+   "factor": 4.0,
+   "radius": 1,
+   "center": 11
+  },
+  "target_count": 2,
+  "achieved_count": 2,
+  "achieved_fraction": 0.10256410256410256,
+  "unit": "links",
+  "removed": [
+   [
+    "Raleigh",
+    "Richmond"
+   ],
+   [
+    "Denver",
+    "Kansas City"
+   ]
+  ],
+  "parent": "cwix",
+  "changed_edges": [
+   32,
+   33,
+   36,
+   38
+  ],
+  "region": [
+   "Richmond",
+   "Baltimore",
+   "Philadelphia",
+   "Pittsburgh",
+   "Atlanta",
+   "Hong Kong",
+   "Barbados",
+   "Vienna",
+   "London",
+   "Sydney",
+   "Paris"
+  ]
+ },
+ "topo": {
+  "name": "cwix_rmL0.05",
+  "nodes": [
+   "Hong Kong",
+   "Tokyo",
+   "San Francisco",
+   "Los Angeles",
+   "Denver",
+   "Kansas City",
+   "Chicago",
+   "Cleveland",
+   "Akron",
+   "Pittsburgh",
+   "Richmond",
+   "Baltimore",
+   "Philadelphia",
+   "Pittsburgh",
+   "New York",
+   "Hartford",
+   "Boston",
+   "Dallas",
+   "Houston",
+   "Atlanta",
+   "Raleigh",
+   "Jacksonville",
+   "Orlando",
+   "Fort Lauderdale",
+   "Miami",
+   "Tampa",
+   "Frankfurt",
+   "Barbados",
+   "Bahrain",
+   "London",
+   "Hong Kong",
+   "Barbados",
+   "Vienna",
+   "London",
+   "Sydney",
+   "Paris"
+  ],
+  "edges": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    30
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    17
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    13
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    11,
+    19
+   ],
+   [
+    11,
+    30
+   ],
+   [
+    11,
+    31
+   ],
+   [
+    11,
+    32
+   ],
+   [
+    11,
+    33
+   ],
+   [
+    11,
+    34
+   ],
+   [
+    11,
+    35
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    14,
+    26
+   ],
+   [
+    14,
+    28
+   ],
+   [
+    14,
+    31
+   ],
+   [
+    14,
+    33
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    19
+   ],
+   [
+    19,
+    25
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    23,
+    25
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Cwix.graphml",
+   "raw_nodes": 36,
+   "raw_simple_edges": 41,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

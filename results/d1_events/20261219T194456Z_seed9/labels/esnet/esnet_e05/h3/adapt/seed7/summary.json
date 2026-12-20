@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "esnet",
+  "event_id": "esnet_e05",
+  "h": 3,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": -0.0025435178162842575,
+  "y_F": 0.015291236388348173,
+  "p_new_before": 0.9177860120426123,
+  "p_new_after": 0.9152424942263281,
+  "p_old0_before": 0.9216039648569496,
+  "p_old1_before": 1.0714285714285714,
+  "p_old2_before": 0.9717370593839315,
+  "p_old0_after": 0.9111358574610244,
+  "p_old1_after": 1.0357142857142856,
+  "p_old2_after": 0.972045743329098,
+  "c": 20480,
+  "train_seconds": 77.2,
+  "seconds": 88.6,
+  "replay_episodes_r0": 517,
+  "replay_episodes_r1": 998,
+  "replay_episodes_r2": 179
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

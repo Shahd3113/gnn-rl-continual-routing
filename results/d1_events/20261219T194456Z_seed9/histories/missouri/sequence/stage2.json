@@ -1,0 +1,643 @@
+{
+ "name": "missouri_mix2",
+ "family": "missouri",
+ "demand_scale": 0.0003176926905383554,
+ "meta": {
+  "shift": "MIX",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "missouri",
+  "provenance": {
+   "topology": "missouri",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "add_links=0.2+latency_rescale=0.5+hotspot=4.0",
+  "params": {
+   "factor": 4.0,
+   "radius": 1,
+   "center": 57
+  },
+  "target_count": 17,
+  "achieved_count": 17,
+  "achieved_fraction": 0.5,
+  "unit": "links",
+  "added": [
+   [
+    "Lees Summit",
+    "None"
+   ],
+   [
+    "Shelbina",
+    "Tulsa"
+   ],
+   [
+    "Kansas City",
+    "Warrensburg"
+   ],
+   [
+    "Bethany",
+    "Lathrop"
+   ],
+   [
+    "Kansas City",
+    "Lathrop"
+   ],
+   [
+    "Cameron",
+    "Carrollton"
+   ],
+   [
+    "Kearney",
+    "Lees Summit"
+   ],
+   [
+    "Columbia",
+    "Joplin"
+   ],
+   [
+    "Moberly",
+    "None"
+   ],
+   [
+    "Rolla",
+    "Tipton"
+   ],
+   [
+    "Jefferson City",
+    "None"
+   ],
+   [
+    "Lees Summit",
+    "Saint Joseph"
+   ],
+   [
+    "Alma",
+    "Sedalia"
+   ],
+   [
+    "Farber",
+    "Moberly"
+   ],
+   [
+    "Green City",
+    "Hurdland"
+   ],
+   [
+    "Higginsville",
+    "Peculiar"
+   ],
+   [
+    "Rolla",
+    "Sullivan"
+   ]
+  ],
+  "parent": "missouri",
+  "changed_edges": [
+   3,
+   7,
+   8,
+   9,
+   10,
+   15,
+   16,
+   18,
+   19,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   28,
+   33,
+   35,
+   36,
+   37,
+   40,
+   44,
+   46,
+   47,
+   49,
+   50,
+   54,
+   55,
+   57,
+   59,
+   61,
+   63,
+   66,
+   69,
+   70,
+   71,
+   73,
+   76,
+   77,
+   79,
+   80,
+   81,
+   84,
+   85,
+   86,
+   88,
+   89,
+   92,
+   94,
+   99
+  ],
+  "region": [
+   "Sullivan",
+   "Saint Louis",
+   "East Saint Louis",
+   "None"
+  ]
+ },
+ "topo": {
+  "name": "missouri_addL0.2",
+  "nodes": [
+   "Rock Port",
+   "Oregon",
+   "Saint Joseph",
+   "Kansas City",
+   "Lathrop",
+   "Cameron",
+   "Albany",
+   "Bethany",
+   "Maryville",
+   "Maitland",
+   "Burlington Junction",
+   "To Omaha",
+   "Rich Hill",
+   "Kearney",
+   "Louisburg",
+   "Peculiar",
+   "Warrensburg",
+   "Higginsville",
+   "Lees Summit",
+   "Sedalia",
+   "Chillicothe",
+   "Tina",
+   "Carrollton",
+   "Alma",
+   "Marshall",
+   "Trenton",
+   "Princeton",
+   "To Des Moines",
+   "Unionville",
+   "Linneus",
+   "Green City",
+   "Kirksville",
+   "Hurdland",
+   "Hannibal",
+   "Palmyra",
+   "New London",
+   "Atlanta",
+   "Bevier",
+   "Huntsville",
+   "Moberly",
+   "Paris",
+   "Shelbina",
+   "Vandalia",
+   "Farber",
+   "Mexico",
+   "Columbia",
+   "Auxvasse",
+   "Mokane",
+   "Jefferson City",
+   "Pilot Grove",
+   "Tipton",
+   "Cuba",
+   "Sullivan",
+   "Steelville",
+   "Rolla",
+   "Springfield",
+   "Branson",
+   "Saint Louis",
+   "East Saint Louis",
+   "To Chicago",
+   "Joplin",
+   "Tulsa",
+   "Cleveland",
+   "None",
+   "None",
+   "None",
+   "Savannah"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    18
+   ],
+   [
+    2,
+    66
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    3,
+    16
+   ],
+   [
+    3,
+    18
+   ],
+   [
+    3,
+    62
+   ],
+   [
+    3,
+    65
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    4,
+    22
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    22
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    7,
+    26
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    66
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    27
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    13,
+    18
+   ],
+   [
+    14,
+    62
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    15,
+    62
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    16,
+    19
+   ],
+   [
+    16,
+    55
+   ],
+   [
+    17,
+    23
+   ],
+   [
+    18,
+    65
+   ],
+   [
+    19,
+    23
+   ],
+   [
+    19,
+    24
+   ],
+   [
+    19,
+    50
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    29
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    22,
+    38
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    24,
+    49
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    25,
+    29
+   ],
+   [
+    26,
+    28
+   ],
+   [
+    28,
+    30
+   ],
+   [
+    30,
+    31
+   ],
+   [
+    30,
+    32
+   ],
+   [
+    31,
+    32
+   ],
+   [
+    32,
+    36
+   ],
+   [
+    33,
+    35
+   ],
+   [
+    33,
+    65
+   ],
+   [
+    34,
+    65
+   ],
+   [
+    35,
+    42
+   ],
+   [
+    36,
+    37
+   ],
+   [
+    37,
+    38
+   ],
+   [
+    38,
+    39
+   ],
+   [
+    39,
+    40
+   ],
+   [
+    39,
+    43
+   ],
+   [
+    39,
+    44
+   ],
+   [
+    39,
+    45
+   ],
+   [
+    39,
+    65
+   ],
+   [
+    40,
+    41
+   ],
+   [
+    41,
+    61
+   ],
+   [
+    41,
+    65
+   ],
+   [
+    42,
+    43
+   ],
+   [
+    43,
+    44
+   ],
+   [
+    44,
+    65
+   ],
+   [
+    45,
+    46
+   ],
+   [
+    45,
+    48
+   ],
+   [
+    45,
+    60
+   ],
+   [
+    45,
+    65
+   ],
+   [
+    46,
+    47
+   ],
+   [
+    46,
+    65
+   ],
+   [
+    47,
+    48
+   ],
+   [
+    48,
+    50
+   ],
+   [
+    48,
+    54
+   ],
+   [
+    48,
+    65
+   ],
+   [
+    49,
+    50
+   ],
+   [
+    50,
+    54
+   ],
+   [
+    51,
+    52
+   ],
+   [
+    51,
+    53
+   ],
+   [
+    51,
+    54
+   ],
+   [
+    52,
+    54
+   ],
+   [
+    52,
+    57
+   ],
+   [
+    55,
+    56
+   ],
+   [
+    55,
+    60
+   ],
+   [
+    57,
+    58
+   ],
+   [
+    57,
+    65
+   ],
+   [
+    58,
+    59
+   ],
+   [
+    60,
+    61
+   ],
+   [
+    60,
+    65
+   ],
+   [
+    61,
+    62
+   ],
+   [
+    61,
+    65
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Missouri.graphml",
+   "raw_nodes": 67,
+   "raw_simple_edges": 83,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

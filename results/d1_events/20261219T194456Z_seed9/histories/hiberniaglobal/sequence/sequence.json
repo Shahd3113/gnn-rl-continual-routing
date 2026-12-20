@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "hiberniaglobal",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "hiberniaglobal",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "hiberniaglobal_mix1",
+   "shift": "MIX",
+   "generator": "add_links=0.2+capacity_redraw=0.5+mass_reassignment=1.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "hiberniaglobal_mix2",
+   "shift": "MIX",
+   "generator": "remove_nodes=0.2+capacity_redraw=1.0+hotspot=4.0",
+   "bin": "composed"
+  }
+ ]
+}

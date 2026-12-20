@@ -1,0 +1,178 @@
+{
+ "name": "packetexchange_upg2x0.1_r0",
+ "family": "packetexchange",
+ "demand_scale": 0.0021111120868561625,
+ "meta": {
+  "shift": "S2",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "packetexchange",
+  "provenance": {
+   "topology": "packetexchange",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "capacity_upgrade",
+  "params": {
+   "fraction": 0.1,
+   "factor": 2.0
+  },
+  "parent": "packetexchange",
+  "achieved_fraction": 0.1111111111111111,
+  "changed_edges": [
+   3,
+   12,
+   14
+  ]
+ },
+ "topo": {
+  "name": "packetexchange",
+  "nodes": [
+   "Seattle",
+   "San Francisco",
+   "San Jose",
+   "Los Angeles",
+   "Las Vegas",
+   "Phoenix",
+   "Dallas",
+   "Atlanta",
+   "Kansas City",
+   "Chicago",
+   "Ashburn/Washington",
+   "New York",
+   "Miami",
+   "London",
+   "Amsterdam",
+   "Frankfurt",
+   "Paris",
+   "Milan",
+   "Hong Kong",
+   "Singapore",
+   "Houston"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    18
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    19
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    18,
+    19
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Packetexchange.graphml",
+   "raw_nodes": 21,
+   "raw_simple_edges": 27,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

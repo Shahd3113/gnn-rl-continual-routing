@@ -495,3 +495,15 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - hurdle logistic: 0.05 and 0.11 at ε = 0.20; 0.015 and 0.055 at ε = 0.10;
   - hurdle LGBM: 0.025 and 0.065 at ε = 0.20; 0.0 and 0.01 at ε = 0.10.
 - Nothing has been run on the test topologies. P5 waits until (1) `d1_p4_results.zip` is received, checked and committed, and (2) the researcher approves.
+- 2026-12-20: `d1_p4_results.zip` received. Both run folders were added to the repository unchanged: 3,793 files. Event run commit a0d8113, 900 label jobs. Checks:
+  - `models.pkl` and the zero-shot reference match the SHA-256 values in `frozen.json`;
+  - the row counts are complete (120 events, 240 features, 900 labels, 240 scored calibration rows);
+  - the frozen thresholds were **recomputed independently** from `calibration_scores.csv` with plain NumPy, and all 12 agree;
+  - 78 of 240 (event, h) rows are beneficial: 43 at h = 1, 35 at h = 3.
+- Supporting leave-one-topology-out H4′ (`loto_h4_supporting.csv`; descriptive, not confirmatory), primary zero-shot score, ε = 0.20:
+  - the topology-level τ is 0.63 in every fold. This was checked: the pooled mean miss rate steps from 0.096 at τ = 0.63 to 0.134 at τ = 0.635, above the 0.111 allowed with 9 topologies. So the constant τ is a feature of the data, not a bug;
+  - held-out miss rate, topology level: mean 0.096; 1 of 10 topologies above 0.20 (AsnetAm 0.25);
+  - held-out miss rate, event level: mean 0.294; 4 of 10 above 0.20 (Cwix 0.83, AsnetAm 0.75, Packetexchange 0.50, Garr201201 0.40);
+  - event-level coverage is higher (it keeps more events). This direction agrees with D1-H4′; the confirmatory test is P5 on the 8 test topologies.
+- At ε = 0.10 the topology-level zero-shot τ is 0.005, so in practice it almost always adapts (coverage near 0). Report this as a limitation of a 10-topology calibration at that ε, not as a finding.
+- **Frozen folder committed before any test-topology data.** P5 waits for the researcher's approval.

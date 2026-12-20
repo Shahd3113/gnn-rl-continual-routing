@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "esnet",
+  "event_id": "esnet_e07",
+  "h": 1,
+  "action": "adapt",
+  "seed": 6,
+  "y_G": -0.0020977595739113397,
+  "y_F": 0.0024913872005567494,
+  "p_new_before": 0.8739589117157135,
+  "p_new_after": 0.8718611521418022,
+  "p_old0_before": 0.9228513422061809,
+  "p_old0_after": 0.9203599550056242,
+  "c": 20480,
+  "train_seconds": 75.9,
+  "seconds": 81.9,
+  "replay_episodes_r0": 1311
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

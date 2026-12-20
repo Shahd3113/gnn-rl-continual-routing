@@ -1,0 +1,440 @@
+{
+ "name": "esnet_mix1",
+ "family": "esnet",
+ "demand_scale": 0.000590386907663217,
+ "meta": {
+  "shift": "MIX",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "esnet",
+  "provenance": {
+   "topology": "esnet",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_links=0.2+latency_rescale=0.5+hotspot=8.0",
+  "params": {
+   "factor": 8.0,
+   "radius": 1,
+   "center": 11
+  },
+  "target_count": 14,
+  "achieved_count": 14,
+  "achieved_fraction": 0.49122807017543857,
+  "unit": "links",
+  "removed": [
+   [
+    "ELPA",
+    "SNV1"
+   ],
+   [
+    "NETL",
+    "NEWY"
+   ],
+   [
+    "ALBU",
+    "DOE-A"
+   ],
+   [
+    "CHIC",
+    "Salt Lake"
+   ],
+   [
+    "CHIC",
+    "WASH"
+   ],
+   [
+    "CHIC",
+    "Denv"
+   ],
+   [
+    "SEA",
+    "SNV1"
+   ],
+   [
+    "AU",
+    "SNV1"
+   ],
+   [
+    "CHIC",
+    "NASH"
+   ],
+   [
+    "CERN",
+    "NEWY"
+   ],
+   [
+    "CHIC",
+    "Equinix"
+   ],
+   [
+    "NETL",
+    "WASH"
+   ],
+   [
+    "None",
+    "WASH"
+   ],
+   [
+    "None",
+    "SNV1"
+   ]
+  ],
+  "parent": "esnet",
+  "changed_edges": [
+   0,
+   5,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   17,
+   20,
+   21,
+   22,
+   28,
+   29,
+   33,
+   35,
+   36,
+   38,
+   44,
+   45,
+   46,
+   47,
+   48,
+   50,
+   51,
+   52,
+   53,
+   55
+  ],
+  "region": [
+   "Denv",
+   "ALBU",
+   "ELPA",
+   "SNLA",
+   "LANL",
+   "NREL"
+  ]
+ },
+ "topo": {
+  "name": "esnet_rmL0.2",
+  "nodes": [
+   "SEA",
+   "SUNN",
+   "SNV1",
+   "Pacwave",
+   "PNNL",
+   "LIGO",
+   "AU",
+   "SDSC",
+   "Salt Lake",
+   "INL",
+   "Denv",
+   "ALBU",
+   "ELPA",
+   "CHI-SL",
+   "CHIC",
+   "FNAL",
+   "ANL",
+   "AMES",
+   "NASH",
+   "ATLA",
+   "WASH",
+   "ORNL",
+   "ORAU",
+   "OSTI",
+   "SRS",
+   "JLAB",
+   "Equinix",
+   "NEWY",
+   "NNSA",
+   "DOE GTN",
+   "NETL",
+   "DOE",
+   "None",
+   "None",
+   "PPPL",
+   "BNL",
+   "PSFC",
+   "None",
+   "None",
+   "None",
+   "None",
+   "None",
+   "None",
+   "None",
+   "None",
+   "None",
+   "YUCCA MT",
+   "BECHTEL-NV",
+   "GA",
+   "AMPATH",
+   "AU",
+   "NASA",
+   "Abilene",
+   "PacificWave",
+   "SNLA",
+   "LANL",
+   "DOE-A",
+   "Allied Signal",
+   "PANTEX",
+   "NREL",
+   "NOAA",
+   "ARM",
+   "Equinix",
+   "Starlight",
+   "CERN",
+   "MAXGPOP",
+   "SInet",
+   "GEANT"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    50
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    45
+   ],
+   [
+    1,
+    46
+   ],
+   [
+    1,
+    47
+   ],
+   [
+    1,
+    52
+   ],
+   [
+    1,
+    53
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    51
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    7,
+    48
+   ],
+   [
+    7,
+    49
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    54
+   ],
+   [
+    11,
+    55
+   ],
+   [
+    11,
+    59
+   ],
+   [
+    12,
+    19
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    15
+   ],
+   [
+    13,
+    63
+   ],
+   [
+    13,
+    64
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    14,
+    21
+   ],
+   [
+    14,
+    30
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    19,
+    21
+   ],
+   [
+    19,
+    24
+   ],
+   [
+    20,
+    25
+   ],
+   [
+    20,
+    27
+   ],
+   [
+    20,
+    28
+   ],
+   [
+    20,
+    29
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    20,
+    62
+   ],
+   [
+    20,
+    65
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    23
+   ],
+   [
+    21,
+    60
+   ],
+   [
+    21,
+    61
+   ],
+   [
+    27,
+    34
+   ],
+   [
+    27,
+    35
+   ],
+   [
+    27,
+    36
+   ],
+   [
+    27,
+    66
+   ],
+   [
+    27,
+    67
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    54,
+    56
+   ],
+   [
+    54,
+    57
+   ],
+   [
+    56,
+    58
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Esnet.graphml",
+   "raw_nodes": 68,
+   "raw_simple_edges": 79,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}
