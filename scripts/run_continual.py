@@ -215,10 +215,22 @@ def job(args) -> dict:
     return row
 
 
+def sha256_file(p: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
 def dry_run(args) -> None:
     """Plan check without side effects: which sequences are reused, which stage-0 policy each job starts from,
     and whether anything would be trained from scratch. Reads files only; trains and writes nothing."""
     cfg = load_config(Path(args.config), args.variant)
+    if args.pretrained_runs:
+        cfg["pretrained_runs"] = [str(Path(r).resolve()) for r in args.pretrained_runs]
+    manifest = json.loads(Path(args.expect_manifest).read_text())["stage0_sha256"] if args.expect_manifest else None
     specs = [s for s in cfg["sequences"] if not args.sequences or s["name"] in args.sequences]
     if not args.reuse_sequences:
         raise SystemExit("--dry-run needs --reuse-sequences (new sequences would have to be built first)")
@@ -247,11 +259,17 @@ def dry_run(args) -> None:
         for seed in cfg["seeds"]:
             p, srcname = models[(fam, int(seed))], sources[(fam, int(seed))]
             same = "?"
-            if ref_df is not None:
+            if manifest is not None:
+                want = manifest.get(f"{fam}/seed{seed}")
+                got = sha256_file(p) if Path(p).exists() else None
+                same = "sha256 ok" if (want and got == want) else "SHA256 MISMATCH"
+                if same != "sha256 ok":
+                    problems.append(f"{name}/{fam}/seed{seed}: stage-0 {p} sha256 {got} != expected {want}")
+            elif ref_df is not None:
                 r = ref_df[(ref_df.sequence == name) & (ref_df.family == fam) & (ref_df.seed == int(seed))]
                 if len(r):
                     rp = Path(str(r.iloc[0]["pretrained"]))
-                    tail = lambda q: Path(*Path(q).parts[-6:])      # compare repository-relative tails
+                    tail = lambda q: Path(*Path(q).parts[-5:])      # <run id>/.../seed<k>/model.pt
                     same = "yes" if tail(rp) == tail(p) else "NO"
                     if same == "NO":
                         problems.append(f"{name}/{fam}/seed{seed}: stage-0 {p} differs from reference {rp}")
@@ -279,6 +297,11 @@ def main() -> None:
     ap.add_argument("--reuse-pretrained", default=None,
                     help="earlier run directory whose pretrained/<family>/seed<k>/model.pt (stage-0 policies it "
                          "trained itself, e.g. AS-733) are reused, so new methods are paired with its runs")
+    ap.add_argument("--pretrained-runs", nargs="*", default=None,
+                    help="override pretrained_runs (Phase 2 single-regime run directories), e.g. on Kaggle inputs")
+    ap.add_argument("--expect-manifest", default=None,
+                    help="with --dry-run: JSON of expected SHA256 per stage-0 checkpoint "
+                         "(configs/extension/natural_pr_inputs.json); every job's checkpoint must match")
     ap.add_argument("--dry-run", action="store_true",
                     help="print and check the job plan (sequences, stage-0 policies, jobs); create and train nothing")
     args = ap.parse_args()
@@ -288,8 +311,12 @@ def main() -> None:
     if args.resume:
         run = Path(args.resume)
         cfg = yaml.safe_load((run / "config.yaml").read_text())
+        if args.pretrained_runs:      # inputs may sit at another path in a new session (e.g. Kaggle)
+            cfg["pretrained_runs"] = [str(Path(r).resolve()) for r in args.pretrained_runs]
     else:
         cfg = load_config(Path(args.config), args.variant)
+        if args.pretrained_runs:
+            cfg["pretrained_runs"] = [str(Path(r).resolve()) for r in args.pretrained_runs]
         for k, v in (("reuse_sequences", args.reuse_sequences), ("reuse_pretrained", args.reuse_pretrained)):
             if v:
                 cfg[k] = v          # recorded in config.yaml, so --resume reuses the same inputs
@@ -305,7 +332,7 @@ def main() -> None:
             for fam in s["families"]:
                 dst = seq_root / s["name"] / fam
                 if not dst.exists():
-                    shutil.copytree(src / s["name"] / fam, dst)
+                    shutil.copytree(src / s["name"] / fam, dst, copy_function=shutil.copyfile)
 
     # 1. sequences
     todo = [(cfg, s, fam, str(seq_root)) for s in specs for fam in s["families"]

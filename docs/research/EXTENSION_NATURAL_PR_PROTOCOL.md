@@ -86,3 +86,15 @@ Per-sequence results with 3 seeds are described, never called significant.
 
 - **Run:** `results/continual/<UTC>_seed0_pr_natural/`. It contains `runs/<seq>/<family>/pr/seed<k>/{A.csv, summary.json, model.pt, train_log.csv, curves.csv, replay_counts.csv, dfr_log.csv}`, plus `summary.csv`, `config.yaml` and `meta.json`.
 - **Analysis:** `results/analysis_natural_pr/<UTC>_seed0/`, with `per_run.csv`, `by_sequence.csv`, `contrasts.csv`, `overhead.csv`, `comparison_with_controlled.csv`, `summary.json` and `fig_natural_pr.png`.
+
+## 8. Amendment A1 (2026-12-20, before any run of this extension): running on Kaggle
+
+The runs will be executed on Kaggle, while the Phase 3 baselines were computed in the development container. Kaggle has a different PyTorch build. The original text is kept above; this amendment changes only how pairing is checked.
+
+- **Input identity is checked before the run, by SHA256.** This replaces the path-based check. Before anything runs, `scripts/locate_natural_pr_inputs.py` checks 138 Phase 3 files and 12 Phase 2 files against `configs/extension/natural_pr_inputs.json`, which was generated from the committed runs. The files are the regimes, references, stage-0 checkpoints and baseline `A.csv`/`summary.json`. A missing file stops the run; a different file stops it too. The dry run checks each job's stage-0 checkpoint by SHA256.
+- **Stage-0 column after the run.** §4 said the PR stage-0 column must equal FT's "exactly". That holds on the same software. Across software, the same checkpoint can be evaluated with floating-point differences that occasionally flip a greedy action. Therefore:
+  - the largest |PR − FT| over all stage-0 entries is **measured and reported** (`summary.json` → `pairing`);
+  - the analysis **stops above 0.02** in any entry.
+  - This tolerance is fixed now, before any run.
+  - Interpretation: drift below the tolerance is cross-platform numerical noise. It also sets a floor under which PR − baseline differences on these sequences should not be interpreted, and it is reported next to them.
+- **Bundled Phase 2 copy.** The Kaggle project ZIP bundles the 6 Abilene/GÉANT stage-0 checkpoints (Phase 2, about 1 MB), byte-identical to the originals under the same SHA256. They are used only if the attached inputs do not contain them. No Phase 3 output is bundled.

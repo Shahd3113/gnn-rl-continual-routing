@@ -5,6 +5,10 @@
 - **Why it is worth running, and what it cannot show:** see `docs/research/EXTENSION_NATURAL_PR_PROTOCOL.md`. That protocol was fixed before any run.
 - **What it changes:** nothing in the pre-registered results (Phase 3, final controlled PR decision, D1, Phase 4).
 
+**Running on Kaggle (main project not on Kaggle, Phase 3 outputs attached as input):** use the single
+project ZIP `FEW_natural_pr_kaggle.zip` and `notebooks/natural_pr_kaggle.ipynb`; see `KAGGLE_NATURAL_PR.md`.
+The sections below describe a local run with the full main project.
+
 ## 0. What you need
 
 **The main project** (`FEW_project7_main.zip` or the git repository) with this overlay unzipped on top of it. The overlay replaces or adds only the files listed in §7.

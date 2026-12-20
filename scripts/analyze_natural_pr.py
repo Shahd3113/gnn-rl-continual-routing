@@ -8,8 +8,10 @@ Units: (sequence, family, seed) for Q-NAT-D/abilene, Q-NAT-D/geant, Q-NAT-T/as73
 which gives 9 units. Each unit is paired across no adaptation (frozen), FT, uniform, DFR (Phase 3 run) and
 PR (new run).
 
-Pairing is enforced. The stage-0 column of PR's accuracy matrix must equal FT's exactly: same stage-0
-policy, regimes, test seeds and references. Otherwise the script stops.
+Pairing is enforced in two ways. Before the run, every reused input (stage-0 checkpoints, regimes,
+references, baseline files) is checked by SHA256 (scripts/locate_natural_pr_inputs.py). After the run,
+the stage-0 column of PR's accuracy matrix is compared with FT's. It is identical on the same software;
+on other software the measured difference is reported, and above PAIR_TOL (0.02) the script stops.
 
 Outputs in results/analysis_natural_pr/<run_id>/:
   per_run.csv                    one row per unit x method (same metrics as analyze_final.py)
@@ -81,17 +83,34 @@ def collect(root: Path, method: str, seeds: list[int]) -> tuple[list[dict], dict
     return rows, col0
 
 
-def check_pairing(col0_ft: dict, col0_pr: dict) -> int:
-    """Stop unless every PR unit starts from exactly the same stage-0 evaluation as its FT unit."""
-    bad = []
+PAIR_TOL = 0.02   # largest allowed |PR - FT| in any stage-0 entry (fixed before any run; protocol §4 amendment)
+
+
+def check_pairing(col0_ft: dict, col0_pr: dict) -> dict:
+    """Stage-0 column of every PR unit vs its Phase 3 FT unit (same stage-0 policy, regimes, test seeds).
+
+    Same software: the columns are identical. Different software (e.g. Kaggle's PyTorch build): the same
+    checkpoint can be evaluated with tiny floating-point differences that occasionally flip a greedy action.
+    The input identity itself is guaranteed by SHA256 before the run (scripts/locate_natural_pr_inputs.py);
+    here the size of the numerical drift is measured and reported. A difference above PAIR_TOL in any entry
+    means the units are not comparable, and the analysis stops."""
+    bad, diffs = [], []
     for k, v in col0_pr.items():
         if k not in col0_ft:
             bad.append(f"{k}: no Phase 3 FT run")
-        elif v.shape != col0_ft[k].shape or not np.allclose(v, col0_ft[k], rtol=0, atol=1e-12):
-            bad.append(f"{k}: stage-0 column differs from FT (not the same stage-0 policy / references)")
+            continue
+        if v.shape != col0_ft[k].shape:
+            bad.append(f"{k}: different number of regimes")
+            continue
+        d = float(np.max(np.abs(v - col0_ft[k])))
+        diffs.append(d)
+        if d > PAIR_TOL:
+            bad.append(f"{k}: stage-0 column differs from FT by up to {d:.4f} (> {PAIR_TOL}): "
+                       "not the same stage-0 policy / references")
     if bad:
         raise SystemExit("PAIRING CHECK FAILED:\n  " + "\n  ".join(bad))
-    return len(col0_pr)
+    return {"n_units": len(col0_pr), "stage0_max_abs_diff": max(diffs) if diffs else 0.0,
+            "units_identical": int(sum(d == 0.0 for d in diffs)), "tolerance": PAIR_TOL}
 
 
 def boot_ci(d: np.ndarray, seed: int = 0) -> tuple[float, float]:
@@ -113,7 +132,8 @@ def analyse(pr_run: Path, phase3: Path, controlled: Path | None, allow_incomplet
         p3 += rows
         if m == "ft":
             col0_ft = c0
-    n_units = check_pairing(col0_ft, col0_pr)
+    pairing = check_pairing(col0_ft, col0_pr)
+    n_units = pairing["n_units"]
     expected = sum(len(f) for f in NATURAL.values()) * len(SEEDS)
     complete = n_units == expected
     if not complete and not allow_incomplete:
@@ -188,7 +208,7 @@ def analyse(pr_run: Path, phase3: Path, controlled: Path | None, allow_incomplet
         "exploratory": True,
         "note": "Descriptive extension (protocol: docs/research/EXTENSION_NATURAL_PR_PROTOCOL.md). No hypothesis "
                 "test; it does not change the pre-registered controlled-sequence decision.",
-        "complete": complete, "n_units": n_units, "seeds": seeds, "pairing_check": "passed",
+        "complete": complete, "n_units": n_units, "seeds": seeds, "pairing_check": "passed", "pairing": pairing,
         "controlled_decision": ctrl_dec["overall"] if ctrl_dec else None,
         "replay_minus_pr": readout,
         "compute_ratio_pr_over_replay": float(over.loc["pr", "env_steps"] / over.loc["uniform", "env_steps"]),
