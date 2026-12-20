@@ -483,3 +483,15 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 - The Kaggle guide is `KAGGLE_D1.md`. **P3 ends here. P4 (calibration runs on Kaggle) is not started; it waits for the researcher's approval.**
 
 **2026-12-19: D1 step P4 approved by the researcher** ("Approve P4"). The calibration run (10 topologies, then `analyze_d1.py freeze`) is to be run on Kaggle with `notebooks/d1_p4_calibration.ipynb` and the ZIP built from commit a0d8113 (`KAGGLE_D1.md`). P5 (test topologies) is not approved yet; it needs the frozen folder committed first and a separate approval. To keep labels comparable, P5 should run on the same platform (Kaggle).
+
+**2026-12-20: D1 step P4 run on Kaggle (one session, 37,696 s ≈ 10.5 h, 4 CPUs, ZIP commit a0d8113).** The numbers below are copied from the notebook log the researcher pasted. The run folders (`results/d1_events/20261219T194456Z_seed9`, `results/d1_freeze/20261220T060204Z_seed0`) are in `d1_p4_results.zip`, which has **not yet** been received, so nothing below has been checked against the files.
+- Complete: 10/10 topologies, 120 events, 240 feature rows, 900 label jobs. Mean time per job was 68 s for adapt h1, 75 s for adapt h3 and 347 s for retrain h1, about 2.4 times the local timing. The total time was inside the 10–11 h estimate.
+- The freeze stop rules (§3.3) **did not fire**:
+  - seeds 6, 7, 8;
+  - ρ_rel(y_G) = 0.738 over 240 pairs;
+  - every one of the 10 topologies has ≥ 2 beneficial events. Counts: AsnetAm 4, Cwix 6, EliBackbone 14, Esnet 5, Garr201201 5, HiberniaGlobal 15, Karen 7, Missouri 3, Packetexchange 10, PionierL3 9.
+- Frozen thresholds τ̂, as printed:
+  - zero-shot (primary): topology level 0.63 and event level 0.705 at ε = 0.20; 0.005 and 0.63 at ε = 0.10;
+  - hurdle logistic: 0.05 and 0.11 at ε = 0.20; 0.015 and 0.055 at ε = 0.10;
+  - hurdle LGBM: 0.025 and 0.065 at ε = 0.20; 0.0 and 0.01 at ε = 0.10.
+- Nothing has been run on the test topologies. P5 waits until (1) `d1_p4_results.zip` is received, checked and committed, and (2) the researcher approves.
