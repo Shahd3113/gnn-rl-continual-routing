@@ -158,8 +158,10 @@ kids.push(P("A regime is one network state: a graph with link capacities and lat
   "Shifts create new regimes: S1 removes links, removes shared-risk link groups or adds nodes; S2 rescales capacities and latencies; S3 changes the load level and traffic-matrix structure. " +
   "Each shift receives a stale-routing magnitude M = 1 − P_norm of a queue-aware shortest-path table computed on the old regime and used on the new one, and M is binned into tertiles. " +
   "A continual sequence is R_0 followed by 5 shifted regimes from the large bin (controlled sequences Q-S1, Q-S2, Q-S3, Q-MIX), one-week-apart traffic windows (Q-NAT-D) or 30-day-apart AS-733 snapshots (Q-NAT-T)."));
+kids.push(image("fig_graph_example.png", 6.0));
+kids.push(caption("Figure 1. A graph example: the Abilene base regime (real geography) and stage 2 of sequence Q-S1, where a shared-risk group of links fails."));
 kids.push(image("fig_e2_A_heatmaps.png", 5.6));
-kids.push(caption("Figure 1. Accuracy matrices A[i, j] under fine-tuning (mean over topologies and seeds): row i is regime i, column j is the policy after stage j. Values above the diagonal are zero-shot transfer to future regimes; below the diagonal, retention of past ones."));
+kids.push(caption("Figure 2. Accuracy matrices A[i, j] under fine-tuning (mean over topologies and seeds): row i is regime i, column j is the policy after stage j. Values above the diagonal are zero-shot transfer to future regimes; below the diagonal, retention of past ones."));
 
 // ---------------------------------------------------------------- 4 methodology
 kids.push(H1("4. Methodology"));
@@ -207,14 +209,14 @@ kids.push(table(["Method", "Final ACC [95% CI]", "Avg over time", "Forgetting", 
   [2050, 1650, 900, 950, 1000, 900, 700, 876], { leftCols: [] }));
 kids.push(caption(`Table 3. The five ways to handle change on the 12 controlled sequences × seeds 0–2 (n = ${F.final.n_units} paired runs). Zero-shot after change is A[j, j−1]. Wall time is per sequence on one core and includes all evaluations.`));
 kids.push(image("fig_final_acc_vs_steps.png", 5.6));
-kids.push(caption("Figure 2. Final performance against training compute (log scale). Bars are 95% bootstrap CIs."));
+kids.push(caption("Figure 3. Final performance against training compute (log scale). Bars are 95% bootstrap CIs."));
 kids.push(P([B("Periodic retraining (pre-specified test). "), prSentence(),
   ` Contrasts: uniform − PR ${signed(cU.mean_diff)} ${ci(cU.ci95[0], cU.ci95[1])} (Holm non-inferiority p = ${pval(cU.p_holm)}, ${cU.decision}); DFR − PR ${signed(cD.mean_diff)} ${ci(cD.ci95[0], cD.ci95[1])} (p = ${pval(cD.p_holm)}, ${cD.decision}).`]));
 kids.push(P([B("Replay vs fine-tuning (all 225 Phase 3 runs). "), `On forgetting, uniform − FT ${signed(pUF.diff)} ${ci(pUF.lo, pUF.hi)} (${sigWord(pUF)}) and DFR − FT ${signed(pDF.diff)} ${ci(pDF.lo, pDF.hi)} (${sigWord(pDF)}); on final ACC, uniform − FT ${signed(aUF.diff)} ${ci(aUF.lo, aUF.hi)} (${sigWord(aUF)}) and DFR − FT ${signed(aDF.diff)} ${ci(aDF.lo, aDF.hi)} (${sigWord(aDF)}). ` +
   `Adaptation speed: fine-tuning ${Math.round(C.e4overall("ft").adapt_steps_mean || 0).toLocaleString("en-US")}, uniform ${Math.round(C.e4overall("uniform").adapt_steps_mean || 0).toLocaleString("en-US")}, DFR ${Math.round(C.e4overall("dfr").adapt_steps_mean || 0).toLocaleString("en-US")} steps to 90% of the stage's best validation score.`]));
 kids.push(H2("6.3 Which changes cause forgetting"));
 kids.push(image("fig_e2_forgetting_by_type.png", 5.0));
-kids.push(caption("Figure 3. Mean forgetting under fine-tuning per controlled sequence and topology; dots are seeds."));
+kids.push(caption("Figure 4. Mean forgetting under fine-tuning per controlled sequence and topology; dots are seeds."));
 kids.push(P(`Fine-tuning forgets ${num(G.ft_forgetting_mean)} P_norm on average ${ci(G.ft_forgetting_ci[0], G.ft_forgetting_ci[1])}. ` + C.h2Sentence() +
   " Forgetting is measurable but small: the policies absorb much of each shift, so retention is cheap at this scale."));
 kids.push(H2("6.4 Can we tell before adapting? (Phase 4 and D1)"));
@@ -222,7 +224,7 @@ kids.push(P(`A learned early-warning model (FEW) over pre-update features (gradi
   `For the gain from adapting, FEW reached Spearman ${num(P4.y_G.few_spearman)} ${ci(P4.y_G.few_ci[0], P4.y_G.few_ci[1])} vs ${num(P4.y_G.best_baseline_spearman)} for the zero-shot baseline; ` +
   `for forgetting, ${num(P4.y_F.few_spearman)} vs ${num(P4.y_F.best_baseline_spearman)} for the magnitude-only baseline. The pre-registered bar was not met (Gate B failed), which motivated the D1 study of the simple zero-shot score.`));
 kids.push(image("fig_d1_per_topology.png", 5.6));
-kids.push(caption("Figure 4. D1 test: missed-benefit rate per unseen topology at ε = 0.20. Where only a blue dot is visible, both thresholds give the same rate."));
+kids.push(caption("Figure 5. D1 test: missed-benefit rate per unseen topology at ε = 0.20. Where only a blue dot is visible, both thresholds give the same rate."));
 kids.push(table(["Hypothesis (ε = 0.20 primary)", "Result", "Outcome"], [
   ["H1 validity: mean missed-benefit ≤ ε", `${num(PR1.H1.mean_miss_rate)} [${num(PR1.H1.lower95)}, ${num(PR1.H1.upper95)}]; ${over.length}/8 topologies > ε; coverage ${num(covT)}`, "Not refuted"],
   ["H4′ topology-level beats event-level", `excess ${num(PR1.H4prime.mean_excess_topology)} vs ${num(PR1.H4prime.mean_excess_event)}; Wilcoxon p = ${num(PR1.H4prime.p)}, Holm ${num(R.holm_primary.H4prime, 2)}`, "Not supported"],
