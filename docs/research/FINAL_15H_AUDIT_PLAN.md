@@ -108,7 +108,7 @@ The required report sections are: title page, abstract, introduction, related wo
 
 | Field | Content |
 |---|---|
-| **Gap** | Retrain/keep decisions (Regol et al. 2505.14903; RAR 2611.02251) and harmful-shift detection (2110.06177) are supervised and do not calibrate at the *group/topology* level; conformal risk control (2208.02814) assumes exchangeability, which topologies break (see 2603.21172). |
+| **Gap** | Retrain/keep decisions (Regol et al. 2505.14903; RAR 2611.02251) and harmful-shift detection (2110.06177) are supervised and do not calibrate at the *group/topology* level; conformal risk control (2208.02814) assumes exchangeability, which topologies break. |
 | **RQ** | Can a zero-shot score with a topology-level calibrated threshold skip adaptation while controlling the miss rate on unseen topologies? |
 | **Hypotheses** | H1 (validity), H4′ (topology > event level), H2 (hurdle coverage), H3 (regret). All frozen in `docs/proposal_v4_addendum_D1.md`. |
 | **Evidence** | P4 calibration (10 topologies) and P5 test (8 topologies), recomputed independently. |
@@ -157,7 +157,7 @@ All entries below have arXiv IDs or DOIs. **[v]** means verified by search in an
 | [v] Retrain, Alert, or Rollback? | arXiv 2611.02251 | Multi-action drift response | Same action set; not RL. |
 | [v] Podkopaev & Ramdas, harmful shift detection (ICLR 2022) | arXiv 2110.06177 | Alarms only on harmful shifts | Conceptual twin of keep/adapt. |
 | [k] Angelopoulos et al., Conformal Risk Control | arXiv 2208.02814 | Distribution-free control of a monotone risk | The tool D1 uses. |
-| [v] Calibrated thresholds under shift | arXiv 2603.21172 | Loss of validity under shift | Motivates topology-level calibration. |
+| ~~arXiv 2603.21172~~ | — | **Removed (correction).** Its real topic is selective prediction for LLMs, not threshold validity under shift; see `VERIFIED_REFERENCES.md` | Not cited |
 | [v] Shenfeld et al., RL's Razor | arXiv 2509.04259 | Forgetting ∝ KL on the new task | Background for forgetting. |
 | [v] Hidekel & Raviv, Catastrophic forgetting is low-rank (ICML 2026 workshop) | arXiv 2606.18024 | Pre-update NTK forgetting prediction | Precedent for C. |
 | [v] Lee, Goldt, Saxe, CL in teacher-student (ICML 2021) | arXiv 2107.04384 | Task similarity vs forgetting | Background for H2 (shift type). |
