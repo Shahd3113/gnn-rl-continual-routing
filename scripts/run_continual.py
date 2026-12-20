@@ -18,11 +18,14 @@ Usage:
     python scripts/run_continual.py                                  # full sweep
     python scripts/run_continual.py --sequences Q-S1 Q-S2            # a subset
     python scripts/run_continual.py --resume results/continual/<run_id>
+    # final phase: periodic retraining (PR), paired with the Phase 3 runs
+    python scripts/run_continual.py --variant pr --reuse-sequences results/continual/20261214T144744Z_seed0
 """
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -149,7 +152,10 @@ def job(args) -> dict:
     model, meta = load_model(Path(model_path))
     ccfg = ContinualConfig(**{**cfg["continual"], "method": method, "ppo": cfg["ppo"]})
     t0 = time.time()
-    res = run_sequence(seq, model, ccfg, int(seed), env_cfg, refs, m_pairs,
+    def factory():
+        return build_model(meta["encoder"], meta["node_dim"], hidden=meta["hidden"], layers=meta["layers"])
+
+    res = run_sequence(seq, model, ccfg, int(seed), env_cfg, refs, m_pairs, model_factory=factory,
                        log=lambda s: print(f"  [{seq.name} {seq.family} {method} s{seed}]{s}", flush=True))
     out.mkdir(parents=True, exist_ok=True)
     for k in ("A_long", "train_log", "curves", "dfr_log", "replay_counts"):
@@ -170,6 +176,9 @@ def main() -> None:
     ap.add_argument("--variant", default=None)
     ap.add_argument("--resume", default=None, help="existing run directory to continue")
     ap.add_argument("--sequences", nargs="*", default=None, help="only these sequence names")
+    ap.add_argument("--reuse-sequences", default=None,
+                    help="earlier run directory whose sequences/ (regimes, references, M) are copied unchanged, "
+                         "so new methods are paired with its runs")
     args = ap.parse_args()
     if args.resume:
         run = Path(args.resume)
@@ -182,6 +191,13 @@ def main() -> None:
     specs = [s for s in cfg["sequences"] if not args.sequences or s["name"] in args.sequences]
     seq_root = run / "sequences"
     workers = int(cfg["workers"])
+    if args.reuse_sequences:
+        src = Path(args.reuse_sequences) / "sequences"
+        for s in specs:
+            for fam in s["families"]:
+                dst = seq_root / s["name"] / fam
+                if not dst.exists():
+                    shutil.copytree(src / s["name"] / fam, dst)
 
     # 1. sequences
     todo = [(cfg, s, fam, str(seq_root)) for s in specs for fam in s["families"]

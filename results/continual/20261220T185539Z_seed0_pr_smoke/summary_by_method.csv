@@ -1,0 +1,4 @@
+,,,acc_final,acc_final,forgetting_mean,forgetting_mean,forgetting_base,forgetting_base,bwt,bwt,zero_shot_mean,zero_shot_mean,learned_mean,learned_mean,absorption_mean,absorption_mean,adapt_steps_mean,adapt_steps_mean
+,,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+sequence,family,method,,,,,,,,,,,,,,,,
+Q-S1,abilene,pr,0.6893970202446278,,0.27793238603718895,,0.23186235294847224,,-0.27793238603718895,,0.915849237658599,,0.8255780519054856,,1.1349637159258732,,3072.0,

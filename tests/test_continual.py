@@ -146,3 +146,66 @@ def test_controlled_sequence_stages_are_distinct_and_reproduce_calibration_M():
     assert len(set(names)) == 6
     m = measure_sequence(seq, 300, table_seed=0)
     assert np.allclose(m["M_from_base"], [s["M_calibration"] for s in seq.stages[1:]], atol=1e-12)
+
+
+# ----------------------------------------------------------------- periodic retraining (final phase)
+def _tiny_sequence_run(method: str, **extra):
+    from few.continual.runner import ContinualConfig, reference_frames, run_sequence
+    from few.continual.sequences import StageSequence
+    regs = [grid_regime(util=u, seed=i) for i, u in enumerate([0.5, 0.6, 0.7, 0.55, 0.65])]
+    seq = StageSequence("T", "grid", regs, [{"regime": f"r{i}"} for i in range(5)])
+    env_cfg = EnvConfig(use_distance_feature=True, norms=family_norms(regs[0]))
+    refs = reference_frames(seq, env_cfg, 6, 4)
+    torch.manual_seed(0)
+    model = build_model("sage", 6, hidden=8, layers=2)
+    cfg = ContinualConfig(method=method, stage_steps=256, scenarios_per_stage=20, test_episodes=6, val_episodes=4,
+                          eval_every_updates=1, eval_width=4, pr_steps=256, pr_eval_every_updates=1,
+                          ppo={"num_envs": 4, "num_steps": 32}, **extra)
+    seen = []
+    res = run_sequence(seq, model, cfg, 0, env_cfg, refs, None,
+                       on_stage_end=lambda j, m: seen.append({k: v.clone() for k, v in m.state_dict().items()}),
+                       model_factory=lambda: build_model("sage", 6, hidden=8, layers=2), log=lambda s: None)
+    return res, seen, model
+
+
+def test_periodic_retraining_trains_only_at_period_and_from_scratch():
+    res, seen, _ = _tiny_sequence_run("pr", pr_period=2)
+    same = lambda a, b: all(torch.equal(a[k], b[k]) for k in a)   # noqa: E731
+    # stages 1..4 -> seen[0..3]; training only at stages 2 and 4
+    assert same(seen[1], seen[2]) and not same(seen[0], seen[1]) and not same(seen[2], seen[3])
+    m = res["metrics"]
+    assert m["env_steps_total"] == 2 * 256
+    assert np.isnan(m["adapt_steps_stage1"]) and np.isnan(m["adapt_steps_stage3"])
+    assert m["stored_scenarios"] == 5 * 20
+    rc = res["replay_counts"]
+    assert set(rc[rc.stage == 4].regime) <= {0, 1, 2, 3} and set(rc[rc.stage == 2].regime) <= {0, 1}
+    # deploy-only stage 1: the A column equals the pre-trained column
+    A = res["A_long"].pivot(index="regime", columns="stage", values="p_norm_combined")
+    assert np.allclose(A[0], A[1])
+
+
+def test_periodic_retraining_starts_from_fresh_weights():
+    """The retrained network does not depend on the weights it had before the retrain."""
+    _, seen_a, _ = _tiny_sequence_run("pr", pr_period=2)
+    # perturb the starting model: same result at stage 2, because stage 2 starts from a fresh init
+    import few.continual.runner as R
+    orig = R.run_sequence
+
+    def perturbed(seq, model, *a, **k):
+        with torch.no_grad():
+            for p in model.parameters():
+                p.add_(1.0)
+        return orig(seq, model, *a, **k)
+    R.run_sequence = perturbed
+    try:
+        _, seen_b, _ = _tiny_sequence_run("pr", pr_period=2)
+    finally:
+        R.run_sequence = orig
+    assert not all(torch.equal(seen_a[0][k], seen_b[0][k]) for k in seen_a[0])   # stage 1: deployed as is
+    assert all(torch.allclose(seen_a[1][k], seen_b[1][k]) for k in seen_a[1])     # stage 2: fresh start
+
+
+def test_pr_requires_model_factory():
+    from few.continual.runner import ContinualConfig, run_sequence
+    with pytest.raises(ValueError):
+        run_sequence(None, None, ContinualConfig(method="pr"), 0, None, {}, None)

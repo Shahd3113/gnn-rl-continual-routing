@@ -44,6 +44,9 @@ continual:
   test_episodes: 200
   val_episodes: 50
   eval_every_updates: 2
+  pr_period: 2                         # final phase, PR only: retrain from scratch at stages 2 and 4
+  pr_steps: 300000                     # PR only: from-scratch budget = Phase 2 stage-0 budget
+  pr_eval_every_updates: 10            # PR only: validation period during a retrain
 variants:
   smoke:
     seeds: [0]
@@ -66,3 +69,33 @@ variants:
       - {name: Q-S1, kind: controlled, shift: S1, bin: large, families: [germany50]}
       - {name: Q-S2, kind: controlled, shift: S2, bin: large, families: [germany50]}
       - {name: Q-S3, kind: controlled, shift: S3, bin: large, families: [germany50]}
+  # Final phase: periodic retraining from scratch (assignment baseline). Criteria fixed in
+  # docs/IMPLEMENTATION_LOG.md (2026-12-20) before the run. Run with
+  # --reuse-sequences results/continual/20261214T144744Z_seed0 so every run is paired with Phase 3.
+  pr:
+    seeds: [0, 1, 2]
+    methods: [pr]
+    sequences:
+      - {name: Q-S1,  kind: controlled, shift: S1,  bin: large, families: [abilene, geant, germany50]}
+      - {name: Q-S2,  kind: controlled, shift: S2,  bin: large, families: [abilene, geant, germany50]}
+      - {name: Q-S3,  kind: controlled, shift: S3,  bin: large, families: [abilene, geant, germany50]}
+      - {name: Q-MIX, kind: controlled, shift: MIX, bin: large, families: [abilene, geant, germany50]}
+  pr_natural:                          # optional: the 3 natural sequences
+    seeds: [0, 1, 2]
+    methods: [pr]
+    sequences:
+      - {name: Q-NAT-D, kind: natural_tm, width_hours: 1, spacing_hours: 168, start_frac: 0.0, families: [abilene, geant]}
+      - {name: Q-NAT-T, kind: as733, spacing_days: 30, first_day: 0, families: [as733s577]}
+  pr_smoke:
+    seeds: [0]
+    workers: 3
+    methods: [pr]
+    n_shifts: 2
+    magnitude_episodes: 40
+    sequences:
+      - {name: Q-S1, kind: controlled, shift: S1, bin: large, families: [abilene]}
+    pretrain_ppo: {total_steps: 4096, num_envs: 8, num_steps: 128}
+    ppo: {num_envs: 8, num_steps: 128}
+    continual: {stage_steps: 2048, budget: 16, scenarios_per_stage: 50, refresh_updates: 1, probe_episodes: 10,
+                test_episodes: 30, val_episodes: 10, eval_every_updates: 1, eval_width: 8,
+                pr_steps: 4096, pr_eval_every_updates: 1}

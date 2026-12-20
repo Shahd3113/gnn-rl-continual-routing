@@ -3,7 +3,11 @@
 Methods (proposal §6.2, course scope):
 * ``ft``      sequential fine-tuning: PPO on the new regime only;
 * ``uniform`` fine-tuning + uniform reservoir replay;
-* ``dfr``     fine-tuning + drift- and forgetting-aware replay (§6.3).
+* ``dfr``     fine-tuning + drift- and forgetting-aware replay (§6.3);
+* ``pr``      periodic retraining from scratch (assignment baseline, added in the final phase):
+  every ``pr_period`` stages the network is re-initialised and trained with PPO for
+  ``pr_steps`` on a balanced mixture of all regimes seen so far (past regimes are played as
+  seeded scenarios from an unbounded memory); in the other stages it is deployed unchanged.
 
 Every stage has the same environment-step budget for all methods; replay episodes are
 part of that budget (a fixed share of the environment slots plays stored scenarios).
@@ -31,7 +35,7 @@ from few.policies.ppo import PPOConfig, VecRouting, train_ppo
 from few.shifts.library import crc_key
 from few.utils.runlog import set_seeds
 
-METHODS = ("ft", "uniform", "dfr")
+METHODS = ("ft", "uniform", "dfr", "pr")
 
 
 @dataclass
@@ -51,6 +55,9 @@ class ContinualConfig:
     val_episodes: int = 50                 # adaptation curve on the current regime
     eval_every_updates: int = 2
     eval_width: int = 32
+    pr_period: int = 2                     # PR: retrain at stages j with j % pr_period == 0
+    pr_steps: int = 300_000                # PR: from-scratch budget (= Phase 2 stage-0 budget)
+    pr_eval_every_updates: int = 10        # PR: validation period during a retrain
     ppo: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
@@ -99,14 +106,19 @@ class _Evaluator:
 
 
 def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run_seed: int, env_cfg: EnvConfig,
-                 refs: dict, m_pairs: pd.DataFrame | None, device="cpu", log=print, on_stage_end=None) -> dict:
+                 refs: dict, m_pairs: pd.DataFrame | None, device="cpu", log=print, on_stage_end=None,
+                 model_factory=None) -> dict:
     """Train ``model`` through stages 1..K of ``seq`` with ``cfg.method``; return logs and metrics.
 
     ``on_stage_end(j, model)`` (optional) is called after stage j is trained and tested; Phase 4
     uses it to save intermediate policies. It must not touch any random state.
+    ``model_factory()`` (required for ``pr``) returns a freshly initialised network of the
+    same architecture; its weights are copied into ``model`` at each retrain.
     """
     if cfg.method not in METHODS:
         raise ValueError(cfg.method)
+    if cfg.method == "pr" and model_factory is None:
+        raise ValueError("method 'pr' needs model_factory")
     set_seeds(run_seed)
     K = len(seq.regimes) - 1
     ev = _Evaluator(seq, env_cfg, refs, cfg.eval_width, device)
@@ -122,18 +134,44 @@ def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run
 
     test_all(0)
     memory = None
-    if cfg.method != "ft":
+    if cfg.method in ("uniform", "dfr"):
         memory = ScenarioMemory(cfg.budget, "uniform" if cfg.method == "uniform" else "per_regime",
                                 np.random.default_rng(crc_key(run_seed, seq.name, seq.family, cfg.method, "memory")))
         for k in range(cfg.scenarios_per_stage):
             memory.add(0, scenario_seed(run_seed, 0, k))
 
-    pcfg = PPOConfig(**{**cfg.ppo, "total_steps": cfg.stage_steps, "eval_every_updates": cfg.eval_every_updates})
+    if cfg.method == "pr":
+        pcfg = PPOConfig(**{**cfg.ppo, "total_steps": cfg.pr_steps, "eval_every_updates": cfg.pr_eval_every_updates})
+    else:
+        pcfg = PPOConfig(**{**cfg.ppo, "total_steps": cfg.stage_steps, "eval_every_updates": cfg.eval_every_updates})
     train_logs, curves, dfr_log, replay_counts = [], [], [], []
     best_probe: dict[int, float] = {}
+    steps_by_stage: dict[int, int] = {}
+
+    def finish_stage(j: int) -> None:
+        test_all(j)
+        if on_stage_end is not None:
+            on_stage_end(j, model)
+        if memory is not None:
+            for k in range(cfg.scenarios_per_stage):
+                memory.add(j, scenario_seed(run_seed, j, k))
+        log(f"    stage {j}/{K}: A[j,j]={a_rows[-(K + 1) + j]['p_norm_combined']:.3f} "
+            f"A[0,j]={a_rows[-(K + 1)]['p_norm_combined']:.3f}")
+
     for j in range(1, K + 1):
         set_seeds(run_seed * 100 + j)
-        n_rep = 0 if cfg.method == "ft" else max(1, int(round(cfg.replay_fraction * pcfg.num_envs)))
+        if cfg.method == "pr" and j % cfg.pr_period != 0:
+            # deployed unchanged: no training in this stage
+            curves.append({"stage": j, "update": 0, "step": 0, **ev.score(model, j, "val")})
+            steps_by_stage[j] = 0
+            finish_stage(j)
+            continue
+        if cfg.method == "pr":
+            fresh = model_factory()
+            model.load_state_dict(fresh.state_dict())
+            n_rep = pcfg.num_envs - max(1, int(round(pcfg.num_envs / (j + 1))))
+        else:
+            n_rep = 0 if cfg.method == "ft" else max(1, int(round(cfg.replay_fraction * pcfg.num_envs)))
         n_cur = pcfg.num_envs - n_rep
         probs: dict[int, float] = {}
         rng = np.random.default_rng(crc_key(run_seed, seq.name, seq.family, cfg.method, j, "sampler"))
@@ -154,6 +192,9 @@ def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run
             probe_and_update(0)
 
         def sampler():
+            if cfg.method == "pr":           # unbounded memory: any scenario of any past regime
+                k = int(rng.integers(0, j))
+                return k, scenario_seed(run_seed, k, int(rng.integers(0, cfg.scenarios_per_stage)))
             if cfg.method == "uniform":
                 return memory.sample_uniform()
             ks = sorted(probs)
@@ -187,17 +228,11 @@ def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run
                 curves.append({"stage": j, "update": row["update"], "step": row["global_step"],
                                **{k[4:]: v for k, v in row.items() if k.startswith("val_")}})
         train_logs += logs
+        steps_by_stage[j] = int(max((r.get("global_step", 0) for r in logs), default=0))
         for slot in replay_slots:
             for k, c in slot.counts.items():
                 replay_counts.append({"stage": j, "regime": k, "episodes": c})
-        test_all(j)
-        if on_stage_end is not None:
-            on_stage_end(j, model)
-        if memory is not None:
-            for k in range(cfg.scenarios_per_stage):
-                memory.add(j, scenario_seed(run_seed, j, k))
-        log(f"    stage {j}/{K}: A[j,j]={a_rows[-(K + 1) + j]['p_norm_combined']:.3f} "
-            f"A[0,j]={a_rows[-(K + 1)]['p_norm_combined']:.3f}")
+        finish_stage(j)
 
     A_long = pd.DataFrame(a_rows)
     A = A_long.pivot(index="regime", columns="stage", values="p_norm_combined").to_numpy()
@@ -208,10 +243,17 @@ def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run
                 for j in range(1, K + 1)}
     metrics = summary_metrics(A)
     metrics.update({f"{k}_delivery": v for k, v in summary_metrics(A_del).items()})
+    if cfg.method == "pr":                   # no adaptation in deploy-only stages: speed undefined
+        for j in range(1, K + 1):
+            if steps_by_stage[j] == 0:
+                speeds[f"adapt_steps_stage{j}"] = speeds_c[f"adapt_steps_combined_stage{j}"] = float("nan")
     metrics["adapt_steps_mean"] = float(np.nanmean(list(speeds.values())))
     metrics["adapt_steps_combined_mean"] = float(np.nanmean(list(speeds_c.values())))
     metrics.update(speeds)
     metrics.update(speeds_c)
+    metrics["env_steps_total"] = int(sum(steps_by_stage.values()))
+    metrics["stored_scenarios"] = (memory.size() if memory is not None
+                                   else (K + 1) * cfg.scenarios_per_stage if cfg.method == "pr" else 0)  # pr: unbounded
     metrics["seconds"] = round(time.time() - t_start, 1)
     return {"A_long": A_long, "train_log": pd.DataFrame(train_logs), "curves": curves_df,
             "dfr_log": pd.DataFrame(dfr_log), "replay_counts": pd.DataFrame(replay_counts), "metrics": metrics}
