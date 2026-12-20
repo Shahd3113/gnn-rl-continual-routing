@@ -51,7 +51,7 @@ The protocol was fixed before any run. It is in `docs/research/EXTENSION_NATURAL
       9 jobs would run (1 method(s) x 3 sequence(s) x 3 seeds); nothing was trained or written.
       OK: every job starts from the same stage-0 policy as the reference run.
       ```
-      Every row must show `sha256 ok` and `same as reference run: yes`.
+      Every row must show `sha256 ok` in the column "same as reference run", and no row may show `TRAIN_FROM_SCRATCH`.
    5. Optionally, set `RUN_SMOKE = True` for a tiny-budget code-path run, which takes about 5–20 min. Its output is not a result.
 6. **The real run.**
    1. Set `RUN_FULL = True` (and `RUN_SMOKE = False`).

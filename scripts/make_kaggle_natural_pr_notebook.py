@@ -102,20 +102,22 @@ os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 os.environ['PYTHONPATH'] = str(REPO / 'src')
 LOGS = Path(WORK) / 'natural_pr_logs'; LOGS.mkdir(exist_ok=True)
 
-def run(cmd: list[str], log: str | None = None, ok_codes=(0,)) -> int:
-    \"\"\"Run from the project root, stream the output (and copy it to a log file), stop on failure.\"\"\"
+def run(cmd: list[str], log: str | None = None, ok_codes=(0,)) -> str:
+    \"\"\"Run from the project root, stream the output (and copy it to a log file), stop on failure; return the output.\"\"\"
     print('$', ' '.join(map(str, cmd)), flush=True)
     lf = open(LOGS / log, 'a') if log else None
+    out = []
     p = subprocess.Popen(list(map(str, cmd)), cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                          env=os.environ.copy())
     for line in p.stdout:
         print(line, end='', flush=True)
+        out.append(line)
         if lf: lf.write(line); lf.flush()
     p.wait()
     if lf: lf.close()
     if p.returncode not in ok_codes:
         raise RuntimeError(f'command failed with exit code {p.returncode}: see the output above')
-    return p.returncode
+    return ''.join(out)
 
 run([sys.executable, '-m', 'pip', 'install', '-q', '-e', '.', 'pytest', 'matplotlib', 'torch_geometric'], 'install.log')
 import torch, torch_geometric, numpy, pandas
@@ -188,8 +190,8 @@ if RUN_FULL:
 code("""
 # ---- 7. analysis: tables + figure (descriptive; stops if pairing with Phase 3 fails) ------------------------
 if RUN_FULL:
-    run([sys.executable, 'scripts/analyze_natural_pr.py', '--pr', str(RUN), '--phase3', P3], 'analysis.log')
-    ANA = sorted((REPO / 'results/analysis_natural_pr').glob('*_seed0'))[-1]
+    out = run([sys.executable, 'scripts/analyze_natural_pr.py', '--pr', str(RUN), '--phase3', P3], 'analysis.log')
+    ANA = Path([l for l in out.splitlines() if l.startswith('results: ')][-1][len('results: '):].strip())
     print('analysis:', ANA)
 """)
 
@@ -198,7 +200,7 @@ code("""
 if RUN_FULL:
     import pandas as pd
     from IPython.display import Image, display
-    pd.set_option('display.width', 200)
+    pd.set_option('display.width', 250); pd.set_option('display.max_columns', None)
     s = json.loads((ANA / 'summary.json').read_text())
     print('pairing:', s['pairing'])
     display(pd.read_csv(ANA / 'comparison_with_controlled.csv').round(4))
