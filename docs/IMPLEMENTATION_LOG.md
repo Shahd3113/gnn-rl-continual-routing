@@ -543,3 +543,18 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
   - H1 not refuted, but only because the topology-level threshold (0.005) keeps almost nothing: coverage 0.026;
   - the event-level rule keeps 0.448 of events with 5 of 8 topologies above ε;
   - the H4′ direction is the same: 6 positive differences, 0 negative, p = 0.031 unadjusted. Descriptive only.
+
+**2026-12-20: Final phase, periodic-retraining (PR) baseline: criteria fixed before any PR code runs.** The user approved the design in `docs/research/FINAL_15H_AUDIT_PLAN.md` §6 (commit fba44847). Logged here before implementation; there are no PR results.
+- **Why:** the assignment requires a comparison with periodic retraining. The Phase 4 "retrain" action starts from the current weights, so it is not periodic retraining from scratch.
+- **Method `pr`:**
+  - at stages 2 and 4 (period P = 2), re-initialise the network (same architecture as the stage-0 policy, fresh init) and train it with PPO from scratch for 300,000 environment steps (the Phase 2 stage-0 budget, same PPO settings) on a balanced mixture of all regimes seen so far (0..j);
+  - past regimes are played as seeded scenario episodes drawn from an **unbounded** memory (every scenario of every past regime is available; memory overhead = all past data);
+  - at stages 1, 3 and 5 the policy is deployed unchanged (no training).
+- **Scope:** the 12 controlled sequences (Q-S1, Q-S2, Q-S3, Q-MIX × abilene, geant, germany50), seeds 0, 1, 2 = 36 runs. The sequences, test seeds, Dijkstra references and stage-0 policies are reused unchanged from `results/continual/20261214T144744Z_seed0`, so every PR run is paired with the FT, uniform and DFR runs of the same (sequence, family, seed). The 3 natural sequences (9 runs) are optional and added only if time allows; they are reported separately.
+- **Primary comparison:** final ACC (mean P_norm over all 6 regimes after stage 5) of the best replay method against PR. The paired difference is ACC_replay − ACC_PR over the 36 runs, with a bootstrap 95% CI (2,000 resamples). "Best replay method" means uniform and DFR **both** tested, with Holm over the 2 contrasts; the claim needs to hold for at least one.
+  - **Supported** ("replay CL matches periodic retraining at lower compute"): the CI lower bound is > −0.02 **and** replay uses fewer environment steps.
+  - **Rejected:** the CI upper bound is < −0.02.
+  - **Otherwise inconclusive.**
+  - The margin 0.02 P_norm is fixed now; it is about the Phase 3 mean FT forgetting (0.017).
+- **Also reported (descriptive, no test):** average-over-time ACC, forgetting, zero-shot after change, environment steps, wall seconds, stored scenarios, and the frozen (no-adaptation) baseline computed from the stage-0 column of the existing A matrices.
+- **Adaptation speed for PR** is measured from scratch at retrain stages, so it is not comparable with fine-tuning methods; it is reported but not compared.
