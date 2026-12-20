@@ -166,15 +166,22 @@ def main() -> None:
 
     # figure: final ACC vs training environment steps (one point per method, 95% CI)
     fig, ax = plt.subplots(figsize=(6.4, 3.8), dpi=200)
+    # plot-only (added after the results): methods with equal steps are dodged horizontally and their
+    # labels offset vertically so they do not overlap; the plotted values are unchanged.
+    dodge = {"ft": 0.90, "uniform": 1.0, "dfr": 1.11}
+    label_at = {"ft": (-8, -3, "right"), "uniform": (0, 0, "center"), "dfr": (10, -9, "left")}
     for _, r in tab.iterrows():
-        x = max(r.env_steps, 1e4)
+        x = max(r.env_steps, 1e4) * dodge.get(r.method, 1.0)
         ax.errorbar(x, r.acc_final, yerr=[[r.acc_final - r.acc_final_lo], [r.acc_final_hi - r.acc_final]],
                     fmt="o", ms=8, color=COLOR[r.method], ecolor=COLOR[r.method], elinewidth=2, capsize=0,
                     markeredgecolor="white", markeredgewidth=2, zorder=3)
-        ax.annotate(LABEL[r.method], (x, r.acc_final), xytext=(8, -3), textcoords="offset points", fontsize=8,
-                    color=INK)
+        dx, dy, ha = label_at.get(r.method, (8, -3, "left"))
+        anchor_y = r.acc_final_hi if r.method == "uniform" else r.acc_final   # uniform: label above its bar
+        ax.annotate(LABEL[r.method], (x, anchor_y), xytext=(dx, 5 if r.method == "uniform" else dy),
+                    textcoords="offset points", fontsize=8, color=INK, ha=ha)
     ax.set_xscale("log")
-    ax.set_xlabel("Training environment steps per sequence (log; no adaptation plotted at 10^4)", color=INK2,
+    ax.set_xlabel("Training environment steps per sequence (log; no adaptation plotted at 10^4;\n"
+                  "FT, uniform and DFR all use 204,800 and are offset for legibility)", color=INK2,
                   fontsize=8)
     ax.set_ylabel("Final mean P_norm, all 6 regimes", color=INK2, fontsize=8)
     ax.grid(True, axis="y", color=GRID, lw=0.8)

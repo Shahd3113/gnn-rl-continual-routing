@@ -567,3 +567,32 @@ One dated entry per phase: what was done, decisions, deviations, known issues.
 - **Analysis script** `scripts/analyze_final.py` committed before any PR result was read.
   - It makes the "Holm over 2 contrasts" rule operational: non-inferiority p = share of bootstrap means ≤ −0.02; a contrast is supported if Holm p < 0.025 (equal to the CI rule with one contrast, stricter with two) and replay uses fewer steps.
   - It was exercised only on the smoke output, which was then deleted.
+
+**2026-12-20: Final phase, PR results (pre-registered decision: INCONCLUSIVE).**
+- **Run:** `results/continual/20261220T185718Z_seed0_pr`. 36/36 runs, 18:57–20:59 UTC (2.0 h on 4 cores), no errors. Code at commit c3a4858f; `scripts/analyze_final.py` unchanged since c4cb1b24.
+- **Disclosure:** during the run, the analysis script was dry-run once on the first 12 finished PR runs, to test the integration of the frozen and PR rows. The output was moved out of `results/`. No code, criterion or margin was changed afterwards (git shows no change to the analysis script, runner or config since c4cb1b24).
+- **Analysis:** `results/analysis_final/20261220T210115Z_seed0`. n = 36 paired units; means with bootstrap 95% CI.
+
+| Method | Final ACC | ACC over time | Forgetting | Env steps per sequence | Wall s per sequence | Stored scenarios |
+|---|---|---|---|---|---|---|
+| No adaptation (frozen) | 0.769 [0.728, 0.813] | 0.804 | 0 | 0 | — | 0 |
+| Fine-tuning (no memory) | 0.853 [0.825, 0.881] | 0.862 | 0.017 | 204,800 | 239 | 0 |
+| Uniform replay | 0.858 [0.838, 0.882] | 0.866 | 0.011 | 204,800 | 262 | 160 |
+| DFR replay | 0.858 [0.837, 0.881] | 0.864 | 0.009 | 204,800 | 277 | 160 |
+| Periodic retraining | **0.871** [0.851, 0.893] | **0.876** | 0.017 | 598,016 | 791 | 12,000 |
+
+- **Primary decision (as pre-specified):**
+  - uniform − PR = −0.0127, 95% CI [−0.0272, −0.0011], p_NI = 0.143, Holm 0.144 → **inconclusive**;
+  - DFR − PR = −0.0128, 95% CI [−0.0231, −0.0042], p_NI = 0.072, Holm 0.144 → **inconclusive**;
+  - **overall INCONCLUSIVE.** Non-inferiority of replay at margin 0.02 is not shown, and it is not rejected (both CI upper bounds are above −0.02).
+- **Descriptive, no test:**
+  - both CIs lie below 0: on these sequences PR reaches about 0.013 higher final ACC than replay;
+  - PR costs, relative to replay, 2.9× the environment steps, 2.9–3.0× the wall time and 75× the stored scenarios.
+  - Fine-tuning improves on no adaptation by +0.083 final ACC.
+- **Independent verification:** `scripts/verify_final_independent.py` reads the raw `A.csv` files with its own code (no project imports) and its own bootstrap (seed 12345, 20,000 resamples).
+  - It reproduces all five means exactly.
+  - Its CIs are uniform [−0.0262, −0.0014], p_NI 0.131 and DFR [−0.0227, −0.0038], p_NI 0.072: the same decision.
+  - It asserts, for every unit, that the PR stage-0 column equals the FT stage-0 column (pairing holds).
+  - FT/uniform/DFR values in `per_run.csv` equal the Phase 3 `summary.csv` (max difference 3e-16).
+- **Not done:** PR on the 3 natural sequences (optional `pr_natural`). It needs a small change so that Q-NAT-T reuses the Phase 3 `pretrained/` stage-0 policy; see `docs/research/REAL_WORLD_DATA_FEASIBILITY.md` §4.
+- **Plot-only change after the results:** in `scripts/analyze_final.py`, FT/uniform/DFR (equal step counts) are now dodged horizontally in `fig_final_acc_vs_steps.png`, and their labels moved, because uniform and DFR overlapped exactly. No computation changed: `per_run.csv`, `methods.csv`, `by_sequence.csv` and `decision.json` are byte-identical to the first analysis run, which was not committed. The committed analysis is `results/analysis_final/20261220T210115Z_seed0`.

@@ -35,9 +35,10 @@ case "$level" in
     # Re-derive every reported number from committed raw outputs (no training).
     run python scripts/analyze_phase3.py
     run python scripts/analyze_final.py --pr "$PR_RUN"
+    run python scripts/verify_final_independent.py "$PR_RUN" results/analysis_final/20261220T210115Z_seed0
     run python scripts/analyze_d1.py freeze --cal "$D1_CAL" --design "$DESIGN"   # re-derives thresholds; writes a NEW folder, the committed one stays authoritative
     run python scripts/analyze_d1.py test --test "$D1_TEST" --frozen "$D1_FROZEN"
-    echo; echo "Compare with: results/analysis_phase3/20261214T205318Z_seed0, results/analysis_final/<committed run>,"
+    echo; echo "Compare with: results/analysis_phase3/20261214T205318Z_seed0, results/analysis_final/20261220T210115Z_seed0,"
     echo "              results/d1_freeze/20261220T060204Z_seed0/frozen.json, results/d1_test/20261220T155614Z_seed0/results.json"
     ;;
   smoke)

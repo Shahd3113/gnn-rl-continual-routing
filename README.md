@@ -113,7 +113,7 @@ Results go to `results/<experiment>/<run_id>/`, with:
 | E2/E4 continual: fine-tuning, uniform replay, DFR (225 runs) | `python scripts/run_continual.py` | `results/continual/20261214T144744Z_seed0` |
 | Phase 3 analysis + figures | `python scripts/analyze_phase3.py` | `results/analysis_phase3/20261214T205318Z_seed0` |
 | **Periodic retraining** (36 runs, paired with Phase 3) | `python scripts/run_continual.py --variant pr --reuse-sequences results/continual/20261214T144744Z_seed0` | `results/continual/20261220T185718Z_seed0_pr` |
-| **Final comparison** (all baselines) + figure | `python scripts/analyze_final.py --pr results/continual/20261220T185718Z_seed0_pr` | `results/analysis_final/<run>` |
+| **Final comparison** (all baselines) + figure | `python scripts/analyze_final.py --pr results/continual/20261220T185718Z_seed0_pr` | `results/analysis_final/20261220T210115Z_seed0` (verify: `python scripts/verify_final_independent.py results/continual/20261220T185718Z_seed0_pr results/analysis_final/20261220T210115Z_seed0`) |
 | Phase 4 FEW event dataset | `python scripts/run_fews_events.py` | `results/fews_events/20261217T230931Z_seed0` |
 | Phase 4 label reliability, E5 / Gate B | `python scripts/analyze_fews_reliability.py --events ...`; `python scripts/analyze_fews_e5.py --events ...` | `results/fews_reliability/20261219T170241Z_seed0`, `results/fews_e5/20261218T164810Z_seed0` |
 | D1 feasibility (design data) | `python scripts/analyze_d1_feasibility.py --events results/fews_events/20261217T230931Z_seed0` | `results/d1_feasibility/20261219T170417Z_seed0` |
@@ -131,6 +131,8 @@ Results go to `results/<experiment>/<run_id>/`, with:
 |---|---|
 | One continual sequence | 290–340 s (fine-tuning / replay) |
 | The 225-run Phase 3 sweep | 6.1 h on 4 cores (development container) |
+| One periodic-retraining sequence | 540–1,190 s (two retrains from scratch, 300k steps each) |
+| The 36-run periodic-retraining sweep | 2.0 h on 4 cores (development container) |
 | D1 P4 (Kaggle CPU) | 10.5 h |
 | D1 P5 (Kaggle CPU) | 8.1 h |
 

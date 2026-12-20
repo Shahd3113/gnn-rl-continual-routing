@@ -1,0 +1,35 @@
+{
+ "n_pr_runs": 36,
+ "complete": true,
+ "margin": -0.02,
+ "contrasts": {
+  "uniform": {
+   "mean_diff": -0.012701185730547583,
+   "ci95": [
+    -0.027164062634796194,
+    -0.0011248772590268707
+   ],
+   "p_noninferiority": 0.143,
+   "n": 36,
+   "steps_method": 204800.0,
+   "steps_pr": 598016.0,
+   "p_holm": 0.144,
+   "decision": "inconclusive"
+  },
+  "dfr": {
+   "mean_diff": -0.012760764655332784,
+   "ci95": [
+    -0.023122557814211884,
+    -0.004249444532725075
+   ],
+   "p_noninferiority": 0.072,
+   "n": 36,
+   "steps_method": 204800.0,
+   "steps_pr": 598016.0,
+   "p_holm": 0.144,
+   "decision": "inconclusive"
+  }
+ },
+ "overall": "INCONCLUSIVE",
+ "frozen_vs_ft_acc_final": 0.08338758767930453
+}

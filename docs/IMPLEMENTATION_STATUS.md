@@ -37,7 +37,32 @@ Regression check for the new code: re-running the Phase 3 smoke with the PR code
 - **Decision rule:** pre-specified in commit `0f80e9dc` and in `scripts/analyze_final.py` (commit `c4cb1b24`), both before any PR result existed.
 - **Run:** `results/continual/20261220T185718Z_seed0_pr`, 36 runs = 4 controlled sequences × 3 families × seeds 0–2.
 
-PR_RESULTS_PLACEHOLDER
+**Analysis:** `results/analysis_final/20261220T210115Z_seed0`, with figure `fig_final_acc_vs_steps.png`. 36/36 runs, n = 36 paired units; mean and bootstrap 95% CI.
+
+| Method | Final ACC | ACC over time | Forgetting | Env steps | Wall s | Stored scenarios |
+|---|---|---|---|---|---|---|
+| No adaptation | 0.769 [0.728, 0.813] | 0.804 | 0 | 0 | — | 0 |
+| Fine-tuning | 0.853 [0.825, 0.881] | 0.862 | 0.017 | 204,800 | 239 | 0 |
+| Uniform replay | 0.858 [0.838, 0.882] | 0.866 | 0.011 | 204,800 | 262 | 160 |
+| DFR replay | 0.858 [0.837, 0.881] | 0.864 | 0.009 | 204,800 | 277 | 160 |
+| Periodic retraining | 0.871 [0.851, 0.893] | 0.876 | 0.017 | 598,016 | 791 | 12,000 |
+
+**Pre-specified decision: INCONCLUSIVE.**
+
+| Contrast | Difference | 95% CI | p_NI | Holm |
+|---|---|---|---|---|
+| uniform − PR | −0.0127 | [−0.0272, −0.0011] | 0.143 | 0.144 |
+| DFR − PR | −0.0128 | [−0.0231, −0.0042] | 0.072 | 0.144 |
+
+- Non-inferiority of replay at margin 0.02 is not shown, and not rejected.
+- Descriptively, PR is about 0.013 better in final ACC, at 2.9× the environment steps, about 3× the wall time and 75× the memory.
+
+**Verification:**
+- Independent recomputation (`scripts/verify_final_independent.py`: own code, own bootstrap with 20,000 resamples) gives the same means and the same decision.
+- Stage-0 pairing holds for all 36 units.
+- FT/uniform/DFR rows equal the Phase 3 `summary.csv` to within 3e-16, so these methods are unchanged.
+
+**Not run:** PR on the 3 natural sequences (optional; it needs a pairing fix for Q-NAT-T, see the feasibility note).
 
 ## 4. Clean-environment validation (2026-12-20)
 
