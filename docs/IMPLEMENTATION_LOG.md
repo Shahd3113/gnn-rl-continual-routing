@@ -704,3 +704,12 @@ Validation in the development container, without the real run:
   - `scripts/make_kaggle_replay_matched_zip.sh`;
   - `KAGGLE_REPLAY_MATCHED.md`.
 - **Runtime estimate on Kaggle: about 5–6 h.** Basis: about 2.0 h in the container for this compute, times the Kaggle/container ratio of about 2.6× measured in D1 P4/P5.
+
+- **Package built** from commit `1aac1df5`: `release/FEW_replay_matched_kaggle.zip`, 816 files, 5.9 MB, SHA-256 `f595e039685470924b52e4b894420a0eb0467cb94f6e533a4616530cc33039a4`.
+- **Checked in a clean extraction, with no training or simulation:**
+  - manifest 643/643 identical;
+  - `tests/test_replay_matched.py` 5 passed;
+  - dry run: 36 jobs, all from the Phase 3 stage-0 policies;
+  - notebook valid nbformat 4, and its code parses;
+  - find-project, checkpoint and resume (ZIP and folder forms, `RESUME=None`) exercised on a mock `/kaggle` layout with fake job files.
+- **Not run:** the experiment itself. It is for the researcher to run on Kaggle.
