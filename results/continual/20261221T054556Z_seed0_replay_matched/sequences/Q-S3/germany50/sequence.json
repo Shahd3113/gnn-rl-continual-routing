@@ -1,0 +1,71 @@
+{
+ "name": "Q-S3",
+ "family": "germany50",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "germany50",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "germany50_hot4c41_r2",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 4.0,
+   "rep": 2,
+   "M_calibration": 0.2492474413004215,
+   "bin": "large",
+   "bin_requested": "large",
+   "bin_target_M": 0.3509951263236701
+  },
+  {
+   "stage": 2,
+   "regime": "germany50_hot4c34_r1",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 4.0,
+   "rep": 1,
+   "M_calibration": 0.2841225626740947,
+   "bin": "large",
+   "bin_requested": "large",
+   "bin_target_M": 0.3509951263236701
+  },
+  {
+   "stage": 3,
+   "regime": "germany50_hot2c22_r1",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 2.0,
+   "rep": 1,
+   "M_calibration": 0.3642099322799097,
+   "bin": "large",
+   "bin_requested": "large",
+   "bin_target_M": 0.3509951263236701
+  },
+  {
+   "stage": 4,
+   "regime": "germany50_load1.25_r0",
+   "shift": "S3",
+   "generator": "load_level",
+   "magnitude_param": 1.25,
+   "rep": 0,
+   "M_calibration": 0.2296343810134702,
+   "bin": "large",
+   "bin_requested": "large",
+   "bin_target_M": 0.3509951263236701
+  },
+  {
+   "stage": 5,
+   "regime": "germany50_mass0.25_r0",
+   "shift": "S3",
+   "generator": "mass_reassignment",
+   "magnitude_param": 0.25,
+   "rep": 0,
+   "M_calibration": 0.3512102621305075,
+   "bin": "large",
+   "bin_requested": "large",
+   "bin_target_M": 0.3509951263236701
+  }
+ ]
+}

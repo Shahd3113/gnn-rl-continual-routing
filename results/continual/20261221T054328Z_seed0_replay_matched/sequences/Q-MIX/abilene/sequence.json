@@ -1,0 +1,46 @@
+{
+ "name": "Q-MIX",
+ "family": "abilene",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "abilene",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "abilene_mix1",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.2+capacity_degree=1.0+hotspot=8.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "abilene_mix2",
+   "shift": "MIX",
+   "generator": "add_nodes=0.2+capacity_redraw=1.0+load_level=1.25",
+   "bin": "composed"
+  },
+  {
+   "stage": 3,
+   "regime": "abilene_mix3",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.05+capacity_redraw=1.0+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 4,
+   "regime": "abilene_mix4",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.2+capacity_redraw=0.25+hotspot=2.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 5,
+   "regime": "abilene_mix5",
+   "shift": "MIX",
+   "generator": "remove_links=0.1+latency_rescale=0.25+hotspot=8.0",
+   "bin": "composed"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+results: /tmp/few-continual-graph-rl/results/analysis_replay_matched/20261221T074702Z_seed0
+         acc_final  acc_time  forgetting_mean  env_steps  wall_seconds   stored   n
+method                                                                             
+ft          0.8528    0.8617           0.0167   204800.0      238.5500      0.0  36
+uniform     0.8584    0.8662           0.0109   204800.0      262.2194    160.0  36
+dfr         0.8584    0.8641           0.0091   204800.0      277.1528    160.0  36
+pr          0.8711    0.8755           0.0168   598016.0      791.4528  12000.0  36
+matched     0.8733    0.8794           0.0123   593920.0     1940.4917    160.0  36
+           contrast    mean  unit_lo  unit_hi  cluster_lo  cluster_hi  n_units  units_negative  clusters_negative
+     C-a matched-pr  0.0022  -0.0089   0.0120     -0.0073      0.0131       36              18                  6
+C-b matched-uniform  0.0149   0.0065   0.0239      0.0019      0.0280       36               9                  4
+     ref uniform-pr -0.0127  -0.0272  -0.0011     -0.0285      0.0008       36              20                  7
+{
+ "n_matched_runs": 36,
+ "complete": true,
+ "stage_steps_ok": true,
+ "stage0_max_abs_diff_vs_phase3_uniform": 0.0
+}
+C-a wording: With matched training compute, replay reached PR's controlled final ACC; PR's advantage is consistent with a compute effect.

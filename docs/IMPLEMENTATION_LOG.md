@@ -737,3 +737,26 @@ Validation in the development container, without the real run:
   - dry runs of all 5 batches OK;
   - 6 notebooks valid;
   - batch checkpoint/resume (own batch only) and analysis gathering (5 batches = 36 jobs; stops on an incomplete batch) exercised on a mock `/kaggle` layout.
+
+## 2026-12-21: Compute-matched replay results from Kaggle, verified and integrated
+
+- **Run by the researcher on Kaggle:** 5 batch sessions in parallel (59–69 min each), then the analysis session. Upload SHA-256 `64b571b6…a998`; inner results ZIP `860382fc…94fc` matches its `.sha256`.
+- **Provenance verified:**
+  - code hash `337d5c9d537ea650` equals release commit `ce29c4ee`;
+  - each batch holds exactly its jobs (36 in total);
+  - `stage_steps` 118,784 everywhere;
+  - stage-0 pairing difference 0.0;
+  - reference contrast reproduces analysis_final.
+  - The container re-analysis was byte-identical on all 6 tables; the duplicate was deleted. An independent recomputation from the A matrices agrees.
+- **Results:**
+  - C-a matched − PR +0.0022, unit [−0.0089, 0.0120], cluster [−0.0073, 0.0131] → fixed wording "consistent with a compute effect";
+  - C-b matched − uniform-40k +0.0149, unit [0.0065, 0.0239], cluster [0.0019, 0.0280].
+- **Unchanged:** the pre-registered decision (INCONCLUSIVE).
+- **Caveat:** platform (Kaggle vs container) per amendment A1.
+- **New files:**
+  - `results/continual/20261221T05*_replay_matched` (5 folders);
+  - `results/analysis_replay_matched/20261221T074702Z_seed0` (with `kaggle_logs/`);
+  - `docs/research/EXTENSION_REPLAY_MATCHED_RESULTS.md`.
+- **Audit:** dated update appended to `docs/audit/FINAL_RESEARCH_AUDIT.md`; verdict READY TO WRITE.
+- **Runtime:** actual Kaggle speed for this workload was about 2.75× slower than the container. The per-batch estimate of 1.3–1.8 h was conservative; each batch took about 1.0–1.15 h.
+- **Not changed:** Phase 3, controlled PR, natural PR and analysis_final results.

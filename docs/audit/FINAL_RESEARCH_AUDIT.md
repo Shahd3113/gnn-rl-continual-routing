@@ -267,3 +267,23 @@ See `3_HOUR_EXPERIMENT_DECISION.md`.
 See `PAPER_READINESS_CHECKLIST.md`.
 
 **Verdict: READY TO WRITE AFTER ONE TARGETED EXPERIMENT.** If container time is not available, use fallback B: stop experiments, write the paper, and state the compute confound as a primary limitation.
+
+---
+
+## Update (2026-12-21): the recommended experiment has been run
+
+The text above is kept unchanged.
+
+- **Run:** the compute-matched replay control (option A, §6) was run by the researcher on Kaggle in 5 parallel batches (amendments A1 and A2).
+- **Integrity checks:** all passed. The analysis was reproduced byte-identically in the container.
+- **Results** (`docs/research/EXTENSION_REPLAY_MATCHED_RESULTS.md`):
+  - matched − PR = +0.0022, unit CI [−0.0089, 0.0120], cluster CI [−0.0073, 0.0131];
+  - matched − uniform-40k = +0.0149, unit CI [0.0065, 0.0239], cluster CI [0.0019, 0.0280].
+- **Fixed wording:** "PR's advantage is consistent with a compute effect."
+- **Effect on this audit:**
+  - The compute confound listed in §5 as a major issue is now addressed descriptively. It is not resolved confirmatorily: the pre-registered decision stays INCONCLUSIVE.
+  - A new platform caveat applies (Kaggle vs container).
+- **Verdict:** **READY TO WRITE.** The paper's CL-vs-retraining section should report:
+  - the INCONCLUSIVE pre-registered test;
+  - the compute-matched control as exploratory, with its platform caveat;
+  - the conclusion that, at matched compute, bounded-memory replay reached PR's level.
