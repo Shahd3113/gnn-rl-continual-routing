@@ -634,3 +634,20 @@ Validation in the development container, without the real run:
   - Cells 6–10 were run with the tiny-budget `pr_natural_smoke` variant in place of the real budgets. This covered run → analysis (pairing diff 0.0) → tables → results ZIP → output trim (91 files left).
   - The Phase 3 input was byte-identical afterwards.
 - Full test suite: 102 passed. The 9 real runs have not been executed.
+
+## 2026-12-21: natural-sequence PR extension, results from Kaggle
+
+- **Run:** the researcher ran `notebooks/natural_pr_kaggle.ipynb` on Kaggle (CPU, 4 cores, 3.53 h). Results ZIP SHA256 `8c577f19…d8266e`.
+  - The run's code_hash `0b31a5a9ff1e6380` equals commit 66e9bb80.
+  - Inputs were SHA256-verified: 150/150.
+  - Pairing: stage-0 identical to Phase 3 in 9/9 units (diff 0.0).
+- **Copied unchanged** into `results/continual/20261221T003055Z_seed0_pr_natural` and `results/analysis_natural_pr/20261221T035921Z_seed0`.
+- **Re-checked:** the analysis was re-run locally on the local Phase 3 copy, and all 6 tables plus `summary.json` were byte-identical. The duplicate output was deleted.
+- **Readouts (protocol §5, wording fixed in advance):**
+  - Pooled uniform − PR = +0.0008, CI [−0.0015, 0.0033].
+  - Pooled DFR − PR = +0.0058, CI [−0.0058, 0.0176].
+  - Both readouts: "within the 0.02 margin (descriptive, 9 units)".
+  - Sign agreement with the controlled result: 1/3 for uniform and 0/3 for DFR.
+  - On GÉANT, no adaptation − PR = +0.0109 (3/3 seeds).
+  - Write-up: `docs/research/EXTENSION_NATURAL_PR_RESULTS.md`.
+- **Unchanged:** the controlled decision stays INCONCLUSIVE, and no earlier result was modified.

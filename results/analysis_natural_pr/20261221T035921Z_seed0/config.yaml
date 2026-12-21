@@ -1,0 +1,7 @@
+pr_run: /kaggle/working/few-continual-graph-rl/results/continual/20261221T003055Z_seed0_pr_natural
+phase3_run: /kaggle/input/notebooks/shahdibrahim2/phase3gnn-rl/few-continual-graph-rl/results/continual/20261214T144744Z_seed0
+controlled_analysis: /kaggle/working/few-continual-graph-rl/results/analysis_final/20261220T210115Z_seed0
+exploratory: true
+n_boot: 2000
+pr_steps: 300000
+variant: null

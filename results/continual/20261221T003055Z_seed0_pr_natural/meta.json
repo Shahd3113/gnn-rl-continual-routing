@@ -1,0 +1,43 @@
+{
+  "experiment": "continual",
+  "run_id": "20261221T003055Z_seed0_pr_natural",
+  "seed": 0,
+  "utc_start": "2026-12-21T00:30:55.709210+00:00",
+  "git_commit": "unavailable",
+  "code_hash": "0b31a5a9ff1e6380",
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "networkx": "3.7",
+    "gymnasium": "1.2.0",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.3",
+    "torch": "2.11.0+cpu",
+    "torch_geometric": "2.8.1",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "shap": "0.54.1",
+    "matplotlib": "3.10.0"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "utc_end": "2026-12-21T03:59:17.424336+00:00",
+  "jobs": 9,
+  "seconds": 12501.7,
+  "pretrained": {
+    "abilene_seed0": "/kaggle/input/datasets/shahdibrahim2/few-natural-pr/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/abilene/sage_ppo_fdist/seed0/model.pt",
+    "abilene_seed1": "/kaggle/input/datasets/shahdibrahim2/few-natural-pr/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/abilene/sage_ppo_fdist/seed1/model.pt",
+    "abilene_seed2": "/kaggle/input/datasets/shahdibrahim2/few-natural-pr/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/abilene/sage_ppo_fdist/seed2/model.pt",
+    "geant_seed0": "/kaggle/input/datasets/shahdibrahim2/few-natural-pr/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/geant/sage_ppo_fdist/seed0/model.pt",
+    "geant_seed1": "/kaggle/input/datasets/shahdibrahim2/few-natural-pr/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/geant/sage_ppo_fdist/seed1/model.pt",
+    "geant_seed2": "/kaggle/input/datasets/shahdibrahim2/few-natural-pr/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/geant/sage_ppo_fdist/seed2/model.pt",
+    "as733s577_seed0": "/kaggle/input/notebooks/shahdibrahim2/phase3gnn-rl/few-continual-graph-rl/results/continual/20261214T144744Z_seed0/pretrained/as733s577/seed0/model.pt",
+    "as733s577_seed1": "/kaggle/input/notebooks/shahdibrahim2/phase3gnn-rl/few-continual-graph-rl/results/continual/20261214T144744Z_seed0/pretrained/as733s577/seed1/model.pt",
+    "as733s577_seed2": "/kaggle/input/notebooks/shahdibrahim2/phase3gnn-rl/few-continual-graph-rl/results/continual/20261214T144744Z_seed0/pretrained/as733s577/seed2/model.pt"
+  }
+}
