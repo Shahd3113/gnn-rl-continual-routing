@@ -674,3 +674,14 @@ Validation in the development container, without the real run:
   - Cluster bootstrap of the controlled PR contrasts (12 sequence–family clusters): uniform − PR [−0.0284, +0.0008]; DFR − PR [−0.0267, −0.0002].
   - The pre-registered decision (INCONCLUSIVE) is unaffected.
 - **Recommendation:** one exploratory compute-matched uniform-replay control (variant `replay_matched`, 36 runs, about 2 h). **Not implemented and not run; it awaits approval.**
+
+## 2026-12-21: Compute-matched replay control: approved, protocol and analysis committed before the run
+
+- **Approval:** the researcher approved option A of `docs/audit/3_HOUR_EXPERIMENT_DECISION.md`.
+- **Protocol:** `docs/research/EXTENSION_REPLAY_MATCHED_PROTOCOL.md`. It is EXPLORATORY; the pre-registered PR decision stays INCONCLUSIVE.
+- **New variant `replay_matched`:** uniform replay, `stage_steps` 118,784 (5 × 118,784 = 593,920 vs PR 598,016), `eval_every_updates` 10, 12 controlled sequences × seeds 0–2.
+- **Analysis script:** `scripts/analyze_replay_matched.py`, with unit and cluster bootstraps and fixed wording.
+  - Code-path test: run with Phase 3 uniform standing in for the matched run. It reproduced analysis_final's uniform − PR exactly (−0.0127, [−0.0272, −0.0011]).
+  - The test output was deleted; it is not a result.
+- **`scripts/analyze_phase3.py`:** its default input now also skips `*_replay_matched` runs. No effect on existing inputs.
+- **Dry run:** 36 jobs, every one from the same stage-0 policy as Phase 3.

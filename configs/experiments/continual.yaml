@@ -80,6 +80,18 @@ variants:
       - {name: Q-S2,  kind: controlled, shift: S2,  bin: large, families: [abilene, geant, germany50]}
       - {name: Q-S3,  kind: controlled, shift: S3,  bin: large, families: [abilene, geant, germany50]}
       - {name: Q-MIX, kind: controlled, shift: MIX, bin: large, families: [abilene, geant, germany50]}
+  # EXPLORATORY (docs/research/EXTENSION_REPLAY_MATCHED_PROTOCOL.md): uniform replay with training steps
+  # matched to PR (58 updates/stage x 5 = 593,920 vs PR 598,016). Run with
+  # --reuse-sequences results/continual/20261214T144744Z_seed0 so it is paired with Phase 3 and PR.
+  replay_matched:
+    seeds: [0, 1, 2]
+    methods: [uniform]
+    sequences:
+      - {name: Q-S1,  kind: controlled, shift: S1,  bin: large, families: [abilene, geant, germany50]}
+      - {name: Q-S2,  kind: controlled, shift: S2,  bin: large, families: [abilene, geant, germany50]}
+      - {name: Q-S3,  kind: controlled, shift: S3,  bin: large, families: [abilene, geant, germany50]}
+      - {name: Q-MIX, kind: controlled, shift: MIX, bin: large, families: [abilene, geant, germany50]}
+    continual: {stage_steps: 118784, eval_every_updates: 10}
   # EXPLORATORY extension (protocol: docs/research/EXTENSION_NATURAL_PR_PROTOCOL.md): PR on the 3 natural
   # sequences, 9 runs. Run with BOTH --reuse-sequences and --reuse-pretrained results/continual/20261214T144744Z_seed0
   # so sequences, references and stage-0 policies (Phase 2 for SNDlib, Phase 3's own AS-733 pre-training) are the

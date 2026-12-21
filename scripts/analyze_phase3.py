@@ -39,6 +39,7 @@ def latest(exp: str, smoke: bool) -> Path:
     runs = sorted(d for d in (ROOT / "results" / exp).iterdir()
                   if d.is_dir() and d.name.endswith("_smoke") == smoke and not d.name.endswith("_pilot")
                   and "pr" not in d.name.split("_")   # PR runs (_pr, _pr_natural): analyze_final / analyze_natural_pr
+                  and "matched" not in d.name.split("_")   # _replay_matched: analyze_replay_matched
                   and (d / "meta.json").exists())
     return runs[-1]
 
