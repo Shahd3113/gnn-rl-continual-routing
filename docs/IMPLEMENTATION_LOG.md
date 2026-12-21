@@ -651,3 +651,11 @@ Validation in the development container, without the real run:
   - On GÉANT, no adaptation − PR = +0.0109 (3/3 seeds).
   - Write-up: `docs/research/EXTENSION_NATURAL_PR_RESULTS.md`.
 - **Unchanged:** the controlled decision stays INCONCLUSIVE, and no earlier result was modified.
+
+## 2026-12-21: final report and slides include the natural-sequence extension
+
+- **Collector:** `docs/report/build/collect_final.py` has a new `--natural` option. It reads `results/analysis_natural_pr/20261221T035921Z_seed0` and applies the protocol §5 pooled wording by rule, not by hand.
+- **Report:** `build_final_docx.js` adds §6.3, with Table 4 and Figure 4. Later tables and figures are renumbered. One sentence each was added to the abstract, setup, discussion, limitations, conclusion and appendices A/B.
+- **Slides:** `build_final_pptx.js` adds slide 8, and the setup and limitations slides are updated. Both documents add "compute-matched replay control" as future work.
+- **Built outputs:** `docs/report/Project7_final_report.docx` (11 pages) and `Project7_final_slides.pptx` (12 slides). The deck passes the validator; both were rendered and inspected.
+- **Unchanged:** the controlled decision, which stays INCONCLUSIVE.

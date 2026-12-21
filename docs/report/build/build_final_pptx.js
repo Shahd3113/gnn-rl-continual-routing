@@ -1,4 +1,4 @@
-// Build the FINAL course slide deck (11 slides) from report_data.json and final_data.json.
+// Build the FINAL course slide deck (11 slides, 12 with the natural-sequence extension) from report_data.json and final_data.json.
 // Usage: node docs/report/build/build_final_pptx.js   (needs pptxgenjs; PPTX_SKILL=<pptx skill dir> applies the theme)
 const fs = require("fs");
 const path = require("path");
@@ -91,6 +91,7 @@ const P4 = F.phase4.labels;
 const pUF = C.paired("forgetting_mean", "uniform", "ft"), pDF = C.paired("forgetting_mean", "dfr", "ft");
 const ratio = FM.pr.env_steps / FM.ft.env_steps;
 const decWord = { SUPPORTED: "supported", REJECTED: "rejected", INCONCLUSIVE: "inconclusive" }[dec.overall];
+const N = F.natural;
 const LAB = { frozen: "No adaptation", ft: "Fine-tuning", uniform: "Uniform replay", dfr: "DFR replay", pr: "Periodic retraining" };
 
 // 1 Title and team
@@ -184,7 +185,8 @@ s.addTable([[hdr("Method"), hdr("Role"), hdr("Train steps / sequence"), hdr("Mem
 { x: 0.5, y: 1.15, w: 5.6, colW: [1.6, 1.9, 1.2, 0.9], fontSize: 11, fontFace: "Calibri", color: HEX.dk1,
   border: { type: "solid", pt: 0.5, color: "C9D3DD" }, margin: 0.05 });
 bullets(s, [`Phase 3: ${D.setup.n_runs} runs (6 sequences × families × 3 methods × 5 seeds)`,
-  `Periodic retraining: ${F.final.n_units} runs, paired on the 12 controlled sequence–family pairs × 3 seeds`,
+  `Periodic retraining: ${F.final.n_units} runs, paired on the 12 controlled sequence–family pairs × 3 seeds` +
+    (N ? `; + ${N.n_units} exploratory runs on the natural sequences` : ""),
   "Common random numbers: same regimes, test seeds, stage-0 checkpoint",
   "Metrics: final ACC, average over time, forgetting, zero-shot after change, adaptation steps, steps, wall time, stored scenarios",
   "Decision rules fixed before running; Holm correction"],
@@ -205,6 +207,21 @@ card(s, 6.25, 1.05, 3.3, 1.15, `${signed(FM.ft.acc_final - FM.frozen.acc_final)}
 card(s, 6.25, 2.35, 3.3, 1.15, `${ratio.toFixed(1)}×`, "training steps of periodic retraining vs continual methods", SC.accent6, "compute");
 card(s, 6.25, 3.65, 3.3, 1.25, decWord, `replay matches retraining at lower compute (margin −0.02; uniform − PR ${signed(cU.mean_diff)} ${ci(cU.ci95[0], cU.ci95[1])})`, SC.accent5, "decision");
 s.addNotes(`DFR − PR ${signed(cD.mean_diff)} ${ci(cD.ci95[0], cD.ci95[1])}. Forgetting: FT ${num(FM.ft.forgetting_mean)}, uniform ${num(FM.uniform.forgetting_mean)}, DFR ${num(FM.dfr.forgetting_mean)}, PR ${num(FM.pr.forgetting_mean)}.`);
+
+// 7b Exploratory: periodic retraining on the natural sequences
+if (N) {
+  const nU = N.replay_minus_pr.uniform, nD = N.replay_minus_pr.dfr;
+  s = content("Natural change (exploratory): replay ≈ retraining", "Results");
+  image(s, "fig_natural_pr.png", 0.9, 0.95, 8.2);
+  card(s, 0.5, 4.0, 2.9, 1.1, signed(nU.pooled_mean_diff), `uniform − PR, pooled ${ci(nU.pooled_ci95[0], nU.pooled_ci95[1])}`, SC.accent2, "nat uniform");
+  card(s, 3.55, 4.0, 2.9, 1.1, signed(nD.pooled_mean_diff), `DFR − PR, pooled ${ci(nD.pooled_ci95[0], nD.pooled_ci95[1])}`, SC.accent3, "nat dfr");
+  card(s, 6.6, 4.0, 2.9, 1.1, `${N.compute_ratio.toFixed(1)}×`, `PR training steps vs replay (${Math.round(N.memory_ratio)}× memory)`, SC.accent6, "nat compute");
+  s.addNotes(`Exploratory, descriptive; protocol fixed before the run (docs/research/EXTENSION_NATURAL_PR_PROTOCOL.md). ${N.n_units} paired runs: ` +
+    `Q-NAT-D Abilene and GÉANT, Q-NAT-T AS-733, seeds 0–2; stage-0 identical to Phase 3 in ${N.pairing.units_identical}/${N.pairing.n_units}. ` +
+    `Fixed wording: "${N.wording.uniform}" The controlled sign (replay below PR) recurs on ` +
+    `${Object.values(nU.sign_agrees_with_controlled).filter(Boolean).length}/3 sequences for uniform and ${Object.values(nD.sign_agrees_with_controlled).filter(Boolean).length}/3 for DFR. ` +
+    `On GÉANT, no adaptation − PR = ${signed(N.geant_frozen_minus_pr.mean)} (${N.geant_frozen_minus_pr.n_positive}/3 seeds). The controlled decision stays ${decWord}.`);
+}
 
 // 8 Forgetting by shift type and replay
 s = content("Which changes cause forgetting, and does replay help?", "Results");
@@ -229,13 +246,15 @@ pres.addSection({ title: "Closing" });
 s = content("Limitations and future work", "Closing");
 bullets(s, ["Three SNDlib families for continual results; 8 held-out networks for the keep rule",
   "Budget per stage does not fully adapt (learned A[j, j] < 1)",
-  "Periodic retraining: one period, 3 seeds, controlled sequences only",
+  N ? "Periodic retraining: one period, 3 seeds; natural sequences exploratory only; restart and extra compute confounded"
+    : "Periodic retraining: one period, 3 seeds, controlled sequences only",
   "Replay only; no EWC or parameter isolation; no temporal GNN",
   "One simulator (validated vs queueing theory, not ns-3)"], { x: 0.5, y: 1.15, w: 4.4, h: 3.8, fontSize: 13 });
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.2, y: 1.15, w: 4.3, h: 3.75, rectRadius: 0.08, fill: { color: SC.background2 },
   line: { color: SC.background2 }, objectName: "future card" });
 text(s, [{ text: "Future work", options: { bold: true, breakLine: true, color: SC.accent5 } },
   { text: "More seeds and retraining periods", options: { bullet: true, breakLine: true } },
+  ...(N ? [{ text: "Compute-matched replay control", options: { bullet: true, breakLine: true } }] : []),
   { text: "Regularisation-based continual learning", options: { bullet: true, breakLine: true } },
   { text: "Temporal graph encoders", options: { bullet: true, breakLine: true } },
   { text: "Many more held-out topologies for per-network guarantees", options: { bullet: true } }],

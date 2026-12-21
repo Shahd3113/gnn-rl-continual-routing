@@ -7,12 +7,15 @@ Sources (all result files written by scripts; nothing typed by hand):
 * Phase 4 Gate B: ``results/fews_e5/20261218T164810Z_seed0/gate_b.json``;
 * D1: ``results/d1_freeze/20261220T060204Z_seed0/frozen.json`` and
   ``results/d1_test/20261220T155614Z_seed0/{results.json, per_topology.csv, regret.csv}``;
-* data facts: ``configs/d1/topologies.json``.
+* data facts: ``configs/d1/topologies.json``;
+* exploratory extension (optional): ``results/analysis_natural_pr/<run>`` (``analyze_natural_pr.py``), with the
+  pooled readout worded by the rule fixed in ``docs/research/EXTENSION_NATURAL_PR_PROTOCOL.md`` §5.
 It also draws the D1 per-topology figure and copies the final figure into ``docs/report/figures``.
 
 Usage::
 
-    python docs/report/build/collect_final.py --final results/analysis_final/<run_id>
+    python docs/report/build/collect_final.py --final results/analysis_final/<run_id> \
+        [--natural results/analysis_natural_pr/<run_id>]
 """
 from __future__ import annotations
 
@@ -115,10 +118,49 @@ def graph_example(out: Path) -> None:
     plt.close(fig)
 
 
+MARGIN = 0.02
+
+
+def pooled_wording(ci95: list) -> str:
+    """The sentence fixed in advance by EXTENSION_NATURAL_PR_PROTOCOL.md §5 for the pooled readout."""
+    lo, hi = ci95
+    if lo >= -MARGIN and hi <= MARGIN:
+        return "On the natural sequences, replay and PR were within the 0.02 margin (descriptive, 9 units)."
+    if hi < -MARGIN:
+        return "PR was clearly better on the natural sequences (descriptive)."
+    if lo > MARGIN:
+        return "Replay was clearly better on the natural sequences (descriptive)."
+    return "Not resolved with 9 units."
+
+
+def natural_block(nat: Path) -> dict:
+    summ = json.loads((nat / "summary.json").read_text())
+    per = pd.read_csv(nat / "per_run.csv")
+    per["seq"] = per.sequence + "/" + per.family
+    acc = per.groupby(["seq", "method"]).acc_final.mean().unstack().to_dict(orient="index")
+    pooled = per.groupby("method")[["acc_final", "acc_time", "forgetting_mean"]].mean().to_dict(orient="index")
+    con = pd.read_csv(nat / "contrasts.csv")
+    geant = con[(con.family == "geant") & (con.contrast == "frozen - pr")].iloc[0]
+    rp = summ["replay_minus_pr"]
+    run = json.loads((nat / "meta.json").read_text()).get("run_id", nat.name)
+    pr_run = [p for p in (ROOT / "results/continual").glob("*_pr_natural")]
+    return {"analysis": str(nat.relative_to(ROOT)), "run_id": run,
+            "pr_run": str(sorted(pr_run)[-1].relative_to(ROOT)) if pr_run else None,
+            "complete": summ["complete"], "n_units": summ["n_units"], "pairing": summ["pairing"],
+            "acc_final": acc, "pooled": pooled,
+            "replay_minus_pr": rp,
+            "wording": {m: pooled_wording(rp[m]["pooled_ci95"]) for m in ("uniform", "dfr")},
+            "geant_frozen_minus_pr": {"mean": float(geant["mean"]), "per_seed": geant.per_seed,
+                                      "n_positive": int(geant.n_positive)},
+            "compute_ratio": summ["compute_ratio_pr_over_replay"], "memory_ratio": summ["memory_ratio_pr_over_replay"]}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--final", required=True)
-    fin = (ROOT / ap.parse_args().final).resolve()
+    ap.add_argument("--natural", default=None, help="results/analysis_natural_pr/<run> (exploratory extension)")
+    args = ap.parse_args()
+    fin = (ROOT / args.final).resolve()
     d: dict = {"phase3": json.loads((BUILD / "report_data.json").read_text())}
 
     # final comparison
@@ -159,6 +201,10 @@ def main() -> None:
     topo = json.loads((ROOT / "configs/d1/topologies.json").read_text())
     d["data"] = {"d1_calibration": [(x["name"], x["nodes"]) for x in topo["calibration"]],
                  "d1_test": [(x["name"], x["nodes"]) for x in topo["test"]]}
+    if args.natural:
+        nat = (ROOT / args.natural).resolve()
+        d["natural"] = natural_block(nat)
+        shutil.copy(nat / "fig_natural_pr.png", FIGS / "fig_natural_pr.png")
     (BUILD / "final_data.json").write_text(json.dumps(clean(d), indent=1, default=str))
     print("wrote", BUILD / "final_data.json")
 

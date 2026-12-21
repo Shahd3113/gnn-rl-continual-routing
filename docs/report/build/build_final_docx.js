@@ -90,6 +90,15 @@ function prSentence() {
     `${num(Math.abs(best[1].mean_diff))} ${dir} (paired 95% CI ${ci(best[1].ci95[0], best[1].ci95[1])}). ` +
     `By the pre-specified rule (margin −0.02, Holm over two contrasts), the claim that replay matches periodic retraining at lower compute is ${decWord}.`;
 }
+// exploratory extension: PR on the natural sequences (optional block of final_data.json)
+const N = F.natural;
+const NSEQ = N ? Object.keys(N.acc_final) : [];
+const seqLabel = (k) => { const [q, f] = k.split("/"); return `${q} · ${FAMILY[f] || f}`; };
+const nU = N && N.replay_minus_pr.uniform, nD = N && N.replay_minus_pr.dfr;
+const agree = (r) => Object.values(r.sign_agrees_with_controlled).filter(Boolean).length;
+const natSentence = N ? `In an exploratory extension, periodic retraining was also run on the three natural sequences (${N.n_units} paired runs, protocol fixed before the run): ` +
+  `pooled uniform − PR ${signed(nU.pooled_mean_diff)} ${ci(nU.pooled_ci95[0], nU.pooled_ci95[1])} and DFR − PR ${signed(nD.pooled_mean_diff)} ${ci(nD.pooled_ci95[0], nD.pooled_ci95[1])}; ` +
+  `by the wording fixed in advance, "${N.wording.uniform}"` : "";
 const d1Sentence = `H1 (validity) is not refuted: mean missed-benefit rate ${num(PR1.H1.mean_miss_rate)} (bootstrap 5th–95th percentile ` +
   `${num(PR1.H1.lower95)}–${num(PR1.H1.upper95)}) against ε = 0.20, with ${over.length} of ${perT.length} test topologies above ε.`;
 
@@ -117,7 +126,7 @@ kids.push(P(`We study continual graph reinforcement learning for packet routing 
   `On the 12 controlled sequences (3 seeds), adaptation raises the final mean normalised performance from ${num(FM.frozen.acc_final)} (frozen) ` +
   `to ${num(Math.min(FM.ft.acc_final, FM.uniform.acc_final, FM.dfr.acc_final))}–${num(Math.max(FM.ft.acc_final, FM.uniform.acc_final, FM.dfr.acc_final))} with fine-tuning or replay. Forgetting under fine-tuning is small ` +
   `(${num(G.ft_forgetting_mean)} over all 225 Phase 3 runs) and replay does not reduce it significantly after Holm correction. ` +
-  `${prSentence()} ` +
+  `${prSentence()} ` + (N ? `${natSentence} ` : "") +
   `In a pre-registered test on 8 unseen Topology Zoo networks, a zero-shot keep-or-adapt rule with a topology-level threshold skipped adaptation on ` +
   `${Math.round(100 * covT)}% of events. ${d1Sentence} The predicted advantage over an event-level threshold was not supported ` +
   `(p = ${num(PR1.H4prime.p, 3)}, the smallest value attainable with these data), and learned predictors did not beat the zero-shot check.`));
@@ -189,11 +198,12 @@ kids.push(P("An adaptation event is a policy with some training history meeting 
 
 // ---------------------------------------------------------------- 5 setup
 kids.push(H1("5. Experimental setup"));
-kids.push(bullet([B("Sequences and seeds. "), `Phase 3: 6 sequences × their families × 3 methods × 5 seeds = ${S.n_runs} runs. Periodic retraining was added afterwards on the 12 controlled sequence–family pairs × seeds 0–2 (36 runs), paired with the existing runs: same regimes, test seeds and stage-0 checkpoint (common random numbers).`]));
+kids.push(bullet([B("Sequences and seeds. "), `Phase 3: 6 sequences × their families × 3 methods × 5 seeds = ${S.n_runs} runs. Periodic retraining was added afterwards on the 12 controlled sequence–family pairs × seeds 0–2 (36 runs), paired with the existing runs: same regimes, test seeds and stage-0 checkpoint (common random numbers).` +
+  (N ? ` As an exploratory extension, it was run on the 3 natural sequence–family pairs × seeds 0–2 (${N.n_units} runs), reusing the Phase 3 sequences and stage-0 checkpoints (verified by SHA-256).` : "")]));
 kids.push(bullet([B("Metrics. "), "Final ACC = mean of A[·, K]. Average over time = mean over stages j of the mean of A[0..j, j]. Forgetting F_i = max over i ≤ j < K of A[i, j] − A[i, K], averaged. Zero-shot after a change = A[j, j−1]. Adaptation speed = environment steps until the validation score first reaches 90% of its best in the stage. Compute = training environment steps and single-core wall time per sequence. Memory = stored scenarios."]));
 kids.push(bullet([B("Statistics. "), "Percentile bootstrap 95% CIs; paired bootstrap and Wilcoxon tests; Holm correction within each family of tests. Unit: a (sequence, family, seed) run; a topology in D1."]));
 kids.push(bullet([B("Pre-registration. "), "The Phase 3 hypotheses, the D1 protocol (docs/proposal_v4_addendum_D1.md, thresholds frozen with SHA-256 before the test) and the periodic-retraining decision rule (logged before its first run) were fixed in advance. Test seeds and test topologies were never used for training or tuning."]));
-kids.push(bullet([B("Hardware. "), "CPU only, 4 cores (development container for Phase 3 and periodic retraining; Kaggle CPU for D1, 10.5 h and 8.1 h)."]));
+kids.push(bullet([B("Hardware. "), "CPU only, 4 cores (development container for Phase 3 and periodic retraining; Kaggle CPU for D1, 10.5 h and 8.1 h" + (N ? ", and for the natural-sequence retraining runs, 3.5 h" : "") + ")."]));
 
 // ---------------------------------------------------------------- 6 results
 kids.push(H1("6. Results and analysis"));
@@ -214,17 +224,36 @@ kids.push(P([B("Periodic retraining (pre-specified test). "), prSentence(),
   ` Contrasts: uniform − PR ${signed(cU.mean_diff)} ${ci(cU.ci95[0], cU.ci95[1])} (Holm non-inferiority p = ${pval(cU.p_holm)}, ${cU.decision}); DFR − PR ${signed(cD.mean_diff)} ${ci(cD.ci95[0], cD.ci95[1])} (p = ${pval(cD.p_holm)}, ${cD.decision}).`]));
 kids.push(P([B("Replay vs fine-tuning (all 225 Phase 3 runs). "), `On forgetting, uniform − FT ${signed(pUF.diff)} ${ci(pUF.lo, pUF.hi)} (${sigWord(pUF)}) and DFR − FT ${signed(pDF.diff)} ${ci(pDF.lo, pDF.hi)} (${sigWord(pDF)}); on final ACC, uniform − FT ${signed(aUF.diff)} ${ci(aUF.lo, aUF.hi)} (${sigWord(aUF)}) and DFR − FT ${signed(aDF.diff)} ${ci(aDF.lo, aDF.hi)} (${sigWord(aDF)}). ` +
   `Adaptation speed: fine-tuning ${Math.round(C.e4overall("ft").adapt_steps_mean || 0).toLocaleString("en-US")}, uniform ${Math.round(C.e4overall("uniform").adapt_steps_mean || 0).toLocaleString("en-US")}, DFR ${Math.round(C.e4overall("dfr").adapt_steps_mean || 0).toLocaleString("en-US")} steps to 90% of the stage's best validation score.`]));
-kids.push(H2("6.3 Which changes cause forgetting"));
+if (N) {
+  kids.push(H2("6.3 Exploratory: periodic retraining on the natural sequences"));
+  kids.push(P(`To see whether the controlled comparison carries over to natural change, periodic retraining was run on Q-NAT-D (Abilene, GÉANT) and Q-NAT-T (AS-733), seeds 0–2, ` +
+    `paired with the existing Phase 3 runs. The protocol and its readouts were fixed before the run (docs/research/EXTENSION_NATURAL_PR_PROTOCOL.md); there is no hypothesis test, and the pre-specified controlled decision above is unchanged. ` +
+    `The stage-0 column matched Phase 3 in ${N.pairing.units_identical} of ${N.pairing.n_units} runs (largest difference ${num(N.pairing.stage0_max_abs_diff)}).`));
+  const NM = ["frozen", "ft", "uniform", "dfr", "pr"];
+  kids.push(table(["Sequence", ...NM.map((m) => LAB[m].replace(" (frozen)", "").replace(" (no memory)", ""))],
+    [...NSEQ.map((k) => [seqLabel(k), ...NM.map((m) => num(N.acc_final[k][m]))]),
+      [`Pooled (${N.n_units} runs)`, ...NM.map((m) => num(N.pooled[m].acc_final))]],
+    [2426, 1300, 1300, 1300, 1300, 1400], { leftCols: [] }));
+  kids.push(caption("Table 4. Final ACC on the natural sequences (mean over seeds 0–2). Exploratory and descriptive; per-sequence differences with 3 seeds are not tested."));
+  kids.push(image("fig_natural_pr.png", 6.0));
+  kids.push(caption("Figure 4. Final ACC per natural sequence; dots are seeds, bars are means. Note the different y-axis ranges: Abilene is at ceiling (all methods within 0.002)."));
+  kids.push(P([B("Pre-specified readouts. "), `Pooled over the ${N.n_units} runs, uniform − PR ${signed(nU.pooled_mean_diff)} ${ci(nU.pooled_ci95[0], nU.pooled_ci95[1])} and DFR − PR ${signed(nD.pooled_mean_diff)} ${ci(nD.pooled_ci95[0], nD.pooled_ci95[1])} ` +
+    `(bootstrap, descriptive; the 9 runs are 3 seeds on each of 3 sequences). Both intervals lie inside ±0.02, so the wording fixed in advance applies: "${N.wording.uniform}" ` +
+    `The sign seen on the controlled sequences (replay below PR) recurs on ${agree(nU)} of ${NSEQ.length} natural sequences for uniform replay and ${agree(nD)} of ${NSEQ.length} for DFR, so the small advantage of periodic retraining on the controlled sequences is not reproduced. ` +
+    `On GÉANT, no adaptation − PR is ${signed(N.geant_frozen_minus_pr.mean)} (positive for ${N.geant_frozen_minus_pr.n_positive} of 3 seeds): retraining from scratch also scores below keeping the stage-0 policy there, as fine-tuning and replay did in Phase 3. ` +
+    `Retraining used ${N.compute_ratio.toFixed(2)}× the training steps and ${Math.round(N.memory_ratio)}× the stored scenarios of replay.`]));
+}
+kids.push(H2("6.4 Which changes cause forgetting"));
 kids.push(image("fig_e2_forgetting_by_type.png", 5.0));
-kids.push(caption("Figure 4. Mean forgetting under fine-tuning per controlled sequence and topology; dots are seeds."));
+kids.push(caption("Figure 5. Mean forgetting under fine-tuning per controlled sequence and topology; dots are seeds."));
 kids.push(P(`Fine-tuning forgets ${num(G.ft_forgetting_mean)} P_norm on average ${ci(G.ft_forgetting_ci[0], G.ft_forgetting_ci[1])}. ` + C.h2Sentence() +
   " Forgetting is measurable but small: the policies absorb much of each shift, so retention is cheap at this scale."));
-kids.push(H2("6.4 Can we tell before adapting? (Phase 4 and D1)"));
+kids.push(H2("6.5 Can we tell before adapting? (Phase 4 and D1)"));
 kids.push(P(`A learned early-warning model (FEW) over pre-update features (gradients, representations, probes) was tested leave-one-topology-out against cheap baselines. ` +
   `For the gain from adapting, FEW reached Spearman ${num(P4.y_G.few_spearman)} ${ci(P4.y_G.few_ci[0], P4.y_G.few_ci[1])} vs ${num(P4.y_G.best_baseline_spearman)} for the zero-shot baseline; ` +
   `for forgetting, ${num(P4.y_F.few_spearman)} vs ${num(P4.y_F.best_baseline_spearman)} for the magnitude-only baseline. The pre-registered bar was not met (Gate B failed), which motivated the D1 study of the simple zero-shot score.`));
 kids.push(image("fig_d1_per_topology.png", 5.6));
-kids.push(caption("Figure 5. D1 test: missed-benefit rate per unseen topology at ε = 0.20. Where only a blue dot is visible, both thresholds give the same rate."));
+kids.push(caption("Figure 6. D1 test: missed-benefit rate per unseen topology at ε = 0.20. Where only a blue dot is visible, both thresholds give the same rate."));
 kids.push(table(["Hypothesis (ε = 0.20 primary)", "Result", "Outcome"], [
   ["H1 validity: mean missed-benefit ≤ ε", `${num(PR1.H1.mean_miss_rate)} [${num(PR1.H1.lower95)}, ${num(PR1.H1.upper95)}]; ${over.length}/8 topologies > ε; coverage ${num(covT)}`, "Not refuted"],
   ["H4′ topology-level beats event-level", `excess ${num(PR1.H4prime.mean_excess_topology)} vs ${num(PR1.H4prime.mean_excess_event)}; Wilcoxon p = ${num(PR1.H4prime.p)}, Holm ${num(R.holm_primary.H4prime, 2)}`, "Not supported"],
@@ -232,7 +261,7 @@ kids.push(table(["Hypothesis (ε = 0.20 primary)", "Result", "Outcome"], [
   ["H3 lower regret than ridge rule", `regret ${num(F.d1.regret_mean[0].r_d1, 4)} vs ${num(F.d1.regret_mean[0].r_partB, 4)} at λ_c = 0`, "Fails at every λ_c"],
   ["ε = 0.10 (secondary)", `topology τ = ${F.d1.thresholds["topology|s_zero_shot|0.1"]}: coverage ${num(SEC.H2.mean_coverage_zero_shot)}; event level breaks ε on ${SEC.H4prime.n_violations_event}/8`, "Descriptive"],
 ], [2900, 4426, 1700], { leftCols: [1, 2] }));
-kids.push(caption(`Table 4. D1 pre-registered outcomes on 8 unseen topologies (frozen thresholds; ${F.d1.n_calibration_topologies} calibration topologies, ${F.d1.n_calibration_events} calibration events).`));
+kids.push(caption(`Table 5. D1 pre-registered outcomes on 8 unseen topologies (frozen thresholds; ${F.d1.n_calibration_topologies} calibration topologies, ${F.d1.n_calibration_events} calibration events).`));
 kids.push(P(`The rule skips adaptation on about ${Math.round(100 * covT)}% of events at a mean missed-benefit rate near the target, so it is useful on average. ` +
   `It is not a per-topology guarantee: ${over.map((r) => `${r.family} ${num(r.miss_rate, 2)}`).join(", ")} exceed ε. ` +
   `With three non-zero paired differences out of eight, p = 0.125 is the smallest one-sided Wilcoxon p attainable, so H4′ could not be confirmed with this many test topologies, although no topology favoured event-level calibration.`));
@@ -241,10 +270,12 @@ kids.push(P(`The rule skips adaptation on about ${Math.round(100 * covT)}% of ev
 kids.push(H1("7. Discussion and limitations"));
 kids.push(P("Adapting clearly helps (frozen vs adapted), but forgetting after adaptation is small, so memory-based continual learning has little to protect at this scale; the replay methods are statistically indistinguishable from fine-tuning. " +
   "The main trade-off is then between continual updates and periodic retraining, which uses several times the compute and stores all past data. " +
+  (N ? "On the natural sequences (exploratory), retraining's small controlled advantage did not recur: replay and retraining were within the 0.02 margin. " : "") +
   "For deciding when to adapt, the cheapest signal, how badly the current policy does on the new network, was as good as learned predictors; calibrating its threshold per topology controlled the miss rate only on average."));
 kids.push(bullet("Three SNDlib families carry the continual results; generalisation claims beyond them rest only on the 8 D1 test topologies, for the keep rule."));
 kids.push(bullet("40,960 steps per stage do not fully adapt the policy (learned A[j, j] < 1); forgetting is measured on partly learned regimes."));
-kids.push(bullet("Periodic retraining was run with one period (2) and three seeds, on the controlled sequences only."));
+kids.push(bullet(N ? "Periodic retraining was run with one period (2) and three seeds; on the natural sequences only as an exploratory, descriptive check. Its restart from scratch and its extra compute are confounded: no compute-matched replay control was run."
+  : "Periodic retraining was run with one period (2) and three seeds, on the controlled sequences only."));
 kids.push(bullet("Only replay-based continual learning was implemented; regularisation (EWC) and parameter isolation were not, and no temporal GNN was used: time enters only through the sequence of updates."));
 kids.push(bullet("One packet-level simulator, validated against queueing theory and an internal reference, not against ns-3."));
 kids.push(bullet("D1 has 8 test topologies, too few for per-topology risk guarantees or for H4′ to reach significance."));
@@ -252,9 +283,10 @@ kids.push(bullet("D1 has 8 test topologies, too few for per-topology risk guaran
 // ---------------------------------------------------------------- 8 conclusion
 kids.push(H1("8. Conclusion"));
 kids.push(P(`On real networks with controlled shifts, a GNN-PPO routing policy needs to adapt (frozen ${num(FM.frozen.acc_final)} vs fine-tuned ${num(FM.ft.acc_final)}) but forgets little when it does, so replay gives no significant gain over fine-tuning. ` +
-  `Against periodic retraining from scratch, the pre-specified comparison was ${decWord} (${ratio.toFixed(1)}× the compute for retraining). ` +
+  `Against periodic retraining from scratch, the pre-specified comparison was ${decWord} (${ratio.toFixed(1)}× the compute for retraining)` +
+  (N ? `, and on the natural sequences (exploratory) replay and retraining were within the 0.02 margin. ` : ". ") +
   "A zero-shot check is the best available early signal of whether to adapt, and topology-level calibration makes its error rate hold on average but not on every topology. " +
-  "Future work: more seeds and retraining periods, regularisation-based continual learning, temporal encoders, and many more held-out topologies for per-topology guarantees."));
+  "Future work: more seeds and retraining periods, " + (N ? "a compute-matched replay control, " : "") + "regularisation-based continual learning, temporal encoders, and many more held-out topologies for per-topology guarantees."));
 
 // ---------------------------------------------------------------- references
 kids.push(H1("References"));
@@ -297,6 +329,7 @@ kids.push(table(["Item", "Deviation and reason"], [
   ["Forgetting definition", "max over i ≤ j < K: scores before regime i was trained on are not counted."],
   ["Replay", "Seeded scenarios are re-run in the simulator instead of storing transitions (on-policy PPO)."],
   ["Periodic retraining", "Added in the final phase (assignment baseline); period 2, 300,000 steps, seeds 0–2, controlled sequences only; validation every 10 updates."],
+  ...(N ? [["Natural-sequence retraining", "Exploratory extension added after the final comparison; protocol and readouts fixed before the run; amendment A1 (Kaggle: SHA-256 input checks, stage-0 drift tolerance 0.02) logged before the run."]] : []),
   ["Seeds in D1", "Amendment A2 moved label seeds to 6–8 and history seed to 9 (range limits); logged before data."],
 ], [2400, 6626], { leftCols: [1] }));
 kids.push(H1("Appendix B. Reproducibility"));
@@ -304,8 +337,9 @@ kids.push(P("Every run directory holds config.yaml and meta.json (seed, git comm
 ["python scripts/run_continual.py",
   "python scripts/run_continual.py --variant pr --reuse-sequences results/continual/20261214T144744Z_seed0",
   `python scripts/analyze_final.py --pr ${F.final.pr_run}`,
+  ...(N ? [`python scripts/analyze_natural_pr.py --pr ${N.pr_run}`] : []),
   "python scripts/analyze_d1.py test --test results/d1_events/20261220T083721Z_seed9 --frozen results/d1_freeze/20261220T060204Z_seed0",
-  `python docs/report/build/collect_final.py --final ${F.final.run}`, "node docs/report/build/build_final_docx.js"].forEach((c) => kids.push(code(c)));
+  `python docs/report/build/collect_final.py --final ${F.final.run}` + (N ? ` --natural ${N.analysis}` : ""), "node docs/report/build/build_final_docx.js"].forEach((c) => kids.push(code(c)));
 kids.push(P(`Final comparison run: ${F.final.run} (code commit ${String(F.final.git_commit || "n/a").slice(0, 8)}).`, { spacing: { before: 120 } }));
 kids.push(H1("Appendix C. Reuse and AI-assistance statement"));
 kids.push(P("Libraries: PyTorch, PyTorch Geometric, Gymnasium, NetworkX, NumPy, pandas, scikit-learn, LightGBM, SHAP, matplotlib. Data: SNDlib, Topology Zoo, SNAP AS-733 under their terms. " +
