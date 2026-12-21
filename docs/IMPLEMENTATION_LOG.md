@@ -730,3 +730,10 @@ Validation in the development container, without the real run:
   - 5 batch notebooks plus 1 analysis notebook replace the single notebook.
   - 4 new tests (9 in total); the natural-PR tests still pass.
 - **No code-level speed-up of the simulator or PPO,** because none can be shown to leave results unchanged without running it. GPU sessions are not useful: the code runs on the CPU, and those sessions have fewer CPUs.
+- **Package built** from commit `ce29c4ee`: `release/FEW_replay_matched_kaggle.zip`, 822 files, SHA-256 `0fe8c6534077e20779afdb17801d9dd4257080d0a84751fc336ca85620e22660`. The single-notebook package was moved to `release/superseded/`.
+- **Checked in a clean extraction** (no training):
+  - manifest 643/643;
+  - 9 tests passed;
+  - dry runs of all 5 batches OK;
+  - 6 notebooks valid;
+  - batch checkpoint/resume (own batch only) and analysis gathering (5 batches = 36 jobs; stops on an incomplete batch) exercised on a mock `/kaggle` layout.
