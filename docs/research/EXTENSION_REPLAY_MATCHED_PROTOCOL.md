@@ -62,3 +62,16 @@ It also reports ACC over time and forgetting.
 ## 5. Stop rule
 
 Once the first jobs finish, project the total wall time. If the projection exceeds **2.75 h**, stop the run and report; it can be resumed with `--resume <run dir>`.
+
+## Amendment A1 (2026-12-21): execution platform. No design, readout or wording change.
+
+The original text above is kept unchanged.
+
+1. **What happened.** On the researcher's instruction, the run started in the assistant's container at 04:49 UTC was stopped at about 04:53 UTC. No job had finished: 0 of 36. Its folder is kept, marked ABORTED, at `results/aborted_local/20261221T044946Z_seed0_replay_matched`. It is not a result and is not to be resumed or analysed.
+2. **Where it runs instead.** The researcher runs the experiment on Kaggle (CPU) with the package `FEW_replay_matched_kaggle.zip`. The design (§2), readouts and wording (§3) and the integrity checks (§4) are unchanged.
+3. **Two consequences to disclose:**
+   - **(a) Platform difference.** §2 says the runs use the same machine and torch version as Phase 3 and PR. On Kaggle they will not. The matched runs will come from Kaggle's torch build, while uniform-40k and PR come from the container (Phase 4 measured training-history differences of up to 0.05 between these platforms).
+     - C-a (matched − PR) and C-b (matched − uniform-40k) therefore include a platform component that this design cannot separate.
+     - The stage-0 pairing check (§4) still applies. The natural-PR extension on Kaggle reproduced stage-0 scores exactly (difference 0.0).
+     - This caveat must be stated next to any C-a or C-b result.
+   - **(b) Stop rule.** The 2.75 h rule in §5 was a compute-budget rule for the container. On Kaggle the budget is the session limit. If a session ends early, the notebook resumes the run and skips finished jobs; a job that was interrupted mid-way restarts from its beginning. This changes no result.

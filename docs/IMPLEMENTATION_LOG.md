@@ -685,3 +685,22 @@ Validation in the development container, without the real run:
   - The test output was deleted; it is not a result.
 - **`scripts/analyze_phase3.py`:** its default input now also skips `*_replay_matched` runs. No effect on existing inputs.
 - **Dry run:** 36 jobs, every one from the same stage-0 policy as Phase 3.
+
+## 2026-12-21: Container run stopped; Kaggle package for the compute-matched replay control
+
+- **Run stopped.** On the researcher's instruction, the container run started at 04:49 UTC was stopped at about 04:53 UTC. All of its processes are gone. 0 of 36 jobs had finished.
+  - The folder was moved, not deleted, to `results/aborted_local/20261221T044946Z_seed0_replay_matched`, with `ABORTED.md` and the stdout log.
+  - It is not a result. It will not be resumed or analysed.
+- **Researcher's workflow from now on:** the assistant prepares packages; the researcher runs every experiment on Kaggle. No further runs or training here.
+- **Protocol amendment A1 (dated, original text kept).** Execution moves to Kaggle. The platform difference (Kaggle torch vs container) must be stated with the results. The 2.75 h container stop rule is replaced by checkpoint/resume. No design, readout or wording change.
+- **New files:**
+  - `configs/extension/replay_matched_inputs.json`: 643 bundled inputs with SHA-256, written by `scripts/make_replay_matched_manifest.py`;
+  - `scripts/verify_replay_matched_inputs.py`;
+  - `tests/test_replay_matched.py`: 5 tests, no training;
+  - `scripts/make_kaggle_replay_matched_notebook.py`, which generates `notebooks/replay_matched_kaggle.ipynb`:
+    - code runs from `/tmp`;
+    - a checkpoint ZIP is written every 30 min;
+    - resume is automatic;
+  - `scripts/make_kaggle_replay_matched_zip.sh`;
+  - `KAGGLE_REPLAY_MATCHED.md`.
+- **Runtime estimate on Kaggle: about 5–6 h.** Basis: about 2.0 h in the container for this compute, times the Kaggle/container ratio of about 2.6× measured in D1 P4/P5.
