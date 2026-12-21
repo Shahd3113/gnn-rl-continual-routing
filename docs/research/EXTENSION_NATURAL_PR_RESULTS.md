@@ -84,3 +84,20 @@ PR reaches about the same final ACC as replay at roughly 3× the training comput
   - any confirmatory claim;
   - why the methods differ: PR's restart and its 2.9× compute are confounded, and no compute-matched replay control was run.
 - **The pre-registered controlled decision is unchanged:** INCONCLUSIVE.
+
+## Erratum (2026-12-21, final research audit)
+
+The original text above is kept unchanged. No number in this document changes.
+
+1. **Readout "ACC over time", AS-733 sentence.** The sentence "All methods share this stage-4/5 difficulty, which the stage-0 base M of 0.507 already reflected." is **wrong**.
+   - Diagonal A[j,j] at stages 4–5 on AS-733 (recomputed from the per-run A matrices in `results/continual/20261221T003055Z_seed0_pr_natural` and `results/continual/20261214T144744Z_seed0`):
+     - PR: 0.69–0.71;
+     - FT: 0.75–0.78 at stage 4 and 0.84–0.89 at stage 5;
+     - uniform and DFR: 0.75–0.83 at stage 4 and 0.81–0.87 at stage 5.
+   - **The decline is specific to PR.**
+   - Likely cause (interpretation): with period 2, PR's stage-4 retrain from scratch uses a balanced mixture of 5 regimes, which dilutes the newest regime. PR does not train at stage 5, so A[5,5] is a zero-shot score of the stage-4 model.
+   - With K = 5 and period 2, PR's final stage is always a non-retrain stage, in this extension and in the controlled run alike. This follows from the pre-registered design and should be disclosed wherever PR's final ACC is reported.
+2. **Wording.** "1/75 of the memory" means 1/75 of the **stored scenarios** (160 vs 12,000), a design quantity, not measured RAM or disk usage.
+3. **Wall times.** The wall times in `overhead.csv` come from different machines: PR ran on Kaggle; FT, uniform and DFR are Phase 3 container times. Compare compute by training steps (2.92×), not by wall time.
+
+Source: `docs/audit/FINAL_RESEARCH_AUDIT.md` §3.

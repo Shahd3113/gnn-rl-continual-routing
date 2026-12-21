@@ -659,3 +659,18 @@ Validation in the development container, without the real run:
 - **Slides:** `build_final_pptx.js` adds slide 8, and the setup and limitations slides are updated. Both documents add "compute-matched replay control" as future work.
 - **Built outputs:** `docs/report/Project7_final_report.docx` (11 pages) and `Project7_final_slides.pptx` (12 slides). The deck passes the validator; both were rendered and inspected.
 - **Unchanged:** the controlled decision, which stays INCONCLUSIVE.
+
+## 2026-12-21: Final research audit (no experiment run, no result changed)
+
+- **Added `docs/audit/`:**
+  - FINAL_RESEARCH_AUDIT.md
+  - REQUIREMENT_TRACEABILITY_MATRIX.csv
+  - EXPERIMENT_INVENTORY.csv
+  - CONTRIBUTION_AND_NOVELTY_ASSESSMENT.md
+  - 3_HOUR_EXPERIMENT_DECISION.md
+  - PAPER_READINESS_CHECKLIST.md
+- **Erratum appended to `docs/research/EXTENSION_NATURAL_PR_RESULTS.md`.** The AS-733 stage-4/5 decline is PR-specific, not shared by all methods. The original sentence is kept. The erratum also clarifies the stored-scenario wording and the mixed-machine wall times. No number changed.
+- **Audit-computed diagnostics** (scripts outside the repo; nothing written to `results/`):
+  - Cluster bootstrap of the controlled PR contrasts (12 sequence–family clusters): uniform − PR [−0.0284, +0.0008]; DFR − PR [−0.0267, −0.0002].
+  - The pre-registered decision (INCONCLUSIVE) is unaffected.
+- **Recommendation:** one exploratory compute-matched uniform-replay control (variant `replay_matched`, 36 runs, about 2 h). **Not implemented and not run; it awaits approval.**

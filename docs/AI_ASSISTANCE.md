@@ -34,3 +34,7 @@ This file records which parts were produced with its assistance. It is updated e
 
 | Ext. results | `results/continual/20261221T003055Z_seed0_pr_natural`, `results/analysis_natural_pr/20261221T035921Z_seed0`, `docs/research/EXTENSION_NATURAL_PR_RESULTS.md` | Produced on Kaggle by the researcher running the delivered notebook; copied unchanged by the assistant, analysis re-run locally (byte-identical); write-up by the assistant using the protocol's pre-fixed wording | To review |
 Rules followed: no experimental result is generated, estimated or filled in by the assistant; every number in results files must come from code that actually ran, with the run's config, seed and commit logged.
+
+## 2026-12-21: Final research audit
+
+An AI assistant wrote the audit documents in `docs/audit/` and the erratum in `docs/research/EXTENSION_NATURAL_PR_RESULTS.md`. Its diagnostics were computed from committed per-run files. Every claim is labelled as file evidence, audit-computed, interpretation or recommendation. No experiment was run.
