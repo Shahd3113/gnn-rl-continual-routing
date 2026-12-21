@@ -75,3 +75,22 @@ The original text above is kept unchanged.
      - The stage-0 pairing check (§4) still applies. The natural-PR extension on Kaggle reproduced stage-0 scores exactly (difference 0.0).
      - This caveat must be stated next to any C-a or C-b result.
    - **(b) Stop rule.** The 2.75 h rule in §5 was a compute-budget rule for the container. On Kaggle the budget is the session limit. If a session ends early, the notebook resumes the run and skips finished jobs; a job that was interrupted mid-way restarts from its beginning. This changes no result.
+
+## Amendment A2 (2026-12-21): batched execution across Kaggle sessions. No design, readout or wording change.
+
+The original text and A1 are kept unchanged.
+
+1. **Why.**
+   - The researcher has about 2 h of Kaggle runtime available.
+   - Measured Kaggle speed for this workload is 3.84–3.96× slower than the container. This is the PR wall time on the same families at the same step count; rollout speed is 4.3–4.5× slower.
+   - So all 36 jobs in one session would take about 6.2–8.0 h. A1's figure of 5–6 h, based on the D1 ratio of 2.6×, was too low.
+2. **What changes: only where and in which order jobs run.**
+   - The 36 jobs (unchanged: 12 sequences × seeds 0–2, `stage_steps` 118,784, everything else as in §2) are split into 5 fixed batches in `configs/extension/replay_matched_batches.json` (7–8 jobs each). The split comes from per-job cost estimates (`scripts/make_replay_matched_batches.py`) and was fixed before any run.
+   - Each batch runs in its own Kaggle session; sessions may run at the same time.
+   - `scripts/run_continual.py --batch-file/--batch` selects a batch's jobs and nothing else.
+   - Every job seeds itself (`runner.run_sequence`: `set_seeds(run_seed)`, then `run_seed * 100 + j` per stage), so no job's result depends on the batch, the order or the worker.
+3. **Analysis.** `scripts/analyze_replay_matched.py` pools the 5 batch folders (`--matched` takes several folders; a unit found twice stops the analysis). The readouts, bootstrap settings, integrity checks (§4) and fixed wording (§3) are unchanged.
+4. **Additional disclosure.** Different sessions may run on different Kaggle CPU models. Each batch records its CPU model in `versions.json`; report them with A1's platform caveat.
+5. **Not changed for speed.** No change to the number of runs, seeds, step budgets, evaluation cadence or analysis criteria.
+   - The workload is about 56% environment rollout, 33% PPO update and 11% evaluation and loading (container logs of uniform-40k). No code-level speed-up of the simulator or PPO was made, because none can be shown to leave results unchanged without running it.
+   - GPU sessions are not used: the code runs on the CPU, and GPU sessions offer fewer CPUs.

@@ -12,8 +12,10 @@ resampled whole); 2,000 resamples, seed 0. Also: pr - uniform (reference, same a
 per-cluster means.
 
 Usage:
-    python scripts/analyze_replay_matched.py --matched results/continual/<run>_replay_matched \
+    python scripts/analyze_replay_matched.py --matched results/continual/<run>_replay_matched [<run2> ...] \
         [--pr results/continual/20261220T185718Z_seed0_pr] [--phase3 results/continual/20261214T144744Z_seed0]
+Several --matched folders (one per batch session, amendment A2) are pooled; a unit found in two folders stops
+the analysis. Nothing else depends on how the 36 runs were split.
 """
 from __future__ import annotations
 
@@ -72,6 +74,19 @@ def collect(root: Path, method: str, label: str) -> tuple[list[dict], dict]:
     return rows, stage0
 
 
+def collect_matched(dirs: list[Path]) -> tuple[list[dict], dict]:
+    """Pool the matched runs of one or more run folders (one per batch session); a unit in two folders stops."""
+    rows_m, s0_m = [], {}
+    for d in dirs:
+        r, s0 = collect(Path(d), "uniform", "matched")
+        dup = set(s0) & set(s0_m)
+        if dup:
+            raise SystemExit(f"unit(s) found in more than one --matched folder: {sorted(dup)[:5]}")
+        rows_m += r
+        s0_m.update(s0)
+    return rows_m, s0_m
+
+
 def unit_ci(d: np.ndarray) -> tuple[float, float]:
     rng = np.random.default_rng(0)
     bm = d[rng.integers(0, d.size, size=(N_BOOT, d.size))].mean(axis=1)
@@ -110,13 +125,13 @@ def wording(c: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--matched", required=True)
+    ap.add_argument("--matched", required=True, nargs="+")
     ap.add_argument("--pr", default=PR)
     ap.add_argument("--phase3", default=PHASE3)
     args = ap.parse_args()
-    p3, prd, md = ROOT / args.phase3, ROOT / args.pr, ROOT / args.matched
+    p3, prd = ROOT / args.phase3, ROOT / args.pr
 
-    rows_m, s0_m = collect(md, "uniform", "matched")
+    rows_m, s0_m = collect_matched([ROOT / m for m in args.matched])
     rows_u, s0_u = collect(p3, "uniform", "uniform")
     rows_f, _ = collect(p3, "ft", "ft")
     rows_d, _ = collect(p3, "dfr", "dfr")

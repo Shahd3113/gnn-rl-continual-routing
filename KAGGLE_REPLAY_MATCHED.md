@@ -1,113 +1,113 @@
-# Running the compute-matched replay extension on Kaggle
+# Running the compute-matched replay extension on Kaggle: 5 batches, about 2 h each
 
 - **Package:** `FEW_replay_matched_kaggle.zip`. Its SHA-256 is in `SHA256SUMS_replay_matched`.
-- **Notebook:** `notebooks/replay_matched_kaggle.ipynb`. It is inside the ZIP and is also delivered separately.
-- **Protocol:** `docs/research/EXTENSION_REPLAY_MATCHED_PROTOCOL.md`, including amendment A1 on the execution platform. It is EXPLORATORY; the pre-registered periodic-retraining decision stays **INCONCLUSIVE**.
+- **Notebooks:** `replay_matched_batch1.ipynb` to `replay_matched_batch5.ipynb` and `replay_matched_analyze.ipynb`. They are inside the ZIP under `notebooks/` and are also delivered separately.
+- **Protocol:** `docs/research/EXTENSION_REPLAY_MATCHED_PROTOCOL.md`, with amendments A1 (execution platform) and A2 (batched execution).
+- **Status:** exploratory. The pre-registered periodic-retraining decision stays **INCONCLUSIVE**.
 
 ## Status
 
-| Done (preparation, in the assistant's container) | Still to do (by you, on Kaggle) |
+| Done (preparation; no training or simulation was run) | Still to do (by you, on Kaggle) |
 |---|---|
-| Protocol, config variant `replay_matched`, analysis script, all committed before any run | The 36 training runs |
-| All inputs bundled and listed with SHA-256 in `configs/extension/replay_matched_inputs.json` (643 files, 4.2 MB) | The analysis of those runs |
-| Static checks and lightweight tests (no training, no simulation): see §7 | Reading and reporting the results |
+| Protocol, config, analysis script; inputs bundled with SHA-256 (643 files) | Run the 5 batch notebooks (36 training runs in total) |
+| Fixed batch split (`configs/extension/replay_matched_batches.json`) | Run the analysis notebook |
+| Static checks and 9 no-training tests (§7) | Read and report the results |
 
-**The experiment has NOT been run.** An attempt in the container was stopped after about 4 minutes with 0 of 36 jobs finished. It is kept, marked ABORTED, in `results/aborted_local/` (not in this package).
+**The experiment has NOT been run.**
 
-## 1. What it runs
+## 1. Why batches, and the realistic runtime
 
-| Item | Setting |
-|---|---|
-| Method | `uniform` replay, all Phase 3 settings unchanged, except 118,784 training steps per stage (58 PPO updates) |
-| Training steps per run | 593,920, vs periodic retraining's 598,016 (−0.7%) |
-| Sequences | 12 controlled: Q-S1, Q-S2, Q-S3, Q-MIX × abilene, geant, germany50 |
-| Seeds | 0, 1, 2 → **36 runs** |
-| Pairing | Each run reuses the Phase 3 sequences and the Phase 2 stage-0 policy, so it is paired with the Phase 3 and periodic-retraining runs |
-| Analysis | Matched − PR (main readout) and matched − uniform-40k, each with unit and cluster bootstrap 95% CIs. The wording is fixed in the protocol. |
+Profile of the existing logs, with no new runs:
 
-## 2. Requirements
+| Quantity | Value | Source |
+|---|---|---|
+| Time split per job | rollout 56%, PPO update 33%, evaluation and loading 11% | Container logs of the 36 uniform-40k runs |
+| Kaggle vs container speed | **3.84–3.96× slower** (rollout 4.3–4.5×) | PR runs with the same families and the same 598,016 steps: Kaggle natural PR vs container controlled PR |
+| One session, all 36 jobs | **about 6.2–8.0 h** | 7.06 CPU-h in the container × 3.5–4.4, spread over 4 workers |
+| One batch of 7–8 jobs | **about 1.3–1.8 h of training + about 10 min of setup** | Same estimate, per batch, with greedy scheduling over 4 workers |
+
+**Correction:** my earlier estimate of 5–6 h used D1's 2.6× ratio, which does not hold for this workload.
+
+The jobs are CPU-bound: each runs single-threaded, and the 4 workers fill Kaggle's 4 CPUs. The only change that keeps every result identical is to run more sessions at once. Splitting cannot change results, because each job seeds itself.
+
+| Kaggle option | Estimate | Verdict |
+|---|---|---|
+| **CPU sessions, 5 batches in parallel** | **about 1.5–2.0 h wall** for everything, then 5–10 min of analysis | **Recommended** |
+| CPU sessions, fewer at once (if Kaggle limits concurrent sessions) | Each sitting is still about 1.5–2.0 h. Total wall ≈ ceil(5 / sessions at once) × 2 h; batches can run on different days. | Fine; nothing is lost |
+| GPU session | No speed-up: the code runs on the CPU, so the GPU sits idle. A P100 session has only 2 CPUs (reported), so one batch would take about 3–3.5 h and spend GPU quota (30 h a week). | **Do not use** |
+
+**I could not verify how many sessions Kaggle lets you run at once** (no official figure found). Kaggle shows your running sessions, so start the 5 batches and watch whether any is queued.
+
+## 2. Requirements per session
 
 | Resource | Requirement |
 |---|---|
-| Accelerator | **None (CPU only).** A GPU is not used and not needed. Kaggle's CPU notebook has 4 CPUs; the run uses 4 worker processes. |
-| Internet | **On**, only for `pip install torch_geometric` (torch is preinstalled on Kaggle) |
-| Runtime | **About 5–6 h (estimate, not measured on Kaggle).** The same 36 runs at this compute took about 2.0 h in the container (the PR run of equal step count took 2.04 h). Earlier Kaggle CPU runs in this project were about 2.6× slower than the container (D1 P4: 4.0 h → 10.5 h; P5: 3.1 h → 8.1 h). Kaggle's session limit is 12 h. |
-| Storage | Input 1 small dataset, a few MB. Work space under `/tmp`: a few hundred MB at most. Output in `/kaggle/working`: about 10–20 MB (checkpoint ZIP, results ZIP, logs, a few small view files). |
+| Accelerator | **None (CPU)**, 4 CPUs |
+| Internet | **On** (`pip install torch_geometric`) |
+| Storage | Input: a few MB. Work: up to a few hundred MB in `/tmp`. Output: about 3–5 MB per batch, about 10–20 MB for the analysis. |
 
 ## 3. Steps
 
-1. **Upload the package.** On kaggle.com: Datasets → New Dataset → upload `FEW_replay_matched_kaggle.zip`, under any name. Kaggle may unpack it; the notebook handles both a ZIP and a folder.
-2. **Create the notebook.** Code → New Notebook → File → Import Notebook → `replay_matched_kaggle.ipynb`.
-3. **Attach the dataset.** Right panel → Add Input → your dataset from step 1. No other input is needed.
-4. **Settings.** Accelerator **None**; Internet **On**.
-5. **Run.** Save Version → **Save & Run All (Commit)**. The run continues if you close the browser.
-6. **Watch progress (optional).** Open the running version's log. Every minute the notebook prints the last lines of `run.log`, and every 30 min a line `checkpoint: N of 36 jobs finished`.
-7. **Download.** When the version finishes, open its Output tab and download `replay_matched_results.zip` and `replay_matched_results.sha256`. Send me the ZIP, or upload it here, for integration.
+1. **Upload the package.** Datasets → New Dataset → upload `FEW_replay_matched_kaggle.zip`. Kaggle may unpack it; the notebooks handle both forms.
+2. **Create 5 notebooks**, one per batch:
+   - File → Import Notebook → `replay_matched_batch1.ipynb`, and likewise for 2–5.
+   - In each: Add Input → the dataset; Accelerator **None**; Internet **On**.
+   - Do not edit `BATCH`; it is preset in each notebook.
+3. **Start all 5:** Save Version → **Save & Run All (Commit)**. You can close the browser; each one prints a line per minute and saves a checkpoint every 30 min.
+4. **When all 5 have finished**, create a 6th notebook from `replay_matched_analyze.ipynb`:
+   - Add Input → the dataset, plus **Notebook Output** of each of the 5 batch notebooks.
+   - Save & Run All. It takes a few minutes.
+5. **Download** `replay_matched_results.zip` and `replay_matched_results.sha256` from the analysis notebook's Output, and send them to me.
 
-You do not need to set any paths. The notebook finds the project in `/kaggle/input`, copies it to `/tmp/few-continual-graph-rl`, and writes only to `/kaggle/working`.
+No paths need to be set. The code is copied to `/tmp`, and only result files are written to `/kaggle/working`.
 
-## 4. Resume if a session stops early
+## 4. Resume
 
-- The notebook saves the whole run folder as **one** file, `/kaggle/working/replay_matched_checkpoint.zip`, every 30 min and when the run ends.
-- Only one file is saved because earlier Kaggle sessions appeared to lose files past a cap on the number of saved output files.
-
-How to resume:
-
-1. **If the stopped version produced output** (it ended with an error, or you stopped it): Add Input → Notebook Output → that version. Then Save & Run All again.
-2. **If Kaggle stopped it at the 12 h limit:**
-   - That version cannot be attached as Notebook Output. Kaggle attaches only versions that ended normally.
-   - Download `replay_matched_checkpoint.zip` from its Output tab.
-   - Upload it as a new dataset and attach it. Then Save & Run All again.
-3. With `RESUME = 'auto'` (the default), the notebook picks the input checkpoint with the most finished jobs and continues it with `--resume`:
-   - finished jobs are skipped;
-   - a job that was interrupted mid-way restarts from its beginning;
-   - results do not depend on the restart.
-4. To force a fresh start, set `RESUME = None` in the settings cell.
+- Each batch saves `replay_matched_batch<k>_checkpoint.zip` every 30 min. At the end it writes `replay_matched_batch<k>_results.zip` and removes the checkpoint.
+- If a batch session stops early:
+  - Rerun that batch's notebook with its earlier output attached (Add Input → Notebook Output).
+  - If Kaggle stopped it at its time limit, that version cannot be attached. Download the checkpoint ZIP, upload it as a dataset, and attach that instead.
+- With `RESUME = 'auto'`, the notebook continues the **same batch** from the most advanced input copy:
+  - finished jobs are skipped;
+  - a job that was cut off restarts from its beginning;
+  - results are the same either way.
+- The analysis notebook stops with a clear message if any batch is missing or incomplete.
 
 ## 5. Expected outputs
 
-**`replay_matched_results.zip`** contains:
-
-| Path | Content |
-|---|---|
-| `few-continual-graph-rl/results/continual/<timestamp>_seed0_replay_matched/` | `config.yaml`, `meta.json`, `summary.csv`, `summary_by_method.csv`, `sequence_magnitudes.csv`, `sequences/`, and `runs/<sequence>/<family>/uniform/seed<k>/` (36 folders with `A.csv`, `summary.json`, `curves.csv`, `train_log.csv`, `replay_counts.csv`, `model.pt`) |
-| `few-continual-graph-rl/results/analysis_replay_matched/<timestamp>_seed0/` | `per_run.csv`, `methods.csv`, `by_sequence.csv`, `contrasts.csv`, `by_cluster.csv`, `summary.json`, `fig_replay_matched.png` |
-| `replay_matched_logs/` | `install.log`, `checks.log`, `run.log`, `analysis.log`, `versions.json`, `validation.json` |
-
-Also in `/kaggle/working`: `replay_matched_checkpoint.zip`, `replay_matched_results.sha256`, and `replay_matched_view/`, which holds copies of the summary, tables and figure for quick viewing.
-
-## 6. Validation checks the notebook performs
-
-| When | Check | On failure |
+| Notebook | File to keep | Contents |
 |---|---|---|
-| Before training | All 643 bundled inputs present with the manifest's SHA-256 | Stops (exit 2 if a file is missing, 3 if a hash differs) |
-| Before training | `tests/test_replay_matched.py` (5 tests, no training) | Stops |
-| Before training | `run_continual.py --dry-run`: 36 jobs, each from the same stage-0 policy as Phase 3, none trained from scratch | Stops |
-| After the run | All 36 jobs finished | Stops and asks you to resume |
-| After the analysis | **PASS/FAIL** lines in cell 6, also in `validation.json`: 36 runs; `stage_steps` = 118,784 in every run; stage-0 column identical to Phase 3 (pairing); the reference contrast uniform − PR reproduces `analysis_final` exactly | Reported, not stopped. A FAIL must be reported with the result. |
+| batch k | `replay_matched_batch<k>_results.zip` | `few-continual-graph-rl/results/continual/<timestamp>_seed0_replay_matched/` (the batch's 7–8 runs: `A.csv`, `summary.json`, `curves.csv`, `train_log.csv`, `replay_counts.csv`, `model.pt`; plus `config.yaml` with the batch name) and `replay_matched_batch<k>_logs/` (including `versions.json` with the CPU model) |
+| analyze | `replay_matched_results.zip` | All 5 batch run folders, `results/analysis_replay_matched/<timestamp>_seed0/` (`per_run.csv`, `methods.csv`, `by_sequence.csv`, `contrasts.csv`, `by_cluster.csv`, `summary.json`, `fig_replay_matched.png`), and the analysis logs including `validation.json` |
 
-**Expected reference values:**
-- uniform − PR = −0.0127, CI [−0.0272, −0.0011];
-- pre-registered decision unchanged: INCONCLUSIVE.
+## 6. Validation the notebooks perform
+
+| Where | Check | On failure |
+|---|---|---|
+| Each batch, before training | All 643 bundled inputs present with their SHA-256; `tests/test_replay_matched.py` passes; dry run of the batch: each job starts from the Phase 3 stage-0 policy | Stops |
+| Each batch, at the end | All of the batch's jobs finished | Stops and asks you to resume |
+| Analysis, before analysing | All 5 batches present, each complete, each once | Stops and lists what is missing |
+| Analysis, after analysing | **PASS/FAIL**: 36 runs; `stage_steps` = 118,784 everywhere; stage-0 column identical to Phase 3; reference uniform − PR equals `analysis_final` (−0.0127, CI [−0.0272, −0.0011]) | Reported; a FAIL must be reported with the result |
 
 ## 7. What was verified before delivery
 
-All checks ran in a clean extraction of the ZIP. **No training or simulation was run.**
-- The ZIP's SHA-256 matches `SHA256SUMS_replay_matched`.
-- Manifest check: 643 of 643 files present with the manifest's SHA-256.
-- `pytest tests/test_replay_matched.py`: 5 passed. The tests check:
+No training or simulation was run. The checks below ran in a clean extraction of the ZIP:
+- `tests/test_replay_matched.py`, 9 tests, all passed. They check:
   - the config against the protocol;
   - the bundled inputs;
-  - that all 36 jobs' sequences, references, M pairs and 9 stage-0 policies load;
+  - that all 36 jobs' inputs load;
   - the analysis wording rules;
-  - that the reference contrast reproduces `analysis_final` exactly.
-- Dry run: 36 jobs, all from the same stage-0 policies as Phase 3.
-- The notebook is valid nbformat 4 and all its code parses.
-- The notebook's find-project, checkpoint and resume code was exercised on a mock `/kaggle` layout with fake job files.
-- The package contains no `data/` folder and no absolute paths from the container are needed: the runs load their regimes from the bundled sequence files.
+  - that the reference contrast reproduces `analysis_final`;
+  - that the batches cover the 36 jobs exactly once;
+  - that the batch dry run plans only that batch's jobs;
+  - that pooling 2 folders gives the same rows as 1 folder.
+- The natural-PR tests (13) still pass after the `run_continual.py` change.
+- Dry runs of all 5 batches.
+- All 6 notebooks are valid nbformat 4, and their code parses.
+- The batch resume and analysis gathering logic was exercised on a mock `/kaggle` layout with fake job files.
 
-## 8. Caveat to report with the results (protocol amendment A1)
+## 8. Caveat to report with the results (protocol amendments A1 and A2)
 
-The matched runs will use Kaggle's torch build. Uniform-40k and periodic retraining were trained in the container. Phase 4 measured training-history differences of up to 0.05 between these platforms.
-
-Both contrasts therefore include a platform component that this design cannot separate. State this next to any matched-replay result.
+- The matched runs come from Kaggle's torch build. Uniform-40k and periodic retraining were trained in the container (up to 0.05 training-history differences were measured between these platforms in Phase 4).
+- Batches may also run on different Kaggle CPU models; each batch records its model.
+- The contrasts therefore include a platform component that this design cannot separate.

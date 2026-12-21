@@ -224,6 +224,22 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
+def load_batch(batch_file: str | None, batch: str | None) -> list[tuple[str, str, int]] | None:
+    """Jobs (sequence, family, seed) of one named batch, in the file's order, or None (= all jobs).
+
+    Batches only choose WHICH jobs a session runs and in which order. Every job seeds itself
+    (runner.run_sequence: set_seeds(run_seed), then run_seed * 100 + j per stage), so its result does not depend
+    on the batch, the order or the worker that runs it."""
+    if not batch_file and not batch:
+        return None
+    if not (batch_file and batch):
+        raise SystemExit("--batch-file and --batch go together")
+    b = json.loads(Path(batch_file).read_text())["batches"]
+    if str(batch) not in b:
+        raise SystemExit(f"batch {batch!r} not in {batch_file} (has {sorted(b)})")
+    return [(str(q), str(f), int(k)) for q, f, k in b[str(batch)]]
+
+
 def dry_run(args) -> None:
     """Plan check without side effects: which sequences are reused, which stage-0 policy each job starts from,
     and whether anything would be trained from scratch. Reads files only; trains and writes nothing."""
@@ -250,6 +266,12 @@ def dry_run(args) -> None:
     # the reference run's own record of which stage-0 policy each (sequence, family, seed) used
     ref = src / "summary.csv"
     ref_df = pd.read_csv(ref) if ref.exists() else None
+    only = load_batch(args.batch_file, args.batch)
+    if only is not None:
+        unknown = [j for j in only if (j[0], j[1]) not in seq_dirs or j[2] not in [int(x) for x in cfg["seeds"]]]
+        if unknown:
+            problems.append(f"batch {args.batch}: jobs not in the variant: {unknown}")
+        print(f"batch {args.batch} of {args.batch_file}: {len(only)} jobs")
     print(f"variant {args.variant}: methods {cfg['methods']}, seeds {cfg['seeds']}, "
           f"stage_steps {cfg['continual']['stage_steps']}, pr_steps {cfg['continual'].get('pr_steps')}")
     print(f"{'sequence':8s} {'family':10s} seed  stage-0 source         same as reference run   model")
@@ -257,6 +279,8 @@ def dry_run(args) -> None:
     for (name, fam), d in seq_dirs.items():
         K = len(json.loads((d / "sequence.json").read_text())["stages"]) - 1
         for seed in cfg["seeds"]:
+            if only is not None and (name, fam, int(seed)) not in only:
+                continue
             p, srcname = models[(fam, int(seed))], sources[(fam, int(seed))]
             same = "?"
             if manifest is not None:
@@ -302,6 +326,9 @@ def main() -> None:
     ap.add_argument("--expect-manifest", default=None,
                     help="with --dry-run: JSON of expected SHA256 per stage-0 checkpoint "
                          "(configs/extension/natural_pr_inputs.json); every job's checkpoint must match")
+    ap.add_argument("--batch-file", default=None,
+                    help="JSON with named job batches (e.g. configs/extension/replay_matched_batches.json)")
+    ap.add_argument("--batch", default=None, help="run only this batch's jobs, in the file's order")
     ap.add_argument("--dry-run", action="store_true",
                     help="print and check the job plan (sequences, stage-0 policies, jobs); create and train nothing")
     args = ap.parse_args()
@@ -320,6 +347,8 @@ def main() -> None:
         for k, v in (("reuse_sequences", args.reuse_sequences), ("reuse_pretrained", args.reuse_pretrained)):
             if v:
                 cfg[k] = v          # recorded in config.yaml, so --resume reuses the same inputs
+        if args.batch:
+            cfg["job_batch"] = {"file": args.batch_file, "name": str(args.batch)}   # --resume keeps the same batch
         run = make_run_dir("continual", cfg, int(cfg["seeds"][0]))
     set_seeds(int(cfg["seeds"][0]))
     t_start = time.time()
@@ -356,6 +385,15 @@ def main() -> None:
     # 3. sequence runs
     jobs = [(cfg, str(d), m, int(s), str(models[(fam, int(s))]), str(run / "runs" / name / fam / m / f"seed{s}"))
             for (name, fam), d in seq_dirs.items() for m in cfg["methods"] for s in cfg["seeds"]]
+    jb = cfg.get("job_batch")
+    only = load_batch(jb["file"], jb["name"]) if jb else None
+    if only is not None:
+        by_key = {(Path(j[1]).parent.name, Path(j[1]).name, j[3]): j for j in jobs}
+        missing = [k for k in only if k not in by_key]
+        if missing:
+            raise SystemExit(f"batch {jb['name']}: jobs not in the variant: {missing}")
+        jobs = [by_key[k] for k in only]          # this batch only, longest first (file order)
+        print(f"batch {jb['name']} of {jb['file']}: {len(jobs)} of {len(by_key)} jobs", flush=True)
     print(f"{len(jobs)} sequence runs, {workers} workers", flush=True)
     with ProcessPoolExecutor(max_workers=workers) as ex:
         rows = list(ex.map(job, jobs))

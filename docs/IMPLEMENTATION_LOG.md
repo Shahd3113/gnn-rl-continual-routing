@@ -713,3 +713,20 @@ Validation in the development container, without the real run:
   - notebook valid nbformat 4, and its code parses;
   - find-project, checkpoint and resume (ZIP and folder forms, `RESUME=None`) exercised on a mock `/kaggle` layout with fake job files.
 - **Not run:** the experiment itself. It is for the researcher to run on Kaggle.
+
+## 2026-12-21: Runtime profile and batched Kaggle package for the replay-matched control (nothing run)
+
+- **Profile, from existing logs only:**
+  - Time split per job: rollout 56%, PPO update 33%, evaluation and loading 11%.
+  - Kaggle/container wall ratio 3.84–3.96× (PR runs with the same families and step counts); rollout speed 4.3–4.5×.
+  - One Kaggle session for all 36 jobs: about 6.2–8.0 h. The earlier 5–6 h estimate (from the D1 ratio of 2.6×) was too low.
+- **Protocol amendment A2 (dated): 5 fixed batches**, one Kaggle session each, which may run in parallel. Estimated 1.3–1.8 h of training per batch, plus about 10 min of setup.
+  - Every job seeds itself, so the split changes no result.
+  - Runs, seeds, budgets and analysis criteria are unchanged.
+- **Code changes:**
+  - `run_continual.py --batch-file/--batch` selects jobs only, and is recorded in config.yaml so `--resume` keeps the batch.
+  - `analyze_replay_matched.py --matched` pools several folders and stops on a duplicate unit.
+  - New `scripts/make_replay_matched_batches.py` and `configs/extension/replay_matched_batches.json`.
+  - 5 batch notebooks plus 1 analysis notebook replace the single notebook.
+  - 4 new tests (9 in total); the natural-PR tests still pass.
+- **No code-level speed-up of the simulator or PPO,** because none can be shown to leave results unchanged without running it. GPU sessions are not useful: the code runs on the CPU, and those sessions have fewer CPUs.

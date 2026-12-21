@@ -102,3 +102,61 @@ def test_reference_contrast_reproduces_preregistered_analysis():
     assert c["mean"] == pytest.approx(ref["mean_diff"], abs=1e-12)
     assert c["ci_unit"][0] == pytest.approx(ref["ci95"][0], abs=1e-12)
     assert c["ci_unit"][1] == pytest.approx(ref["ci95"][1], abs=1e-12)
+
+
+# ---------------------------------------------------------------- batched execution (protocol amendment A2)
+BATCHES = ROOT / "configs/extension/replay_matched_batches.json"
+
+
+def test_batches_cover_the_36_jobs_exactly_once():
+    b = json.loads(BATCHES.read_text())
+    jobs = [tuple(j) for v in b["batches"].values() for j in v]
+    cfg = load_config(CFG, "replay_matched")
+    want = {(s["name"], f, int(k)) for s in cfg["sequences"] for f in s["families"] for k in cfg["seeds"]}
+    assert len(jobs) == 36 and set(jobs) == want
+    assert all(len(v) <= 8 for v in b["batches"].values())
+    # estimated training time per batch at the slowest measured-ratio bound stays under 2 h
+    assert max(e["kaggle_h_ratio_4.4"] for e in b["estimate_per_batch"].values()) < 1.85
+
+
+def test_load_batch_and_arguments():
+    b = json.loads(BATCHES.read_text())["batches"]
+    assert rc.load_batch(None, None) is None
+    got = rc.load_batch(str(BATCHES), "1")
+    assert got == [(q, f, int(k)) for q, f, k in b["1"]]
+    with pytest.raises(SystemExit):
+        rc.load_batch(str(BATCHES), None)
+    with pytest.raises(SystemExit):
+        rc.load_batch(str(BATCHES), "99")
+
+
+def test_dry_run_of_one_batch_plans_only_its_jobs():
+    b = json.loads(BATCHES.read_text())["batches"]
+    r = subprocess.run([sys.executable, str(ROOT / "scripts/run_continual.py"), "--variant", "replay_matched",
+                        "--reuse-sequences", str(P3), "--dry-run", "--batch-file", str(BATCHES), "--batch", "3"],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    assert f"{len(b['3'])} jobs would run" in r.stdout
+
+
+def test_pooling_batches_equals_one_folder(tmp_path):
+    """Analysis of the runs split over two folders equals the analysis of the same runs in one folder."""
+    b = json.loads(BATCHES.read_text())["batches"]
+    first = {tuple(j) for k in ("1", "2") for j in b[k]}
+    for name in ("one", "a", "b"):
+        for q in SEQS:
+            for f in FAMS:
+                for k in range(3):
+                    if name == "a" and (q, f, k) not in first or name == "b" and (q, f, k) in first:
+                        continue
+                    src = P3 / "runs" / q / f / "uniform" / f"seed{k}"
+                    dst = tmp_path / name / "runs" / q / f / "uniform" / f"seed{k}"
+                    dst.mkdir(parents=True)
+                    for fn in ("summary.json", "A.csv"):
+                        (dst / fn).write_bytes((src / fn).read_bytes())
+    one, _ = arm.collect_matched([tmp_path / "one"])
+    two, _ = arm.collect_matched([tmp_path / "a", tmp_path / "b"])
+    key = lambda r: (r["sequence"], r["family"], r["seed"])
+    assert sorted(one, key=key) == sorted(two, key=key) and len(two) == 36
+    with pytest.raises(SystemExit):
+        arm.collect_matched([tmp_path / "one", tmp_path / "a"])
