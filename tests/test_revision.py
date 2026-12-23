@@ -1,0 +1,194 @@
+"""Revision package (REVISION_PROTOCOL.md): reward mode, PR factor arms, DFR ablation arms, cumulative sequences,
+batch plans, ns-3 export, cluster-level statistics, bundled inputs. No test trains a policy or runs a sequence.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import analyze_cluster_level as acl  # noqa: E402
+import run_continual as rc  # noqa: E402
+from few.continual.memory import dfr_probabilities  # noqa: E402
+from few.continual.runner import ContinualConfig, env_config_for, run_sequence  # noqa: E402
+from few.continual.sequences import StageSequence, chain_sequence  # noqa: E402
+from few.env.routing_env import EnvConfig, RoutingEnv  # noqa: E402
+from few.external.ns3_export import arcs_to_nodes, nodes_to_arcs, scenario  # noqa: E402
+from few.utils.runlog import load_config  # noqa: E402
+
+CFG = ROOT / "configs/experiments/continual.yaml"
+P3 = ROOT / "results/continual/20261214T144744Z_seed0"
+CAL = ROOT / "results/shift_calibration/20261213T230140Z_seed0"
+REV = ["rev_arch_sage", "rev_reward_latency", "rev_arch_gat", "rev_arch_mlp", "rev_dfr_ablation",
+       "rev_pr_factorial", "rev_chain"]
+
+
+def seq0(fam="abilene"):
+    return StageSequence.load(P3 / "sequences" / "Q-S1" / fam)
+
+
+# ---------------------------------------------------------------- R1 reward
+@pytest.mark.parametrize("mode", ["default", "latency"])
+def test_reward_modes(mode):
+    s = seq0()
+    cfg = env_config_for(s, 2, True, reward_mode=mode)
+    env = RoutingEnv(s.regimes[0].to_instance(), cfg)
+    obs, info = env.reset(seed=123, options={"eval": True})
+    total, done, prev_lat = 0.0, False, 0
+    while not done:
+        a = int(np.flatnonzero(info["action_mask"])[0])
+        obs, r, term, trunc, info = env.step(a)
+        done = term or trunc
+        t = env.latency_ticks - prev_lat
+        prev_lat = env.latency_ticks
+        if mode == "latency" and not done:
+            assert r == pytest.approx(-cfg.w_hop_latency * t / env.hop_norm)
+        total += r
+    if mode == "latency" and info["outcome"] == "delivered":
+        assert total == pytest.approx(cfg.r_deliver - cfg.w_hop_latency * env.latency_ticks / env.hop_norm)
+
+
+def test_reward_default_unchanged_and_mode_checked():
+    assert EnvConfig().reward_mode == "default"
+    s = seq0()
+    with pytest.raises(ValueError):
+        RoutingEnv(s.regimes[0].to_instance(), EnvConfig(reward_mode="nope"))
+
+
+# ---------------------------------------------------------------- R5 / R6b arms
+def test_arms_resolve_to_valid_configs():
+    for v in REV + ["rev_smoke"]:
+        cfg = load_config(CFG, v)
+        for m in cfg["methods"]:
+            base, over = rc.arm_spec(cfg, m)
+            assert base in ("ft", "uniform", "dfr", "pr"), (v, m)
+            c = ContinualConfig(**{**cfg["continual"], **over, "method": base, "ppo": cfg["ppo"]})
+            assert c.method == base
+    f = load_config(CFG, "rev_pr_factorial")
+    assert rc.arm_spec(f, "pr_keep") == ("pr", {"pr_reinit": False})
+    assert rc.arm_spec(f, "pr_keep_reservoir") == ("pr", {"pr_reinit": False, "pr_memory": "reservoir"})
+    assert rc.arm_spec(f, "uniform_unbounded")[1]["budget"] >= 6 * f["continual"]["scenarios_per_stage"]
+    assert rc.arm_spec(f, "uniform") == ("uniform", {})
+
+
+def test_factor_settings_rejected_outside_pr():
+    with pytest.raises(ValueError):
+        run_sequence(None, None, ContinualConfig(method="uniform", pr_reinit=False), 0, None, None, None)
+    with pytest.raises(ValueError):
+        run_sequence(None, None, ContinualConfig(method="pr", pr_memory="bogus"), 0, None, None, None,
+                     model_factory=lambda: None)
+
+
+def test_dfr_ablation_weights():
+    drift, forget = {0: 0.1, 1: 0.4, 2: 0.2}, {0: 0.3, 1: 0.0, 2: 0.1}
+    flat = dfr_probabilities(drift, forget, 0.5, 0.5, 0.0, 0.05)
+    assert np.allclose(list(flat.values()), 1 / 3)
+    d_only = dfr_probabilities(drift, forget, 0.5, 0.0, 5.0, 0.05)
+    assert max(d_only, key=d_only.get) == 1
+    f_only = dfr_probabilities(drift, forget, 0.0, 0.5, 5.0, 0.05)
+    assert max(f_only, key=f_only.get) == 0
+
+
+def test_other_settings_equal_phase3():
+    base = load_config(CFG, None)
+    for v in REV:
+        c = load_config(CFG, v)
+        assert c["seeds"] == [0, 1, 2]
+        assert c["continual"] == base["continual"] and c["ppo"] == base["ppo"], v
+        assert c["pretrain_ppo"] == base["pretrain_ppo"], v
+    assert load_config(CFG, "rev_reward_latency")["env"]["reward_mode"] == "latency"
+    assert load_config(CFG, "rev_arch_gat")["encoder"]["kind"] == "gat"
+    assert load_config(CFG, "rev_arch_mlp")["encoder"]["kind"] == "mlp"
+
+
+# ---------------------------------------------------------------- R3 cumulative sequences
+def test_chain_sequence_is_cumulative_without_raw_data(monkeypatch):
+    import few.shifts.bases as bases
+    monkeypatch.setattr(bases, "PROCESSED", Path("/nonexistent"))     # Kaggle has no data/processed
+    cal_cfg = yaml.safe_load((CAL / "config.yaml").read_text())
+    mags = pd.read_csv(CAL / "magnitudes.csv")
+    st = load_config(CFG, "rev_chain")["setting"]
+    base = seq0().regimes[0]
+    a = chain_sequence("Q-CUM-MIX", "MIX", "abilene", st, cal_cfg, mags, 3, "medium", 0, base)
+    b = chain_sequence("Q-CUM-MIX", "MIX", "abilene", st, cal_cfg, mags, 3, "medium", 0, base)
+    assert [x["regime"] for x in a.stages] == [x["regime"] for x in b.stages]
+    assert [x["shift"] for x in a.stages[1:]] == ["S1", "S2", "S3"]
+    for j in range(1, 4):
+        assert a.stages[j]["parent"] == a.stages[j - 1]["regime"] and a.stages[j]["cumulative"]
+    assert np.array_equal(a.regimes[2].capacity, b.regimes[2].capacity)
+
+
+# ---------------------------------------------------------------- batches
+@pytest.mark.parametrize("v", REV)
+def test_batches_cover_every_job_once(v):
+    cfg = load_config(CFG, v)
+    bf = ROOT / f"configs/extension/revision/{v}_batches.json"
+    b = json.loads(bf.read_text())
+    got = [tuple(e) for k in b["batches"] for e in rc.load_batch(str(bf), k)]
+    want = [(s["name"], f, int(sd), m) for s in cfg["sequences"] for f in s["families"] for sd in cfg["seeds"]
+            for m in cfg["methods"]]
+    assert sorted(got) == sorted(want) and len(got) == len(set(got))
+    if cfg.get("pretrain_in_run"):          # each (family, seed) policy is pre-trained in one batch only
+        owner = {}
+        for k in b["batches"]:
+            for e in b["batches"][k]:
+                assert owner.setdefault((e[1], e[2]), k) == k
+    if v == "rev_chain":                    # each sequence is built in one batch only
+        owner = {}
+        for k in b["batches"]:
+            for e in b["batches"][k]:
+                assert owner.setdefault((e[0], e[1]), k) == k
+
+
+@pytest.mark.parametrize("v", ["rev_dfr_ablation", "rev_pr_factorial", "rev_arch_sage"])
+def test_dry_run_plans_batch(v):
+    bf = f"configs/extension/revision/{v}_batches.json"
+    r = subprocess.run([sys.executable, "scripts/run_continual.py", "--variant", v, "--reuse-sequences", str(P3),
+                        "--dry-run", "--batch-file", bf, "--batch", "1"], cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    assert "nothing was trained or written" in r.stdout
+
+
+# ---------------------------------------------------------------- R2 ns-3 export
+def test_ns3_scenario_export():
+    s = seq0()
+    inst = s.regimes[0].to_instance()
+    from few.env.reference_sim import static_paths
+    sp = static_paths(inst, np.ones(inst.num_arcs, dtype=bool))
+    (k, arcs), = list(sp.items())[:1]
+    nodes = arcs_to_nodes(inst, arcs)
+    assert nodes_to_arcs(inst, nodes) == arcs and nodes[0] == k[0] and nodes[-1] == k[1]
+    scn = scenario(inst, float(inst.demand_scale), [{"id": "sp|x", "nodes": nodes}], "t", 0, 1.0, 2.0, 20.0)
+    assert len(scn["arcs"]) == inst.num_arcs and scn["n"] == inst.n
+    bg = [f for f in scn["flows"] if f["kind"] == "bg"]
+    assert bg and all(f["rate_pps"] > 0 for f in bg)
+    for f in scn["flows"]:
+        nodes_to_arcs(inst, f["path"])        # every path uses existing arcs
+    assert scn["flows"][-1]["kind"] == "probe"
+
+
+# ---------------------------------------------------------------- R4 cluster statistics
+def test_cluster_level_reproduces_unit_means():
+    f1 = acl.load_f1()
+    r = acl.contrast(f1, "uniform", "pr")
+    assert r["mean_diff"] == pytest.approx(-0.012701185730547583, abs=1e-12)
+    assert r["n_clusters"] == 12 and r["n_units"] == 36
+    assert r["cluster_ci_hi"] - r["cluster_ci_lo"] > r["unit_ci_hi"] - r["unit_ci_lo"]
+    assert acl.sign_flip_p(np.array([1.0, -1.0, 1.0, -1.0])) == pytest.approx(1.0)
+    assert acl.sign_flip_p(np.ones(6)) == pytest.approx(2 / 64)
+    f2 = acl.load_f2()
+    assert f2.groupby("method").size().to_dict() == {"dfr": 75, "ft": 75, "uniform": 75}
+
+
+def test_bundled_inputs_verify():
+    r = subprocess.run([sys.executable, str(ROOT / "scripts/verify_revision_inputs.py")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr

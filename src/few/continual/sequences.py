@@ -139,6 +139,50 @@ def mix_sequence(name: str, topo: str, setting: dict, cal_cfg: dict, mags: pd.Da
     return StageSequence(name, topo, regs, stages)
 
 
+def chain_sequence(name: str, stype: str, topo: str, setting: dict, cal_cfg: dict, mags: pd.DataFrame,
+                   n_shifts: int, bin_name: str, order_seed: int, base: Regime | None = None) -> StageSequence:
+    """Revision R3 (docs/research/REVISION_PROTOCOL.md): cumulative drift, R_j = g_j(R_{j-1}).
+
+    The controlled sequences (Q-S1/S2/S3/MIX) are a star: every stage is one calibrated shift of R_0, so the
+    distance from R_0 does not grow along the sequence. Here each stage applies one more calibrated generator
+    (chosen exactly as in ``controlled_sequence``, from ``bin_name``) to the PREVIOUS regime, so changes
+    accumulate. ``stype`` "MIX" cycles S1, S2, S3, S1, S2 (one generator per stage). The magnitude parameter is
+    the calibration row's; its calibration M was measured from R_0 and is recorded for reference only: the
+    sequence's own M(R_0 -> R_j) and M(R_{j-1} -> R_j) come from ``measure_sequence``.
+    """
+    seed = int(cal_cfg["seed"])
+    if base is None:              # else: R_0 as saved by an earlier run (identical; needs no data/processed)
+        base = setting_base(setting, topo, seed)
+    target = bin_target(mags, topo, setting["name"], bin_name)
+    gens = cal_cfg["generator_sets"]["full"]
+    if stype == "MIX":
+        types = [("S1", "S2", "S3")[j % 3] for j in range(n_shifts)]
+        picks = {t: select_rows(mags, topo, setting["name"], t, bin_name, n_shifts, target) for t in ("S1", "S2", "S3")}
+        used = {t: 0 for t in picks}
+        rows = []
+        for t in types:
+            rows.append(picks[t].iloc[used[t]])
+            used[t] += 1
+    else:
+        types = [stype] * n_shifts
+        sel = select_rows(mags, topo, setting["name"], stype, bin_name, n_shifts, target)
+        sel = sel.iloc[np.random.default_rng(crc_key(order_seed, name, topo)).permutation(len(sel))]
+        rows = [r for _, r in sel.iterrows()]
+    regs, stages = [base], [{"stage": 0, "regime": base.name, "shift": "none"}]
+    r = base
+    for j, (t, row) in enumerate(zip(types, rows), start=1):
+        knob, fixed = split_spec(gens[t][row["generator"]])
+        rng = np.random.default_rng(crc_key(order_seed, name, topo, j, t, "chain"))
+        r = GENERATORS[t][row["generator"]](r, rng=rng, **{knob: float(row["magnitude_param"]), **fixed})
+        r = r.copy(name=f"{topo}_{name.lower()}_{j}")
+        r.meta.update(shift=t, generator=row["generator"], parent=regs[-1].name, chain=True)
+        regs.append(r)
+        stages.append({"stage": j, "regime": r.name, "shift": t, "generator": row["generator"],
+                       "magnitude_param": float(row["magnitude_param"]), "parent": regs[-2].name,
+                       "M_calibration_from_R0": float(row["M"]), "bin_requested": bin_name, "cumulative": True})
+    return StageSequence(name, topo, regs, stages)
+
+
 def natural_demand_sequence(name: str, topo: str, setting: dict, seed: int, n_shifts: int,
                             width_hours: float, spacing_hours: float, start_frac: float = 0.0) -> StageSequence:
     """Q-NAT-D: base regime, then 1-hour real TM windows ``spacing_hours`` apart (train split)."""

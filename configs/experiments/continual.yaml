@@ -129,3 +129,99 @@ variants:
     continual: {stage_steps: 2048, budget: 16, scenarios_per_stage: 50, refresh_updates: 1, probe_episodes: 10,
                 test_episodes: 30, val_episodes: 10, eval_every_updates: 1, eval_width: 8,
                 pr_steps: 4096, pr_eval_every_updates: 1}
+  # ===================================================================================================
+  # REVISION (Phase 5), protocol docs/research/REVISION_PROTOCOL.md, committed before any of these runs.
+  # Every revision variant: seeds 0-2, the 4 controlled sequences x 3 families (36 units) unless stated.
+  # Earlier variants above are unchanged. Run on Kaggle with the revision package (KAGGLE_REVISION.md).
+  # ---------------------------------------------------------------------------------------------------
+  # R1 + R6a: stage-0 policies are PRE-TRAINED IN THE RUN (300k PPO steps, the Phase 2 budget) because the
+  # encoder or the reward differs from Phase 2. rev_arch_sage is the common control: same pipeline as the
+  # three others with the Phase 3 encoder and reward. Reuse the Phase 3 sequences (--reuse-sequences).
+  rev_arch_sage:
+    seeds: [0, 1, 2]
+    methods: [uniform]
+    pretrained_runs: []
+    pretrain_in_run: true
+    sequences: &rev_controlled
+      - {name: Q-S1,  kind: controlled, shift: S1,  bin: large, families: [abilene, geant, germany50]}
+      - {name: Q-S2,  kind: controlled, shift: S2,  bin: large, families: [abilene, geant, germany50]}
+      - {name: Q-S3,  kind: controlled, shift: S3,  bin: large, families: [abilene, geant, germany50]}
+      - {name: Q-MIX, kind: controlled, shift: MIX, bin: large, families: [abilene, geant, germany50]}
+  rev_reward_latency:                  # R1: reward = r_deliver - 0.1 * (sum of hop ticks) / hop_norm
+    seeds: [0, 1, 2]
+    methods: [uniform]
+    pretrained_runs: []
+    pretrain_in_run: true
+    env: {reward_mode: latency}
+    sequences: *rev_controlled
+  rev_arch_gat:                        # R6a: GATv2 encoder (2 heads, edge features)
+    seeds: [0, 1, 2]
+    methods: [uniform]
+    pretrained_runs: []
+    pretrain_in_run: true
+    encoder: {kind: gat}
+    sequences: *rev_controlled
+  rev_arch_mlp:                        # R6a: neighbour-MLP encoder (no message passing)
+    seeds: [0, 1, 2]
+    methods: [uniform]
+    pretrained_runs: []
+    pretrain_in_run: true
+    encoder: {kind: mlp}
+    sequences: *rev_controlled
+  # R6b: DFR component ablation. Phase 2 stage-0 policies and Phase 3 sequences (paired with Phase 3 DFR).
+  rev_dfr_ablation:
+    seeds: [0, 1, 2]
+    methods: [dfr_drift, dfr_forget, dfr_flat]
+    require_pretrained: true
+    arms:
+      dfr_drift:  {method: dfr, continual: {lam_f: 0.0}}   # drift term only
+      dfr_forget: {method: dfr, continual: {lam_d: 0.0}}   # forgetting term only
+      dfr_flat:   {method: dfr, continual: {tau: 0.0}}     # per-regime memory, equal regime weights
+    sequences: *rev_controlled
+  # R5: one-factor-at-a-time decomposition of PR. Same stages, schedule, mixture and step budget as PR
+  # (pr_period 2, 300k steps per retrain); only the named factor changes. uniform_unbounded: Phase 3 uniform
+  # replay (40,960 steps/stage) with a memory large enough to keep every stored scenario.
+  rev_pr_factorial:
+    seeds: [0, 1, 2]
+    methods: [pr_keep, pr_reservoir, pr_keep_reservoir, uniform_unbounded]
+    require_pretrained: true
+    arms:
+      pr_keep:           {method: pr, continual: {pr_reinit: false}}
+      pr_reservoir:      {method: pr, continual: {pr_memory: reservoir}}
+      pr_keep_reservoir: {method: pr, continual: {pr_reinit: false, pr_memory: reservoir}}
+      uniform_unbounded: {method: uniform, continual: {budget: 12000}}
+    sequences: *rev_controlled
+  # R3: cumulative drift, R_j = g_j(R_{j-1}), one "medium"-bin calibrated generator per stage. NEW sequences
+  # (built in the run, deterministic); Phase 2 stage-0 policies (same base regime R_0).
+  rev_chain:
+    seeds: [0, 1, 2]
+    methods: [ft, uniform, dfr, pr]
+    require_pretrained: true
+    chain_base_run: results/continual/20261214T144744Z_seed0   # R_0 of each family, as Phase 3 saved it
+    sequences:
+      - {name: Q-CUM-S1,  kind: chain, shift: S1,  bin: medium, families: [abilene, geant, germany50]}
+      - {name: Q-CUM-S2,  kind: chain, shift: S2,  bin: medium, families: [abilene, geant, germany50]}
+      - {name: Q-CUM-S3,  kind: chain, shift: S3,  bin: medium, families: [abilene, geant, germany50]}
+      - {name: Q-CUM-MIX, kind: chain, shift: MIX, bin: medium, families: [abilene, geant, germany50]}
+  # Code-path check of every revision feature at tiny budgets (abilene, seed 0). NOT a result.
+  rev_smoke:
+    seeds: [0]
+    workers: 2
+    n_shifts: 2
+    magnitude_episodes: 20
+    methods: [uniform, pr_keep_reservoir, dfr_flat]
+    pretrained_runs: []
+    pretrain_in_run: true
+    env: {reward_mode: latency}
+    encoder: {kind: gat}
+    arms:
+      pr_keep_reservoir: {method: pr, continual: {pr_reinit: false, pr_memory: reservoir}}
+      dfr_flat:          {method: dfr, continual: {tau: 0.0}}
+    chain_base_run: results/continual/20261214T144744Z_seed0
+    sequences:
+      - {name: Q-CUM-MIX, kind: chain, shift: MIX, bin: small, families: [abilene]}
+    pretrain_ppo: {total_steps: 2048, num_envs: 8, num_steps: 128}
+    ppo: {num_envs: 8, num_steps: 128}
+    continual: {stage_steps: 1024, budget: 16, scenarios_per_stage: 50, refresh_updates: 1, probe_episodes: 5,
+                test_episodes: 20, val_episodes: 10, eval_every_updates: 1, eval_width: 8,
+                pr_steps: 2048, pr_eval_every_updates: 1}

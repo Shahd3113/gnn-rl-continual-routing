@@ -58,15 +58,19 @@ class ContinualConfig:
     pr_period: int = 2                     # PR: retrain at stages j with j % pr_period == 0
     pr_steps: int = 300_000                # PR: from-scratch budget (= Phase 2 stage-0 budget)
     pr_eval_every_updates: int = 10        # PR: validation period during a retrain
+    # Revision R5 (docs/research/REVISION_PROTOCOL.md): one-factor variants of PR. Defaults = original PR.
+    pr_reinit: bool = True                 # False: keep training the current weights at a retrain stage
+    pr_memory: str = "unbounded"           # "reservoir": PR replays from the same 160-scenario reservoir as uniform
     ppo: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return asdict(self)
 
 
-def env_config_for(seq: StageSequence, k_hops: int, fdist: bool) -> EnvConfig:
+def env_config_for(seq: StageSequence, k_hops: int, fdist: bool, reward_mode: str = "default") -> EnvConfig:
     from few.shifts.regime import family_norms
-    return EnvConfig(k_hops=k_hops, p_fail=0.0, use_distance_feature=fdist, norms=family_norms(seq.regimes[0]))
+    return EnvConfig(k_hops=k_hops, p_fail=0.0, use_distance_feature=fdist, norms=family_norms(seq.regimes[0]),
+                     reward_mode=reward_mode)
 
 
 def reference_frames(seq: StageSequence, env_cfg: EnvConfig, test_n: int, val_n: int) -> dict:
@@ -117,8 +121,12 @@ def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run
     """
     if cfg.method not in METHODS:
         raise ValueError(cfg.method)
-    if cfg.method == "pr" and model_factory is None:
+    if cfg.method == "pr" and model_factory is None and cfg.pr_reinit:
         raise ValueError("method 'pr' needs model_factory")
+    if cfg.pr_memory not in ("unbounded", "reservoir"):
+        raise ValueError(f"pr_memory {cfg.pr_memory!r}")
+    if cfg.method != "pr" and (not cfg.pr_reinit or cfg.pr_memory != "unbounded"):
+        raise ValueError("pr_reinit / pr_memory apply to method 'pr' only")
     set_seeds(run_seed)
     K = len(seq.regimes) - 1
     ev = _Evaluator(seq, env_cfg, refs, cfg.eval_width, device)
@@ -134,8 +142,8 @@ def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run
 
     test_all(0)
     memory = None
-    if cfg.method in ("uniform", "dfr"):
-        memory = ScenarioMemory(cfg.budget, "uniform" if cfg.method == "uniform" else "per_regime",
+    if cfg.method in ("uniform", "dfr") or (cfg.method == "pr" and cfg.pr_memory == "reservoir"):
+        memory = ScenarioMemory(cfg.budget, "per_regime" if cfg.method == "dfr" else "uniform",
                                 np.random.default_rng(crc_key(run_seed, seq.name, seq.family, cfg.method, "memory")))
         for k in range(cfg.scenarios_per_stage):
             memory.add(0, scenario_seed(run_seed, 0, k))
@@ -167,8 +175,10 @@ def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run
             finish_stage(j)
             continue
         if cfg.method == "pr":
-            fresh = model_factory()
-            model.load_state_dict(fresh.state_dict())
+            if cfg.pr_reinit:
+                fresh = model_factory()
+                model.load_state_dict(fresh.state_dict())
+            # same mixture with or without re-initialisation (R5: one factor at a time)
             n_rep = pcfg.num_envs - max(1, int(round(pcfg.num_envs / (j + 1))))
         else:
             n_rep = 0 if cfg.method == "ft" else max(1, int(round(cfg.replay_fraction * pcfg.num_envs)))
@@ -192,6 +202,8 @@ def run_sequence(seq: StageSequence, model: nn.Module, cfg: ContinualConfig, run
             probe_and_update(0)
 
         def sampler():
+            if cfg.method == "pr" and cfg.pr_memory == "reservoir":
+                return memory.sample_uniform()
             if cfg.method == "pr":           # unbounded memory: any scenario of any past regime
                 k = int(rng.integers(0, j))
                 return k, scenario_seed(run_seed, k, int(rng.integers(0, cfg.scenarios_per_stage)))

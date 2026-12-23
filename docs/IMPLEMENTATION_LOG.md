@@ -760,3 +760,34 @@ Validation in the development container, without the real run:
 - **Audit:** dated update appended to `docs/audit/FINAL_RESEARCH_AUDIT.md`; verdict READY TO WRITE.
 - **Runtime:** actual Kaggle speed for this workload was about 2.75× slower than the container. The per-batch estimate of 1.3–1.8 h was conservative; each batch took about 1.0–1.15 h.
 - **Not changed:** Phase 3, controlled PR, natural PR and analysis_final results.
+
+## 2026-12-23: Revision (Phase 5): six review items implemented; protocol committed before any run
+
+- **Trigger:** the manuscript review, with six requests: reward/evaluation alignment, ns-3 validation, cumulative drift, cluster-level statistics, controlled PR/replay comparisons, and architecture/DFR ablations.
+- **Protocol:** `docs/research/REVISION_PROTOCOL.md`. Every item is exploratory; earlier decisions are unchanged.
+- **Code**
+
+  | Item | Change |
+  |---|---|
+  | R1 | `EnvConfig.reward_mode` "latency" (`routing_env.py`; default unchanged) |
+  | R5 | `ContinualConfig.pr_reinit` / `pr_memory` (`runner.py`; defaults equal the original PR) |
+  | R3 | `chain_sequence` (`sequences.py`) |
+  | Runner | Named arms, batch entries with an arm, pre-training restricted to a batch, `pretrain_in_run` and `chain_base_run` (`run_continual.py`) |
+  | R2 | `few/external/ns3_export.py`, `scripts/ns3_run_scenario.py` and `scripts/rev_ns3_validate.py` |
+  | R4 | `scripts/analyze_cluster_level.py` |
+  | Pooled analysis | `scripts/analyze_revision.py` |
+
+  - New variants `rev_*` were appended to `configs/experiments/continual.yaml`; existing variants are untouched.
+- **Run here** (no experiments):
+  - R4 analysis on committed results → `results/analysis_cluster/20261222T230143Z_seed0` (post-hoc; numbers are in the protocol);
+  - a `rev_smoke` code-path check at tiny budgets (not kept, not a result);
+  - an ns-3 smoke scenario (not kept);
+  - a 4,096-step GAT/SAGE/MLP timing micro-benchmark (GAT/SAGE 1.11–1.12), used only for the runtime estimate;
+  - 132 existing tests and 21 new tests passed.
+- **Package:**
+  - batch plans in `configs/extension/revision/` (38 batches, about 75 estimated session-hours, in 3 tiers);
+  - input manifest of 661 files;
+  - notebooks in `notebooks/revision/`;
+  - guide `KAGGLE_REVISION.md`;
+  - ZIP via `scripts/make_kaggle_revision_zip.sh`.
+- **Not changed:** any frozen result, Phase 2 policy, or pre-registered decision.

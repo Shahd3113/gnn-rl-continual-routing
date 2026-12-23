@@ -1,0 +1,6 @@
+analysis_final: results/analysis_final/20261220T210115Z_seed0
+replay_matched: results/analysis_replay_matched/20261221T074702Z_seed0
+phase3: results/continual/20261214T144744Z_seed0
+n_boot: 10000
+margin: -0.02
+status: post-hoc robustness (revision R4)

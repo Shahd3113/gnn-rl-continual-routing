@@ -43,8 +43,8 @@ import yaml
 
 from few.continual.runner import (ContinualConfig, env_config_for, load_model, reference_frames, run_sequence,
                                   save_model)
-from few.continual.sequences import (StageSequence, as733_sequence, controlled_sequence, measure_sequence,
-                                     mix_sequence, natural_demand_sequence)
+from few.continual.sequences import (StageSequence, as733_sequence, chain_sequence, controlled_sequence,
+                                     measure_sequence, mix_sequence, natural_demand_sequence)
 from few.env.routing_env import RoutingEnv
 from few.eval.harness import CALIBRATION_BLOCK, eval_seeds
 from few.policies.encoders import build_model
@@ -68,6 +68,14 @@ def build_task(args) -> tuple[str, str, str]:
             seq = mix_sequence(spec["name"], family, st, cal_cfg, mags, n, spec["bin"], osd)
         else:
             seq = controlled_sequence(spec["name"], spec["shift"], family, st, cal_cfg, mags, n, spec["bin"], osd)
+    elif kind == "chain":                   # revision R3: cumulative drift
+        cal_run = ROOT / cfg["calibration_run"]
+        cal_cfg = yaml.safe_load((cal_run / "config.yaml").read_text())
+        mags = pd.read_csv(cal_run / "magnitudes.csv")
+        base = None
+        if cfg.get("chain_base_run"):       # R_0 saved by Phase 3 (same regime; no raw data needed on Kaggle)
+            base = StageSequence.load(ROOT / cfg["chain_base_run"] / "sequences" / "Q-S1" / family).regimes[0]
+        seq = chain_sequence(spec["name"], spec["shift"], family, st, cal_cfg, mags, n, spec["bin"], osd, base)
     elif kind == "natural_tm":
         seq = natural_demand_sequence(spec["name"], family, st, int(cfg["regime_seed"]), n,
                                       spec["width_hours"], spec["spacing_hours"], spec.get("start_frac", 0.0))
@@ -93,7 +101,7 @@ def build_task(args) -> tuple[str, str, str]:
             rows.append({"old": k, "new": j, "M": m["M"]})
     pd.DataFrame(rows).to_csv(d / "m_pairs.csv", index=False)
     ev = cfg["continual"]
-    env_cfg = env_config_for(seq, int(cfg["env"]["k_hops"]), bool(cfg["encoder"]["fdist"]))
+    env_cfg = env_config_for(seq, int(cfg["env"]["k_hops"]), bool(cfg["encoder"]["fdist"]), reward_mode(cfg))
     refs = reference_frames(seq, env_cfg, int(ev["test_episodes"]), int(ev["val_episodes"]))
     for j, r in refs.items():
         r["test"].to_csv(d / f"ref_test_stage{j}.csv", index=False)
@@ -163,7 +171,7 @@ def pretrain_task(args) -> str:
     torch.set_num_threads(int(cfg["torch_threads"]))
     set_seeds(int(seed))
     seq = StageSequence.load(Path(seq_dir))
-    env_cfg = env_config_for(seq, int(cfg["env"]["k_hops"]), bool(cfg["encoder"]["fdist"]))
+    env_cfg = env_config_for(seq, int(cfg["env"]["k_hops"]), bool(cfg["encoder"]["fdist"]), reward_mode(cfg))
     inst = seq.regimes[0].to_instance()
     enc = cfg["encoder"]
     node_dim = 6 if enc["fdist"] else 5
@@ -183,6 +191,22 @@ def pretrain_task(args) -> str:
 
 
 # ---------------------------------------------------------------------- step 3: jobs
+def reward_mode(cfg: dict) -> str:
+    """Reward variant of a run (revision R1); "default" for every earlier variant."""
+    return str(cfg["env"].get("reward_mode", "default"))
+
+
+def arm_spec(cfg: dict, name: str) -> tuple[str, dict]:
+    """A job's method name is either a base method (ft, uniform, dfr, pr) or an arm defined under ``arms:``
+    (revision R5/R6): ``{name: {method: <base>, continual: {<ContinualConfig overrides>}}}``. The arm name is
+    what the outputs are filed and reported under; ``summary.json`` records the resolved configuration."""
+    arms = cfg.get("arms") or {}
+    if name in arms:
+        a = arms[name]
+        return str(a["method"]), dict(a.get("continual") or {})
+    return name, {}
+
+
 def job(args) -> dict:
     cfg, seq_dir, method, seed, model_path, out = args
     out = Path(out)
@@ -191,11 +215,12 @@ def job(args) -> dict:
     torch.set_num_threads(int(cfg["torch_threads"]))
     seq = StageSequence.load(Path(seq_dir))
     K = len(seq.regimes) - 1
-    env_cfg = env_config_for(seq, int(cfg["env"]["k_hops"]), bool(cfg["encoder"]["fdist"]))
+    env_cfg = env_config_for(seq, int(cfg["env"]["k_hops"]), bool(cfg["encoder"]["fdist"]), reward_mode(cfg))
     refs = load_refs(Path(seq_dir), K)
     m_pairs = pd.read_csv(Path(seq_dir) / "m_pairs.csv").set_index(["old", "new"])
     model, meta = load_model(Path(model_path))
-    ccfg = ContinualConfig(**{**cfg["continual"], "method": method, "ppo": cfg["ppo"]})
+    base, overrides = arm_spec(cfg, method)
+    ccfg = ContinualConfig(**{**cfg["continual"], **overrides, "method": base, "ppo": cfg["ppo"]})
     t0 = time.time()
     def factory():
         return build_model(meta["encoder"], meta["node_dim"], hidden=meta["hidden"], layers=meta["layers"])
@@ -206,7 +231,8 @@ def job(args) -> dict:
     for k in ("A_long", "train_log", "curves", "dfr_log", "replay_counts"):
         res[k].to_csv(out / f"{'A' if k == 'A_long' else k}.csv", index=False)
     save_model(model, meta, out / "model.pt")
-    row = {"sequence": seq.name, "family": seq.family, "method": method, "seed": int(seed), **res["metrics"],
+    row = {"sequence": seq.name, "family": seq.family, "method": method, "base_method": base, "seed": int(seed),
+           **res["metrics"],
            "wall_seconds": round(time.time() - t0, 1), "pretrained": str(model_path)}
     (out / "summary.json").write_text(json.dumps({"row": row, "config": ccfg.to_dict(), "env_config": env_cfg.__dict__,
                                                   "stages": seq.stages}, indent=1, default=str))
@@ -237,7 +263,8 @@ def load_batch(batch_file: str | None, batch: str | None) -> list[tuple[str, str
     b = json.loads(Path(batch_file).read_text())["batches"]
     if str(batch) not in b:
         raise SystemExit(f"batch {batch!r} not in {batch_file} (has {sorted(b)})")
-    return [(str(q), str(f), int(k)) for q, f, k in b[str(batch)]]
+    # an entry is [sequence, family, seed] (every method of the variant) or [sequence, family, seed, method]
+    return [(str(e[0]), str(e[1]), int(e[2])) + ((str(e[3]),) if len(e) > 3 else ()) for e in b[str(batch)]]
 
 
 def dry_run(args) -> None:
@@ -268,7 +295,8 @@ def dry_run(args) -> None:
     ref_df = pd.read_csv(ref) if ref.exists() else None
     only = load_batch(args.batch_file, args.batch)
     if only is not None:
-        unknown = [j for j in only if (j[0], j[1]) not in seq_dirs or j[2] not in [int(x) for x in cfg["seeds"]]]
+        unknown = [j for j in only if (j[0], j[1]) not in seq_dirs or j[2] not in [int(x) for x in cfg["seeds"]]
+                   or (len(j) > 3 and j[3] not in cfg["methods"])]
         if unknown:
             problems.append(f"batch {args.batch}: jobs not in the variant: {unknown}")
         print(f"batch {args.batch} of {args.batch_file}: {len(only)} jobs")
@@ -279,7 +307,8 @@ def dry_run(args) -> None:
     for (name, fam), d in seq_dirs.items():
         K = len(json.loads((d / "sequence.json").read_text())["stages"]) - 1
         for seed in cfg["seeds"]:
-            if only is not None and (name, fam, int(seed)) not in only:
+            mine = None if only is None else [e for e in only if e[:3] == (name, fam, int(seed))]
+            if mine is not None and not mine:
                 continue
             p, srcname = models[(fam, int(seed))], sources[(fam, int(seed))]
             same = "?"
@@ -289,7 +318,7 @@ def dry_run(args) -> None:
                 same = "sha256 ok" if (want and got == want) else "SHA256 MISMATCH"
                 if same != "sha256 ok":
                     problems.append(f"{name}/{fam}/seed{seed}: stage-0 {p} sha256 {got} != expected {want}")
-            elif ref_df is not None:
+            elif ref_df is not None and not cfg.get("pretrain_in_run"):
                 r = ref_df[(ref_df.sequence == name) & (ref_df.family == fam) & (ref_df.seed == int(seed))]
                 if len(r):
                     rp = Path(str(r.iloc[0]["pretrained"]))
@@ -298,7 +327,14 @@ def dry_run(args) -> None:
                     if same == "NO":
                         problems.append(f"{name}/{fam}/seed{seed}: stage-0 {p} differs from reference {rp}")
             print(f"{name:8s} {fam:10s} {seed:>4}  {srcname:22s} {same:22s}  {p}  (K={K})")
-            n_jobs += len(cfg["methods"])
+            n_jobs += len(cfg["methods"]) if mine is None or any(len(e) < 4 for e in mine) else len(mine)
+    if only is not None:
+        need_fs = {(e[1], e[2]) for e in only}
+        pre_jobs = [pj for pj in pre_jobs if (Path(pj[3]).parent.name, int(pj[2])) in need_fs]
+    if pre_jobs and cfg.get("pretrain_in_run"):
+        print(f"{len(pre_jobs)} stage-0 policies will be pre-trained in this run (variant sets pretrain_in_run: "
+              f"new encoder or reward, so no existing policy applies)")
+        pre_jobs = []
     if pre_jobs:
         problems.append(f"{len(pre_jobs)} stage-0 policies would be TRAINED FROM SCRATCH (pass --reuse-pretrained)")
     print(f"{n_jobs} jobs would run ({len(cfg['methods'])} method(s) x {len(seq_dirs)} sequence(s) x "
@@ -306,7 +342,8 @@ def dry_run(args) -> None:
     if problems:
         print("PROBLEMS:\n  " + "\n  ".join(problems))
         raise SystemExit(1)
-    print("OK: every job starts from the same stage-0 policy as the reference run.")
+    print("OK: every job starts from the same stage-0 policy as the reference run."
+          if not cfg.get("pretrain_in_run") else "OK: plan checked (stage-0 policies are pre-trained in the run).")
 
 
 def main() -> None:
@@ -363,7 +400,14 @@ def main() -> None:
                 if not dst.exists():
                     shutil.copytree(src / s["name"] / fam, dst, copy_function=shutil.copyfile)
 
-    # 1. sequences
+    # 1. sequences (in batch mode only those the batch's jobs use: deterministic, so every session that builds
+    #    one builds the same files; the revision analysis checks their SHA256 across sessions)
+    jb = cfg.get("job_batch")
+    only = load_batch(jb["file"], jb["name"]) if jb else None
+    if only is not None:
+        need = {(e[0], e[1]) for e in only}
+        specs = [{**s, "families": [f for f in s["families"] if (s["name"], f) in need]} for s in specs]
+        specs = [s for s in specs if s["families"]]
     todo = [(cfg, s, fam, str(seq_root)) for s in specs for fam in s["families"]
             if not (seq_root / s["name"] / fam / "m_pairs.csv").exists()]
     with ProcessPoolExecutor(max_workers=workers) as ex:
@@ -375,6 +419,9 @@ def main() -> None:
     # 2. stage-0 policies
     reuse_pre = args.reuse_pretrained or cfg.get("reuse_pretrained")
     models, _, pre_jobs = resolve_stage0(cfg, seq_dirs, run, Path(reuse_pre) if reuse_pre else None)
+    if only is not None:                      # pre-train only the stage-0 policies this batch's jobs start from
+        need_fs = {(e[1], e[2]) for e in only}
+        pre_jobs = [pj for pj in pre_jobs if (Path(pj[3]).parent.name, int(pj[2])) in need_fs]
     if pre_jobs and cfg.get("require_pretrained"):
         raise SystemExit("this variant must reuse existing stage-0 policies, but these would be trained from scratch: "
                          + ", ".join(f"{Path(j[3]).parent.name}/seed{j[2]}" for j in pre_jobs)
@@ -385,15 +432,19 @@ def main() -> None:
     # 3. sequence runs
     jobs = [(cfg, str(d), m, int(s), str(models[(fam, int(s))]), str(run / "runs" / name / fam / m / f"seed{s}"))
             for (name, fam), d in seq_dirs.items() for m in cfg["methods"] for s in cfg["seeds"]]
-    jb = cfg.get("job_batch")
-    only = load_batch(jb["file"], jb["name"]) if jb else None
     if only is not None:
-        by_key = {(Path(j[1]).parent.name, Path(j[1]).name, j[3]): j for j in jobs}
-        missing = [k for k in only if k not in by_key]
+        by_key = {(Path(j[1]).parent.name, Path(j[1]).name, j[3], j[2]): j for j in jobs}
+        sel, missing = [], []
+        for e in only:                            # this batch only, in file order (longest first)
+            hit = [by_key[(e[0], e[1], e[2], m)] for m in cfg["methods"]
+                   if (len(e) < 4 or e[3] == m) and (e[0], e[1], e[2], m) in by_key]
+            sel += hit
+            if not hit:
+                missing.append(e)
         if missing:
             raise SystemExit(f"batch {jb['name']}: jobs not in the variant: {missing}")
-        jobs = [by_key[k] for k in only]          # this batch only, longest first (file order)
-        print(f"batch {jb['name']} of {jb['file']}: {len(jobs)} of {len(by_key)} jobs", flush=True)
+        print(f"batch {jb['name']} of {jb['file']}: {len(sel)} of {len(by_key)} jobs", flush=True)
+        jobs = sel
     print(f"{len(jobs)} sequence runs, {workers} workers", flush=True)
     with ProcessPoolExecutor(max_workers=workers) as ex:
         rows = list(ex.map(job, jobs))

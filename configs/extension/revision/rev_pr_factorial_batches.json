@@ -1,0 +1,994 @@
+{
+ "about": "Kaggle job batches of revision variant rev_pr_factorial (scripts/make_revision_batches.py). Entry = [sequence, family, seed, arm]; order = longest first. Every job seeds itself.",
+ "variant": "rev_pr_factorial",
+ "n_batches": 13,
+ "workers_per_session": 4,
+ "kaggle_ratio": 3.9,
+ "jobs": 144,
+ "batches": {
+  "1": [
+   [
+    "Q-S2",
+    "geant",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    0,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    2,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    0,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    0,
+    "uniform_unbounded"
+   ]
+  ],
+  "2": [
+   [
+    "Q-S2",
+    "geant",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    1,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    2,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    0,
+    "uniform_unbounded"
+   ]
+  ],
+  "3": [
+   [
+    "Q-S2",
+    "geant",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    1,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    2,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    2,
+    "uniform_unbounded"
+   ]
+  ],
+  "4": [
+   [
+    "Q-S2",
+    "geant",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    1,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    2,
+    "uniform_unbounded"
+   ]
+  ],
+  "5": [
+   [
+    "Q-S2",
+    "geant",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S2",
+    "geant",
+    1,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S2",
+    "geant",
+    0,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    2,
+    "uniform_unbounded"
+   ]
+  ],
+  "6": [
+   [
+    "Q-S2",
+    "geant",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    0,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S2",
+    "geant",
+    2,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    1,
+    "uniform_unbounded"
+   ]
+  ],
+  "7": [
+   [
+    "Q-S2",
+    "geant",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    2,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    0,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    2,
+    "uniform_unbounded"
+   ]
+  ],
+  "8": [
+   [
+    "Q-S2",
+    "geant",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    1,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    0,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    0,
+    "uniform_unbounded"
+   ]
+  ],
+  "9": [
+   [
+    "Q-S2",
+    "geant",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    2,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    1,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    2,
+    "uniform_unbounded"
+   ]
+  ],
+  "10": [
+   [
+    "Q-S1",
+    "geant",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    0,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    1,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    1,
+    "uniform_unbounded"
+   ]
+  ],
+  "11": [
+   [
+    "Q-S1",
+    "geant",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    0,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    0,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    0,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    1,
+    "uniform_unbounded"
+   ]
+  ],
+  "12": [
+   [
+    "Q-S1",
+    "geant",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    0,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    2,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    1,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    0,
+    "uniform_unbounded"
+   ]
+  ],
+  "13": [
+   [
+    "Q-S1",
+    "geant",
+    2,
+    "pr_keep"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    1,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    1,
+    "pr_keep_reservoir"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    1,
+    "pr_keep"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    2,
+    "pr_reservoir"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    2,
+    "uniform_unbounded"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    1,
+    "uniform_unbounded"
+   ]
+  ]
+ },
+ "estimate_per_batch": {
+  "1": {
+   "jobs": 12,
+   "container_makespan_s": 1920,
+   "kaggle_h": 2.08,
+   "kaggle_h_lo": 1.87,
+   "kaggle_h_hi": 2.35
+  },
+  "2": {
+   "jobs": 11,
+   "container_makespan_s": 1846,
+   "kaggle_h": 2.0,
+   "kaggle_h_lo": 1.79,
+   "kaggle_h_hi": 2.26
+  },
+  "3": {
+   "jobs": 11,
+   "container_makespan_s": 1838,
+   "kaggle_h": 1.99,
+   "kaggle_h_lo": 1.79,
+   "kaggle_h_hi": 2.25
+  },
+  "4": {
+   "jobs": 11,
+   "container_makespan_s": 2056,
+   "kaggle_h": 2.23,
+   "kaggle_h_lo": 2.0,
+   "kaggle_h_hi": 2.51
+  },
+  "5": {
+   "jobs": 11,
+   "container_makespan_s": 1836,
+   "kaggle_h": 1.99,
+   "kaggle_h_lo": 1.78,
+   "kaggle_h_hi": 2.24
+  },
+  "6": {
+   "jobs": 11,
+   "container_makespan_s": 1838,
+   "kaggle_h": 1.99,
+   "kaggle_h_lo": 1.79,
+   "kaggle_h_hi": 2.25
+  },
+  "7": {
+   "jobs": 11,
+   "container_makespan_s": 1864,
+   "kaggle_h": 2.02,
+   "kaggle_h_lo": 1.81,
+   "kaggle_h_hi": 2.28
+  },
+  "8": {
+   "jobs": 11,
+   "container_makespan_s": 1865,
+   "kaggle_h": 2.02,
+   "kaggle_h_lo": 1.81,
+   "kaggle_h_hi": 2.28
+  },
+  "9": {
+   "jobs": 11,
+   "container_makespan_s": 1865,
+   "kaggle_h": 2.02,
+   "kaggle_h_lo": 1.81,
+   "kaggle_h_hi": 2.28
+  },
+  "10": {
+   "jobs": 11,
+   "container_makespan_s": 2086,
+   "kaggle_h": 2.26,
+   "kaggle_h_lo": 2.03,
+   "kaggle_h_hi": 2.55
+  },
+  "11": {
+   "jobs": 11,
+   "container_makespan_s": 1886,
+   "kaggle_h": 2.04,
+   "kaggle_h_lo": 1.83,
+   "kaggle_h_hi": 2.31
+  },
+  "12": {
+   "jobs": 11,
+   "container_makespan_s": 2118,
+   "kaggle_h": 2.29,
+   "kaggle_h_lo": 2.06,
+   "kaggle_h_hi": 2.59
+  },
+  "13": {
+   "jobs": 11,
+   "container_makespan_s": 2078,
+   "kaggle_h": 2.25,
+   "kaggle_h_lo": 2.02,
+   "kaggle_h_hi": 2.54
+  }
+ },
+ "estimate_total_session_h": 27.2
+}

@@ -45,6 +45,13 @@ class EnvConfig:
     w_queue: float = 0.10
     r_hop: float = -0.02
     r_drop: float = -1.0
+    # Reward variant. "default": the Phase 1-4 reward above (per-hop queue penalty; only the last hop's
+    # latency enters the delivery reward). "latency": revision R1 (docs/research/REVISION_PROTOCOL.md), aligned
+    # with the evaluation's latency term: every hop costs w_hop_latency * (hop ticks / per-hop normaliser),
+    # hop ticks = queueing + propagation, so the undiscounted return of a delivered packet is
+    # r_deliver - w_hop_latency * total_latency / hop_norm; a drop still costs r_drop. No queue or hop-count term.
+    reward_mode: str = "default"
+    w_hop_latency: float = 0.1
     invalid_action: str = "raise"             # "raise" | "drop"
     arrival_chunk: int = 256
     # Fixed normalisers {capacity, latency, degree, hop} (see ``network.feature_norms``).
@@ -61,6 +68,8 @@ class RoutingEnv(gym.Env):
         super().__init__()
         self.inst = inst
         self.cfg = cfg or EnvConfig()
+        if self.cfg.reward_mode not in ("default", "latency"):
+            raise ValueError(f"unknown reward_mode {self.cfg.reward_mode!r}")
         self.n_node_feat = 6 if self.cfg.use_distance_feature else 5
         self.max_deg = inst.max_out_degree()
         self.observation_space = spaces.Graph(
@@ -201,15 +210,19 @@ class RoutingEnv(gym.Env):
         self.cur = int(inst.dst[a])
         self.visited[self.cur] = True
         h = min(1.0, t / self.hop_norm)
+        lat_cost = cfg.w_hop_latency * t / self.hop_norm          # used by reward_mode "latency" only
         if self.cur == self.dst:
-            r = cfg.r_deliver - cfg.w_latency_deliver * h - cfg.w_queue * qn
+            if cfg.reward_mode == "latency":
+                r = cfg.r_deliver - lat_cost
+            else:
+                r = cfg.r_deliver - cfg.w_latency_deliver * h - cfg.w_queue * qn
             return self._terminal(r, "delivered", arc=a, q_norm=qn, hop_ticks=t)
         if self.hops >= self.h_max:
             return self._terminal(cfg.r_drop, "hmax", arc=a, q_norm=qn, hop_ticks=t)
         obs, info = self._observe()
         if not info["action_mask"].any():
             return self._terminal(cfg.r_drop, "dead_end", arc=a, q_norm=qn, hop_ticks=t)
-        r = cfg.r_hop - cfg.w_queue * qn
+        r = -lat_cost if cfg.reward_mode == "latency" else cfg.r_hop - cfg.w_queue * qn
         info.update(arc=a, q_norm=qn, hop_ticks=t)
         return obs, float(r), False, False, info
 

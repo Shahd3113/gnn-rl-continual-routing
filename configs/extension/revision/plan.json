@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "rev_arch_sage": {
+   "jobs": 36,
+   "batches": 2,
+   "session_h": 3.6,
+   "max_batch_h": 2.0
+  },
+  "rev_reward_latency": {
+   "jobs": 36,
+   "batches": 2,
+   "session_h": 3.6,
+   "max_batch_h": 2.0
+  },
+  "rev_arch_gat": {
+   "jobs": 36,
+   "batches": 2,
+   "session_h": 4.2,
+   "max_batch_h": 2.3
+  },
+  "rev_arch_mlp": {
+   "jobs": 36,
+   "batches": 2,
+   "session_h": 3.6,
+   "max_batch_h": 2.0
+  },
+  "rev_dfr_ablation": {
+   "jobs": 108,
+   "batches": 5,
+   "session_h": 8.7,
+   "max_batch_h": 1.74
+  },
+  "rev_pr_factorial": {
+   "jobs": 144,
+   "batches": 13,
+   "session_h": 27.2,
+   "max_batch_h": 2.29
+  },
+  "rev_chain": {
+   "jobs": 144,
+   "batches": 12,
+   "session_h": 24.5,
+   "max_batch_h": 2.2
+  }
+ },
+ "total_session_h": 75.4,
+ "ratio": [
+  3.5,
+  3.9,
+  4.4
+ ]
+}
