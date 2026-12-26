@@ -196,13 +196,17 @@ def test_bundled_inputs_verify():
 
 
 def test_analyze_revision_secondary_metrics(tmp_path):
-    """Regression: R1/R6a also read stage0 and stage0_lat; each contrast must use the named metric
-    (a duplicate "acc_final" column made the analysis fail on Kaggle). Synthetic numbers, not results."""
+    """Regressions seen on Kaggle: (1) R1/R6a also read stage0 and stage0_lat, and each contrast must use the named
+    metric (a duplicate "acc_final" column made the analysis fail); (2) without rev_chain runs, the R3 check met only
+    empty Q-CUM frames and failed. Synthetic numbers, not results."""
     rng = np.random.default_rng(0)
     for i, v in enumerate(["rev_arch_sage", "rev_reward_latency", "rev_arch_gat"]):
         d = tmp_path / "pool" / f"20260101T00000{i}Z_seed0_{v}"
         (d / "runs").mkdir(parents=True)
         (d / "config.yaml").write_text(f"variant: {v}\n")
+        # non-chain runs also write sequence_magnitudes.csv (no Q-CUM rows): the R3 check must then be empty
+        pd.DataFrame([{"sequence": "Q-S1", "family": "abilene", "stage": k, "M_from_base": 0.1 * k} for k in (1, 2)]
+                     ).to_csv(d / "sequence_magnitudes.csv", index=False)
         for s in ["Q-S1", "Q-S2", "Q-S3", "Q-MIX"]:
             for f in ["abilene", "geant", "germany50"]:
                 for seed in range(3):
@@ -222,6 +226,7 @@ def test_analyze_revision_secondary_metrics(tmp_path):
     r = pd.read_csv(out / "per_run.csv")
     assert set(t[t.item == "R1"].metric) == {"acc_final", "stage0", "stage0_lat"}
     assert set(t[t.item == "R6a"].metric) == {"acc_final", "stage0"}
+    assert json.loads((out / "summary.json").read_text())["r3_manipulation_check"] == {}
     for m in ["acc_final", "stage0", "stage0_lat"]:
         w = r.pivot_table(index=["sequence", "family", "seed"], columns="variant", values=m)
         got = t[(t.item == "R1") & (t.metric == m)].mean_diff.iloc[0]

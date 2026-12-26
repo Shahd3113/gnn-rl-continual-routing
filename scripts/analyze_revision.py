@@ -163,10 +163,11 @@ def main() -> None:
     for f in Path(args.runs).rglob("sequence_magnitudes.csv"):
         m = pd.read_csv(f)
         mags.append(m[m.sequence.str.startswith("Q-CUM")])
-    if mags:
-        m = pd.concat(mags).drop_duplicates(subset=["sequence", "family", "stage"])
-        rho = m.groupby(["sequence", "family"]).apply(lambda g: g.stage.corr(g.M_from_base, method="spearman"),
-                                                      include_groups=False)
+    m = pd.concat(mags) if mags else pd.DataFrame()
+    if len(m):      # only Q-CUM rows count: the other variants' sequence_magnitudes.csv files give an empty frame
+        m = m.drop_duplicates(subset=["sequence", "family", "stage"])
+        rho = pd.Series({k: g.stage.corr(g.M_from_base, method="spearman")
+                         for k, g in m.groupby(["sequence", "family"])}, dtype=float)
         mc = {"sequences": int(len(rho)), "positive_spearman": int((rho > 0).sum()),
               "mean_M_from_base_stage1": float(m[m.stage == 1].M_from_base.mean()),
               "mean_M_from_base_last": float(m[m.stage == m.stage.max()].M_from_base.mean()),

@@ -802,3 +802,16 @@ Validation in the development container, without the real run:
   setting changed; batch outputs are unaffected and need no rerun.
 - Test: `test_analyze_revision_secondary_metrics` (synthetic runs) fails on the old code and passes on the new one;
   it checks that every R1/R6a contrast equals the mean paired difference of the named metric.
+
+## 2026-12-26: second fix in `scripts/analyze_revision.py` (R3 manipulation check)
+
+- Symptom: the second Kaggle run of `rev_analyze` (without the `rev_chain` runs) stopped with
+  `TypeError: cannot convert the series to <class 'int'>` in the R3 manipulation check.
+- Cause: the bundled Phase 3 run and the non-chain revision runs also hold `sequence_magnitudes.csv` files with no
+  `Q-CUM` rows; their empty frames were still passed to `groupby().apply()`, which then returns a DataFrame, not a
+  Series, under the pandas version on Kaggle (2.3.3).
+- Fix: compute the check only when there are `Q-CUM` rows, and build the per-sequence Spearman values explicitly.
+  The check itself (stage vs `M_from_base`, >= 8 of 12 positive, last stage above stage 1) is unchanged.
+- Tests: the regression test now also writes such files; reproduced with pandas 2.3.3 (fails on the old code) and
+  checked with pandas 2.3.3 and 3.0.5 on synthetic pools with all variants, without `rev_chain` and
+  `rev_reward_latency`, and without `rev_chain`.
