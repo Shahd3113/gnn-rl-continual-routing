@@ -1,0 +1,54 @@
+item     metric                                                           contrast  n_clusters  mean_diff  cluster_ci_lo  cluster_ci_hi  p_signflip_holm             reading  cross_platform
+  R1  acc_final                 rev_reward_latency:uniform - rev_arch_sage:uniform          12     0.0018        -0.0136         0.0148           0.8228 no clear difference           False
+  R1     stage0                 rev_reward_latency:uniform - rev_arch_sage:uniform          12     0.0137         0.0089         0.0184           0.0005              higher           False
+  R1 stage0_lat                 rev_reward_latency:uniform - rev_arch_sage:uniform          12     0.0137         0.0089         0.0184           0.0005              higher           False
+  R3  acc_final                                   rev_chain:uniform - rev_chain:ft          12     0.0022        -0.0021         0.0071           1.0000 no clear difference           False
+  R3  acc_final                                       rev_chain:dfr - rev_chain:ft          12    -0.0015        -0.0035         0.0004           0.6973 no clear difference           False
+  R3  acc_final                                  rev_chain:dfr - rev_chain:uniform          12    -0.0037        -0.0076        -0.0002           0.5127 no clear difference           False
+  R3  acc_final                                   rev_chain:pr - rev_chain:uniform          12     0.0010        -0.0078         0.0094           1.0000 no clear difference           False
+  R3  acc_final                                       rev_chain:pr - rev_chain:dfr          12     0.0047        -0.0049         0.0151           1.0000 no clear difference           False
+  R5  acc_final rev_pr_factorial:pr_keep_reservoir - rev_pr_factorial:pr_reservoir          12    -0.0040        -0.0214         0.0104           1.0000 no clear difference           False
+  R5  acc_final      rev_pr_factorial:pr_keep_reservoir - rev_pr_factorial:pr_keep          12    -0.0097        -0.0165        -0.0030           0.1582 no clear difference           False
+  R5  acc_final                                   rev_pr_factorial:pr_keep - pr:pr          12    -0.0013        -0.0159         0.0147           1.0000 no clear difference            True
+  R5  acc_final                              rev_pr_factorial:pr_reservoir - pr:pr          12    -0.0069        -0.0166         0.0017           0.5303 no clear difference            True
+  R5  acc_final                    rev_pr_factorial:uniform_unbounded - p3:uniform          12     0.0072         0.0000         0.0179           0.4238 no clear difference            True
+  R5  acc_final               rev_pr_factorial:pr_keep_reservoir - matched:uniform          12    -0.0131        -0.0274        -0.0010           0.4028 no clear difference           False
+ R6a  acc_final                       rev_arch_gat:uniform - rev_arch_sage:uniform          12    -0.0166        -0.0317        -0.0033           0.0576 no clear difference           False
+ R6a  acc_final                       rev_arch_mlp:uniform - rev_arch_sage:uniform          12    -0.0224        -0.0412        -0.0073           0.0234               lower           False
+ R6a     stage0                       rev_arch_gat:uniform - rev_arch_sage:uniform          12     0.0013        -0.0015         0.0041           0.4326 no clear difference           False
+ R6a     stage0                       rev_arch_mlp:uniform - rev_arch_sage:uniform          12     0.0094         0.0053         0.0140           0.0010              higher           False
+ R6b  acc_final             rev_dfr_ablation:dfr_drift - rev_dfr_ablation:dfr_flat          12     0.0003        -0.0024         0.0032           1.0000 no clear difference           False
+ R6b  acc_final            rev_dfr_ablation:dfr_forget - rev_dfr_ablation:dfr_flat          12     0.0034        -0.0040         0.0135           1.0000 no clear difference           False
+ R6b  acc_final           rev_dfr_ablation:dfr_drift - rev_dfr_ablation:dfr_forget          12    -0.0031        -0.0112         0.0032           1.0000 no clear difference           False
+ R6b  acc_final                             rev_dfr_ablation:dfr_flat - p3:uniform          12    -0.0024        -0.0149         0.0089           1.0000 no clear difference            True
+{
+ "checks": {
+  "jobs": 540,
+  "per_variant_arm": {
+   "rev_arch_gat:uniform": 36,
+   "rev_arch_mlp:uniform": 36,
+   "rev_arch_sage:uniform": 36,
+   "rev_chain:dfr": 36,
+   "rev_chain:ft": 36,
+   "rev_chain:pr": 36,
+   "rev_chain:uniform": 36,
+   "rev_dfr_ablation:dfr_drift": 36,
+   "rev_dfr_ablation:dfr_flat": 36,
+   "rev_dfr_ablation:dfr_forget": 36,
+   "rev_pr_factorial:pr_keep": 36,
+   "rev_pr_factorial:pr_keep_reservoir": 36,
+   "rev_pr_factorial:pr_reservoir": 36,
+   "rev_pr_factorial:uniform_unbounded": 36,
+   "rev_reward_latency:uniform": 36
+  },
+  "sequence_hash_conflicts": 0
+ },
+ "r3_manipulation_check": {
+  "sequences": 12,
+  "positive_spearman": 9,
+  "mean_M_from_base_stage1": 0.05558478039032178,
+  "mean_M_from_base_last": 0.2194127195312191,
+  "passed": true
+ }
+}
+results: /tmp/few-continual-graph-rl/results/analysis_revision/20261226T064714Z_seed0

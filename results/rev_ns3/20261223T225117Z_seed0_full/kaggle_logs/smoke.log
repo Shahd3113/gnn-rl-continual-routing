@@ -1,0 +1,17 @@
+ns-3 abilene_x1: 131 flows, setup 19s, total 20s
+  abilene_x1: 6 probe paths, max util 0.85, ns-3 background loss 0.0000 | elapsed 26s
+                   paths  spearman  median_abs_rel_err  mean_fast  mean_ns3  ns3_bg_loss
+family  load_mult                                                                       
+abilene 1.0          6.0     0.912               0.004     12.375    12.353          0.0
+{
+ "R2a_spearman": 0.9121593238215745,
+ "R2b_median_abs_rel_err": 0.004154853019291915,
+ "R2c_sign_agreement": NaN,
+ "R2c_pairs_nontied": 0,
+ "R2c_pairs_policy_differs": 0,
+ "paths": 6,
+ "paths_missing_ns3": 0,
+ "verdict": "SMOKE (code-path check, not a result)",
+ "seconds": 25.7
+}
+results: /tmp/ns3_smoke

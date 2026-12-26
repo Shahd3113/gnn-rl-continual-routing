@@ -1,0 +1,139 @@
+{
+ "row": {
+  "sequence": "Q-MIX",
+  "family": "geant",
+  "method": "uniform",
+  "base_method": "uniform",
+  "seed": 2,
+  "acc_final": 0.770425759619909,
+  "forgetting_mean": 0.04256687539977381,
+  "forgetting_max": 0.08049440356052928,
+  "forgetting_base": 0.08049440356052928,
+  "bwt": -0.03928767872249622,
+  "zero_shot_mean": 0.6928789275085921,
+  "learned_mean": 0.773995496032913,
+  "absorption_mean": 0.8775029898150354,
+  "one_step_forgetting_mean": 0.04487487744101054,
+  "base_final": 0.8695231958762887,
+  "acc_final_delivery": 0.954691997697179,
+  "forgetting_mean_delivery": 0.009809523809523824,
+  "forgetting_max_delivery": 0.030000000000000027,
+  "forgetting_base_delivery": 0.0,
+  "bwt_delivery": -0.008809523809523823,
+  "zero_shot_mean_delivery": 0.9246303972366148,
+  "learned_mean_delivery": 0.9544399210461385,
+  "absorption_mean_delivery": 0.9674855485310166,
+  "one_step_forgetting_mean_delivery": 0.009809523809523824,
+  "base_final_delivery": 1.0,
+  "adapt_steps_mean": 819.2,
+  "adapt_steps_combined_mean": 4096.0,
+  "adapt_steps_stage1": 4096.0,
+  "adapt_steps_stage2": 0.0,
+  "adapt_steps_stage3": 0.0,
+  "adapt_steps_stage4": 0.0,
+  "adapt_steps_stage5": 0.0,
+  "adapt_steps_combined_stage1": 12288.0,
+  "adapt_steps_combined_stage2": 8192.0,
+  "adapt_steps_combined_stage3": 0.0,
+  "adapt_steps_combined_stage4": 0.0,
+  "adapt_steps_combined_stage5": 0.0,
+  "env_steps_total": 204800,
+  "stored_scenarios": 160,
+  "seconds": 845.9,
+  "wall_seconds": 845.9,
+  "pretrained": "/tmp/few-continual-graph-rl/results/continual/20261224T234927Z_seed0_rev_arch_gat/pretrained/geant/seed2/model.pt"
+ },
+ "config": {
+  "method": "uniform",
+  "stage_steps": 40960,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_stage": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "test_episodes": 200,
+  "val_episodes": 50,
+  "eval_every_updates": 2,
+  "eval_width": 32,
+  "pr_period": 2,
+  "pr_steps": 300000,
+  "pr_eval_every_updates": 10,
+  "pr_reinit": true,
+  "pr_memory": "unbounded",
+  "ppo": {
+   "num_envs": 16,
+   "num_steps": 128
+  }
+ },
+ "env_config": {
+  "k_hops": 2,
+  "use_distance_feature": true,
+  "target_max_util": 0.6,
+  "p_fail": 0.0,
+  "failure_resample_every": 1,
+  "warmup_ticks": 200,
+  "hmax_factor": 4,
+  "hmax_cap": 50,
+  "r_deliver": 1.0,
+  "w_latency_deliver": 0.01,
+  "w_queue": 0.1,
+  "r_hop": -0.02,
+  "r_drop": -1.0,
+  "reward_mode": "default",
+  "w_hop_latency": 0.1,
+  "invalid_action": "raise",
+  "arrival_chunk": 256,
+  "norms": {
+   "capacity": 16.0,
+   "latency": 68.0,
+   "degree": 16.0,
+   "hop": 101.0
+  }
+ },
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "geant",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "geant_mix1",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+capacity_redraw=0.5+mass_reassignment=0.25",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "geant_mix2",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.2+capacity_redraw=0.25+hotspot=8.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 3,
+   "regime": "geant_mix3",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+capacity_redraw=0.5+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 4,
+   "regime": "geant_mix4",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.2+latency_rescale=0.5+mass_reassignment=0.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 5,
+   "regime": "geant_mix5",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+latency_rescale=0.5+hotspot=4.0",
+   "bin": "composed"
+  }
+ ]
+}

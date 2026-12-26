@@ -1,0 +1,31 @@
+{
+  "experiment": "analysis_revision",
+  "run_id": "20261226T064714Z_seed0",
+  "seed": 0,
+  "utc_start": "2026-12-26T06:47:14.653265+00:00",
+  "git_commit": "unavailable",
+  "code_hash": "30087ec9b271308d",
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "networkx": "3.7",
+    "gymnasium": "1.2.0",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.3",
+    "torch": "2.11.0+cpu",
+    "torch_geometric": "2.8.1",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "shap": "0.54.1",
+    "matplotlib": "3.10.0"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "utc_end": "2026-12-26T06:47:17.497816+00:00",
+  "jobs": 540
+}

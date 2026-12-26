@@ -1,0 +1,66 @@
+{
+ "name": "Q-CUM-S1",
+ "family": "germany50",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "germany50",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "germany50_q-cum-s1_1",
+   "shift": "S1",
+   "generator": "remove_nodes",
+   "magnitude_param": 0.2,
+   "parent": "germany50",
+   "M_calibration_from_R0": 0.0490890481064483,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 2,
+   "regime": "germany50_q-cum-s1_2",
+   "shift": "S1",
+   "generator": "add_nodes",
+   "magnitude_param": 0.1,
+   "parent": "germany50_q-cum-s1_1",
+   "M_calibration_from_R0": 0.0508474576271188,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 3,
+   "regime": "germany50_q-cum-s1_3",
+   "shift": "S1",
+   "generator": "add_links",
+   "magnitude_param": 0.05,
+   "parent": "germany50_q-cum-s1_2",
+   "M_calibration_from_R0": 0.048780487804878,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 4,
+   "regime": "germany50_q-cum-s1_4",
+   "shift": "S1",
+   "generator": "add_nodes",
+   "magnitude_param": 0.05,
+   "parent": "germany50_q-cum-s1_3",
+   "M_calibration_from_R0": 0.0526729559748427,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 5,
+   "regime": "germany50_q-cum-s1_5",
+   "shift": "S1",
+   "generator": "add_nodes",
+   "magnitude_param": 0.05,
+   "parent": "germany50_q-cum-s1_4",
+   "M_calibration_from_R0": 0.0509296685529505,
+   "bin_requested": "medium",
+   "cumulative": true
+  }
+ ]
+}

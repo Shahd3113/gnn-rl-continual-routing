@@ -1,0 +1,132 @@
+{
+ "status": "POST-HOC (not pre-registered); readings of analyze_revision.py unchanged",
+ "r1_holm_across_metrics": {
+  "acc_final": {
+   "p_exact": 0.82275390625,
+   "p_holm_protocol": 0.82275390625,
+   "cluster_ci": [
+    -0.013610071223332,
+    0.0148022804565362
+   ]
+  },
+  "stage0": {
+   "p_exact": 0.00048828125,
+   "p_holm_protocol": 0.00146484375,
+   "cluster_ci": [
+    0.0088744192455673,
+    0.0183749959018761
+   ]
+  },
+  "stage0_lat": {
+   "p_exact": 0.00048828125,
+   "p_holm_protocol": 0.00146484375,
+   "cluster_ci": [
+    0.0088744192455673,
+    0.0183749959018761
+   ]
+  }
+ },
+ "stage0_unit": {
+  "stage0_constant_across_sequences": {
+   "rev_arch_sage": true,
+   "rev_reward_latency": true,
+   "rev_arch_gat": true,
+   "rev_arch_mlp": true
+  },
+  "stage0_equals_stage0_lat": true,
+  "r1": {
+   "contrast": "rev_reward_latency:uniform - rev_arch_sage:uniform",
+   "metric": "stage0",
+   "n_policies": 9,
+   "mean_diff": 0.013693092158822529,
+   "policies_positive": 8,
+   "policy_ci_lo": 0.007859763462083193,
+   "policy_ci_hi": 0.018978520894058156,
+   "p_signflip_policies": 0.01171875,
+   "family_means": {
+    "abilene": 0.014240168839628716,
+    "geant": 0.02305689964492974,
+    "germany50": 0.003782207991909129
+   },
+   "p_signflip_families": 0.25,
+   "p_holm_with_r1_acc_final": 0.03515625
+  },
+  "r6a": [
+   {
+    "contrast": "rev_arch_gat:uniform - rev_arch_sage:uniform",
+    "metric": "stage0",
+    "n_policies": 9,
+    "mean_diff": 0.0012661615303350355,
+    "policies_positive": 5,
+    "policy_ci_lo": -0.0023291508132064613,
+    "policy_ci_hi": 0.005080544234983966,
+    "p_signflip_policies": 0.55078125,
+    "family_means": {
+     "abilene": 0.008494385758893608,
+     "geant": -0.00177446533189111,
+     "germany50": -0.0029214358359973915
+    },
+    "p_signflip_families": 1.0,
+    "p_holm_r6a_stage0": 0.55078125
+   },
+   {
+    "contrast": "rev_arch_mlp:uniform - rev_arch_sage:uniform",
+    "metric": "stage0",
+    "n_policies": 9,
+    "mean_diff": 0.009381426073915282,
+    "policies_positive": 9,
+    "policy_ci_lo": 0.004485223498680724,
+    "policy_ci_hi": 0.014677614675739902,
+    "p_signflip_policies": 0.00390625,
+    "family_means": {
+     "abilene": 0.0004433934988228305,
+     "geant": 0.018866103248693755,
+     "germany50": 0.008834781474229262
+    },
+    "p_signflip_families": 0.25,
+    "p_holm_r6a_stage0": 0.0078125
+   }
+  ]
+ },
+ "r3_profile": {
+  "spearman": {
+   "Q-CUM-MIX/abilene": 0.19999999999999998,
+   "Q-CUM-MIX/geant": 0.7999999999999999,
+   "Q-CUM-MIX/germany50": 0.7,
+   "Q-CUM-S1/abilene": 0.3,
+   "Q-CUM-S1/geant": 0.09999999999999999,
+   "Q-CUM-S1/germany50": 0.7,
+   "Q-CUM-S2/abilene": 0.6668859288553501,
+   "Q-CUM-S2/geant": -0.6668859288553501,
+   "Q-CUM-S2/germany50": 0.49999999999999994,
+   "Q-CUM-S3/abilene": -0.09999999999999999,
+   "Q-CUM-S3/geant": 0.3,
+   "Q-CUM-S3/germany50": -0.09999999999999999
+  },
+  "median_spearman": 0.3,
+  "positive": 9,
+  "last_stage_below_stage1": 3
+ },
+ "r2_queueing": {
+  "paths": 1080,
+  "mean_static_delay": 9.45648148148148,
+  "queueing_share_fast": 0.026583029713061358,
+  "spearman_queueing_part": 0.8693452011453707,
+  "mean_queueing_by_load": {
+   "0.6": {
+    "fast": 0.0664166666666666,
+    "ns3": 0.14915726384629674
+   },
+   "1.0": {
+    "fast": 0.25042592592592583,
+    "ns3": 0.31157955635954004
+   },
+   "1.1": {
+    "fast": 0.45789814814814805,
+    "ns3": 0.5126512617987883
+   }
+  },
+  "ns3_probe_losses": 0,
+  "ns3_background_loss_max": 0.0
+ }
+}

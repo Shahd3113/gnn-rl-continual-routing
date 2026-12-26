@@ -815,3 +815,13 @@ Validation in the development container, without the real run:
 - Tests: the regression test now also writes such files; reproduced with pandas 2.3.3 (fails on the old code) and
   checked with pandas 2.3.3 and 3.0.5 on synthetic pools with all variants, without `rev_chain` and
   `rev_reward_latency`, and without `rev_chain`.
+
+## 2026-12-26: revision results imported and verified
+
+- Imported the Kaggle outputs (38 batch runs, pooled analysis, ns-3 validation) with SHA-256 checks; the duplicated
+  Phase 3 sequence copies of the non-chain runs were omitted after a byte-identity check (see
+  `results/analysis_revision/20261226T064714Z_seed0/IMPORT_MANIFEST.json`).
+- Verified code hashes, batch contents, configs and job completeness; reproduced the pooled analysis exactly.
+- Added `scripts/analyze_revision_posthoc.py` (POST-HOC, labelled as such): R1 Holm across metrics as the protocol
+  states, stage-0 contrasts at the level of the 9 distinct policies, R3 drift profile, R2 queueing share.
+- Results: `docs/research/REVISION_RESULTS.md`.

@@ -1,0 +1,66 @@
+{
+ "name": "Q-CUM-MIX",
+ "family": "geant",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "geant",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "geant_q-cum-mix_1",
+   "shift": "S1",
+   "generator": "srlg_failure",
+   "magnitude_param": 0.1,
+   "parent": "geant",
+   "M_calibration_from_R0": 0.039369580353187,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 2,
+   "regime": "geant_q-cum-mix_2",
+   "shift": "S2",
+   "generator": "latency_rescale",
+   "magnitude_param": 0.25,
+   "parent": "geant_q-cum-mix_1",
+   "M_calibration_from_R0": 0.0400448053766453,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 3,
+   "regime": "geant_q-cum-mix_3",
+   "shift": "S3",
+   "generator": "mass_reassignment",
+   "magnitude_param": 1.0,
+   "parent": "geant_q-cum-mix_2",
+   "M_calibration_from_R0": 0.050462249614792,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 4,
+   "regime": "geant_q-cum-mix_4",
+   "shift": "S1",
+   "generator": "remove_nodes",
+   "magnitude_param": 0.1,
+   "parent": "geant_q-cum-mix_3",
+   "M_calibration_from_R0": 0.0409836065573769,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 5,
+   "regime": "geant_q-cum-mix_5",
+   "shift": "S2",
+   "generator": "latency_rescale",
+   "magnitude_param": 0.25,
+   "parent": "geant_q-cum-mix_4",
+   "M_calibration_from_R0": 0.0336286749899316,
+   "bin_requested": "medium",
+   "cumulative": true
+  }
+ ]
+}

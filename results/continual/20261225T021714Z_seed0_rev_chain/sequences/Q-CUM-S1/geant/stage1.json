@@ -1,0 +1,258 @@
+{
+ "name": "geant_q-cum-s1_1",
+ "family": "geant",
+ "demand_scale": 0.00011705704754290455,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 0,
+  "capacity_max": 8,
+  "demand": "real TM, mean over the valid train-split matrices",
+  "source": "geant",
+  "provenance": {
+   "topology": "geant",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "derived from real node coordinates (great-circle / fibre speed)",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_nodes",
+  "params": {
+   "fraction": 0.1
+  },
+  "target_count": 2,
+  "achieved_count": 2,
+  "achieved_fraction": 0.09090909090909091,
+  "unit": "nodes",
+  "removed": [
+   "fr1.fr",
+   "hu1.hu"
+  ],
+  "parent": "geant",
+  "chain": true
+ },
+ "topo": {
+  "name": "geant_rmN0.1",
+  "nodes": [
+   "at1.at",
+   "be1.be",
+   "ch1.ch",
+   "cz1.cz",
+   "de1.de",
+   "es1.es",
+   "gr1.gr",
+   "hr1.hr",
+   "ie1.ie",
+   "il1.il",
+   "it1.it",
+   "lu1.lu",
+   "nl1.nl",
+   "ny1.ny",
+   "pl1.pl",
+   "pt1.pt",
+   "se1.se",
+   "si1.si",
+   "sk1.sk",
+   "uk1.uk"
+  ],
+  "edges": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    0,
+    17
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    18
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    7,
+    17
+   ],
+   [
+    8,
+    19
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    12,
+    19
+   ],
+   [
+    13,
+    19
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    15,
+    19
+   ],
+   [
+    16,
+    19
+   ]
+  ],
+  "lonlat": [
+   [
+    16.3729,
+    48.2091
+   ],
+   [
+    4.3518,
+    50.8469
+   ],
+   [
+    6.1399,
+    46.2038
+   ],
+   [
+    14.4423,
+    50.0785
+   ],
+   [
+    8.6842,
+    50.1122
+   ],
+   [
+    -3.7033,
+    40.4167
+   ],
+   [
+    23.5808,
+    37.9778
+   ],
+   [
+    15.9644,
+    45.8071
+   ],
+   [
+    -6.2573,
+    53.3416
+   ],
+   [
+    34.8097,
+    32.0714
+   ],
+   [
+    9.19,
+    45.4642
+   ],
+   [
+    6.1296,
+    49.6112
+   ],
+   [
+    4.9407,
+    52.3236
+   ],
+   [
+    -73.94384,
+    40.6698
+   ],
+   [
+    16.8874,
+    52.3963
+   ],
+   [
+    -9.1363,
+    38.7073
+   ],
+   [
+    17.8742,
+    59.3617
+   ],
+   [
+    14.5148,
+    46.0574
+   ],
+   [
+    17.1297,
+    48.1531
+   ],
+   [
+    -0.1264,
+    51.5086
+   ]
+  ],
+  "capacity": null,
+  "provenance": {
+   "source": "SNDlib",
+   "file": "/home/user/few-continual-graph-rl/data/extracted/sndlib-networks-native/sndlib-networks-native/geant.txt",
+   "unit": "MBITPERSEC",
+   "capacity": "absent in source -> synthetic later",
+   "geography": "real (node coordinates)"
+  }
+ }
+}

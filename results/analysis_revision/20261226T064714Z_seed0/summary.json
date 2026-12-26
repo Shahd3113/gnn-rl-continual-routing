@@ -1,0 +1,275 @@
+{
+ "checks": {
+  "jobs": 540,
+  "per_variant_arm": {
+   "rev_arch_gat:uniform": 36,
+   "rev_arch_mlp:uniform": 36,
+   "rev_arch_sage:uniform": 36,
+   "rev_chain:dfr": 36,
+   "rev_chain:ft": 36,
+   "rev_chain:pr": 36,
+   "rev_chain:uniform": 36,
+   "rev_dfr_ablation:dfr_drift": 36,
+   "rev_dfr_ablation:dfr_flat": 36,
+   "rev_dfr_ablation:dfr_forget": 36,
+   "rev_pr_factorial:pr_keep": 36,
+   "rev_pr_factorial:pr_keep_reservoir": 36,
+   "rev_pr_factorial:pr_reservoir": 36,
+   "rev_pr_factorial:uniform_unbounded": 36,
+   "rev_reward_latency:uniform": 36
+  },
+  "sequence_hash_conflicts": 0
+ },
+ "r3_manipulation_check": {
+  "sequences": 12,
+  "positive_spearman": 9,
+  "mean_M_from_base_stage1": 0.05558478039032178,
+  "mean_M_from_base_last": 0.2194127195312191,
+  "passed": true
+ },
+ "readings": [
+  {
+   "item": "R1",
+   "metric": "acc_final",
+   "contrast": "rev_reward_latency:uniform - rev_arch_sage:uniform",
+   "mean_diff": 0.001849522365174972,
+   "cluster_ci_lo": -0.013610071223332028,
+   "cluster_ci_hi": 0.014802280456536214,
+   "p_signflip_holm": 0.82275390625,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R1",
+   "metric": "stage0",
+   "contrast": "rev_reward_latency:uniform - rev_arch_sage:uniform",
+   "mean_diff": 0.013693092158822529,
+   "cluster_ci_lo": 0.008874419245567379,
+   "cluster_ci_hi": 0.018374995901876134,
+   "p_signflip_holm": 0.00048828125,
+   "reading": "higher",
+   "cross_platform": false
+  },
+  {
+   "item": "R1",
+   "metric": "stage0_lat",
+   "contrast": "rev_reward_latency:uniform - rev_arch_sage:uniform",
+   "mean_diff": 0.013693092158822529,
+   "cluster_ci_lo": 0.008874419245567379,
+   "cluster_ci_hi": 0.018374995901876134,
+   "p_signflip_holm": 0.00048828125,
+   "reading": "higher",
+   "cross_platform": false
+  },
+  {
+   "item": "R3",
+   "metric": "acc_final",
+   "contrast": "rev_chain:uniform - rev_chain:ft",
+   "mean_diff": 0.002168669231869039,
+   "cluster_ci_lo": -0.002104288299063642,
+   "cluster_ci_hi": 0.0070691318497632764,
+   "p_signflip_holm": 1.0,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R3",
+   "metric": "acc_final",
+   "contrast": "rev_chain:dfr - rev_chain:ft",
+   "mean_diff": -0.0015303909143381102,
+   "cluster_ci_lo": -0.0034799073898830247,
+   "cluster_ci_hi": 0.0004226681647152759,
+   "p_signflip_holm": 0.697265625,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R3",
+   "metric": "acc_final",
+   "contrast": "rev_chain:dfr - rev_chain:uniform",
+   "mean_diff": -0.0036990601462071494,
+   "cluster_ci_lo": -0.007635313485294477,
+   "cluster_ci_hi": -0.00023477086335046924,
+   "p_signflip_holm": 0.5126953125,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R3",
+   "metric": "acc_final",
+   "contrast": "rev_chain:pr - rev_chain:uniform",
+   "mean_diff": 0.0010374833615427767,
+   "cluster_ci_lo": -0.00777718335647423,
+   "cluster_ci_hi": 0.009393876553226184,
+   "p_signflip_holm": 1.0,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R3",
+   "metric": "acc_final",
+   "contrast": "rev_chain:pr - rev_chain:dfr",
+   "mean_diff": 0.004736543507749926,
+   "cluster_ci_lo": -0.004919046416894756,
+   "cluster_ci_hi": 0.015107295401627502,
+   "p_signflip_holm": 1.0,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R5",
+   "metric": "acc_final",
+   "contrast": "rev_pr_factorial:pr_keep_reservoir - rev_pr_factorial:pr_reservoir",
+   "mean_diff": -0.0040423859907851205,
+   "cluster_ci_lo": -0.02135100736160079,
+   "cluster_ci_hi": 0.010431370830495364,
+   "p_signflip_holm": 1.0,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R5",
+   "metric": "acc_final",
+   "contrast": "rev_pr_factorial:pr_keep_reservoir - rev_pr_factorial:pr_keep",
+   "mean_diff": -0.009676398671642987,
+   "cluster_ci_lo": -0.016484491402062835,
+   "cluster_ci_hi": -0.0030008465130800482,
+   "p_signflip_holm": 0.158203125,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R5",
+   "metric": "acc_final",
+   "contrast": "rev_pr_factorial:pr_keep - pr:pr",
+   "mean_diff": -0.0012877355820472497,
+   "cluster_ci_lo": -0.015907713703893434,
+   "cluster_ci_hi": 0.014662462230699608,
+   "p_signflip_holm": 1.0,
+   "reading": "no clear difference",
+   "cross_platform": true
+  },
+  {
+   "item": "R5",
+   "metric": "acc_final",
+   "contrast": "rev_pr_factorial:pr_reservoir - pr:pr",
+   "mean_diff": -0.006921748262905116,
+   "cluster_ci_lo": -0.01662510267884448,
+   "cluster_ci_hi": 0.001669318311047663,
+   "p_signflip_holm": 0.5302734375,
+   "reading": "no clear difference",
+   "cross_platform": true
+  },
+  {
+   "item": "R5",
+   "metric": "acc_final",
+   "contrast": "rev_pr_factorial:uniform_unbounded - p3:uniform",
+   "mean_diff": 0.007245721377479743,
+   "cluster_ci_lo": 1.0506365640030849e-05,
+   "cluster_ci_hi": 0.017899550993552102,
+   "p_signflip_holm": 0.423828125,
+   "reading": "no clear difference",
+   "cross_platform": true
+  },
+  {
+   "item": "R5",
+   "metric": "acc_final",
+   "contrast": "rev_pr_factorial:pr_keep_reservoir - matched:uniform",
+   "mean_diff": -0.013120399130692573,
+   "cluster_ci_lo": -0.02738447972739538,
+   "cluster_ci_hi": -0.000998554925562282,
+   "p_signflip_holm": 0.40283203125,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R6a",
+   "metric": "acc_final",
+   "contrast": "rev_arch_gat:uniform - rev_arch_sage:uniform",
+   "mean_diff": -0.016636008829010375,
+   "cluster_ci_lo": -0.03168438315570629,
+   "cluster_ci_hi": -0.003322330862710802,
+   "p_signflip_holm": 0.0576171875,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R6a",
+   "metric": "acc_final",
+   "contrast": "rev_arch_mlp:uniform - rev_arch_sage:uniform",
+   "mean_diff": -0.022398182141199378,
+   "cluster_ci_lo": -0.04115052145502921,
+   "cluster_ci_hi": -0.007291907070804893,
+   "p_signflip_holm": 0.0234375,
+   "reading": "lower",
+   "cross_platform": false
+  },
+  {
+   "item": "R6a",
+   "metric": "stage0",
+   "contrast": "rev_arch_gat:uniform - rev_arch_sage:uniform",
+   "mean_diff": 0.0012661615303350355,
+   "cluster_ci_lo": -0.0014922129930455242,
+   "cluster_ci_hi": 0.004120116929057786,
+   "p_signflip_holm": 0.4326171875,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R6a",
+   "metric": "stage0",
+   "contrast": "rev_arch_mlp:uniform - rev_arch_sage:uniform",
+   "mean_diff": 0.009381426073915282,
+   "cluster_ci_lo": 0.005338369817809915,
+   "cluster_ci_hi": 0.013987103511383011,
+   "p_signflip_holm": 0.0009765625,
+   "reading": "higher",
+   "cross_platform": false
+  },
+  {
+   "item": "R6b",
+   "metric": "acc_final",
+   "contrast": "rev_dfr_ablation:dfr_drift - rev_dfr_ablation:dfr_flat",
+   "mean_diff": 0.0003134036098721149,
+   "cluster_ci_lo": -0.0023723421148783043,
+   "cluster_ci_hi": 0.003225970360129018,
+   "p_signflip_holm": 1.0,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R6b",
+   "metric": "acc_final",
+   "contrast": "rev_dfr_ablation:dfr_forget - rev_dfr_ablation:dfr_flat",
+   "mean_diff": 0.00342124119564295,
+   "cluster_ci_lo": -0.003952101017055943,
+   "cluster_ci_hi": 0.0135311970168923,
+   "p_signflip_holm": 1.0,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R6b",
+   "metric": "acc_final",
+   "contrast": "rev_dfr_ablation:dfr_drift - rev_dfr_ablation:dfr_forget",
+   "mean_diff": -0.003107837585770835,
+   "cluster_ci_lo": -0.011182661608191407,
+   "cluster_ci_hi": 0.0031878390545852574,
+   "p_signflip_holm": 1.0,
+   "reading": "no clear difference",
+   "cross_platform": false
+  },
+  {
+   "item": "R6b",
+   "metric": "acc_final",
+   "contrast": "rev_dfr_ablation:dfr_flat - p3:uniform",
+   "mean_diff": -0.0024492259564965757,
+   "cluster_ci_lo": -0.014870357365797015,
+   "cluster_ci_hi": 0.008897124618087627,
+   "p_signflip_holm": 1.0,
+   "reading": "no clear difference",
+   "cross_platform": true
+  }
+ ],
+ "status": "EXPLORATORY revision analyses (REVISION_PROTOCOL.md); pre-registered earlier decisions unchanged"
+}

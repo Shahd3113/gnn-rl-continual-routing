@@ -1,0 +1,41 @@
+ns-3 abilene_x0.6: 251 flows, setup 15s, total 25s
+  abilene_x0.6: 120 probe paths, max util 0.51, ns-3 background loss 0.0000 | elapsed 39s
+ns-3 abilene_x1: 251 flows, setup 15s, total 30s
+  abilene_x1: 120 probe paths, max util 0.85, ns-3 background loss 0.0000 | elapsed 78s
+ns-3 abilene_x1.1: 251 flows, setup 15s, total 30s
+  abilene_x1.1: 120 probe paths, max util 0.94, ns-3 background loss 0.0000 | elapsed 118s
+ns-3 geant_x0.6: 520 flows, setup 15s, total 27s
+  geant_x0.6: 120 probe paths, max util 0.51, ns-3 background loss 0.0000 | elapsed 152s
+ns-3 geant_x1: 536 flows, setup 15s, total 31s
+  geant_x1: 120 probe paths, max util 0.85, ns-3 background loss 0.0000 | elapsed 192s
+ns-3 geant_x1.1: 537 flows, setup 15s, total 32s
+  geant_x1.1: 120 probe paths, max util 0.94, ns-3 background loss 0.0000 | elapsed 233s
+ns-3 germany50_x0.6: 1220 flows, setup 16s, total 54s
+  germany50_x0.6: 120 probe paths, max util 0.51, ns-3 background loss 0.0000 | elapsed 292s
+ns-3 germany50_x1: 1321 flows, setup 15s, total 69s
+  germany50_x1: 120 probe paths, max util 0.85, ns-3 background loss 0.0000 | elapsed 367s
+ns-3 germany50_x1.1: 1335 flows, setup 15s, total 77s
+  germany50_x1.1: 120 probe paths, max util 0.94, ns-3 background loss 0.0000 | elapsed 450s
+                     paths  spearman  median_abs_rel_err  mean_fast  mean_ns3  ns3_bg_loss
+family    load_mult                                                                       
+abilene   0.6        120.0     0.996               0.004     13.524    13.559          0.0
+          1.0        120.0     0.996               0.005     13.747    13.766          0.0
+          1.1        120.0     0.997               0.005     14.038    14.061          0.0
+geant     0.6        120.0     0.999               0.009     10.501    10.582          0.0
+          1.0        120.0     0.999               0.008     10.737    10.779          0.0
+          1.1        120.0     0.998               0.009     10.905    10.917          0.0
+germany50 0.6        120.0     0.989               0.028      4.516     4.648          0.0
+          1.0        120.0     0.992               0.029      4.651     4.774          0.0
+          1.1        120.0     0.993               0.029      4.814     4.943          0.0
+{
+ "R2a_spearman": 0.9985934317803543,
+ "R2b_median_abs_rel_err": 0.010091287399706272,
+ "R2c_sign_agreement": 1.0,
+ "R2c_pairs_nontied": 185,
+ "R2c_pairs_policy_differs": 259,
+ "paths": 1080,
+ "paths_missing_ns3": 0,
+ "verdict": "CONSISTENT",
+ "seconds": 450.3
+}
+results: /tmp/few-continual-graph-rl/results/rev_ns3/20261223T225117Z_seed0_full

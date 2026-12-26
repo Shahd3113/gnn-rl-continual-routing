@@ -1,0 +1,66 @@
+{
+ "name": "Q-CUM-S3",
+ "family": "abilene",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "abilene",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "abilene_q-cum-s3_1",
+   "shift": "S3",
+   "generator": "mass_reassignment",
+   "magnitude_param": 0.25,
+   "parent": "abilene",
+   "M_calibration_from_R0": 0.0358624777711913,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 2,
+   "regime": "abilene_q-cum-s3_2",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 2.0,
+   "parent": "abilene_q-cum-s3_1",
+   "M_calibration_from_R0": 0.0544726301735647,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 3,
+   "regime": "abilene_q-cum-s3_3",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 4.0,
+   "parent": "abilene_q-cum-s3_2",
+   "M_calibration_from_R0": 0.0472820842714699,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 4,
+   "regime": "abilene_q-cum-s3_4",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 8.0,
+   "parent": "abilene_q-cum-s3_3",
+   "M_calibration_from_R0": 0.0785309047476858,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 5,
+   "regime": "abilene_q-cum-s3_5",
+   "shift": "S3",
+   "generator": "mass_reassignment",
+   "magnitude_param": 1.0,
+   "parent": "abilene_q-cum-s3_4",
+   "M_calibration_from_R0": 0.0172143974960876,
+   "bin_requested": "medium",
+   "cumulative": true
+  }
+ ]
+}

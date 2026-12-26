@@ -1,0 +1,43 @@
+{
+  "experiment": "continual",
+  "run_id": "20261223T225707Z_seed0_rev_dfr_ablation",
+  "seed": 0,
+  "utc_start": "2026-12-23T22:57:07.276944+00:00",
+  "git_commit": "unavailable",
+  "code_hash": "8b88d05f7a5d08dc",
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "networkx": "3.7",
+    "gymnasium": "1.2.0",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.3",
+    "torch": "2.11.0+cpu",
+    "torch_geometric": "2.8.1",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "shap": "0.54.1",
+    "matplotlib": "3.10.0"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "utc_end": "2026-12-24T00:12:46.641706+00:00",
+  "jobs": 22,
+  "seconds": 4539.3,
+  "pretrained": {
+    "abilene_seed0": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/abilene/sage_ppo_fdist/seed0/model.pt",
+    "abilene_seed1": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/abilene/sage_ppo_fdist/seed1/model.pt",
+    "abilene_seed2": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/abilene/sage_ppo_fdist/seed2/model.pt",
+    "geant_seed0": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/geant/sage_ppo_fdist/seed0/model.pt",
+    "geant_seed1": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/geant/sage_ppo_fdist/seed1/model.pt",
+    "geant_seed2": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/geant/sage_ppo_fdist/seed2/model.pt",
+    "germany50_seed0": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/germany50/sage_ppo_fdist/seed0/model.pt",
+    "germany50_seed1": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/germany50/sage_ppo_fdist/seed1/model.pt",
+    "germany50_seed2": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/germany50/sage_ppo_fdist/seed2/model.pt"
+  }
+}
