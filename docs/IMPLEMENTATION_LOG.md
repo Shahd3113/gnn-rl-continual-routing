@@ -825,3 +825,12 @@ Validation in the development container, without the real run:
 - Added `scripts/analyze_revision_posthoc.py` (POST-HOC, labelled as such): R1 Holm across metrics as the protocol
   states, stage-0 contrasts at the level of the 9 distinct policies, R3 drift profile, R2 queueing share.
 - Results: `docs/research/REVISION_RESULTS.md`.
+
+## 2026-12-26: R1 Holm family corrected; R1 final-ACC factors (post hoc)
+
+- `scripts/analyze_revision.py` now applies Holm across the three R1 readouts, as REVISION_PROTOCOL.md states
+  (`HOLM_ACROSS_METRICS`; regression test). Rerun on the 38 imported runs:
+  `results/analysis_revision/20261226T072251Z_seed0`. Means, CIs and raw p identical to the Kaggle output; only
+  R1's stage-0 Holm p changes (0.0005 -> 0.0015); no reading changes. The Kaggle output is kept unchanged.
+- `scripts/analyze_revision_posthoc.py` adds the split of R1's final ACC into delivery and paired-latency factors:
+  `results/analysis_revision_posthoc/20261226T072314Z_seed0` (supersedes 20261226T065955Z_seed0; shared sections identical).

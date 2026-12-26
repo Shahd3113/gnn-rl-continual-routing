@@ -62,10 +62,10 @@ The 12 clusters are (sequence, family), with 3 seeds each (36 units). "Kaggle" c
 | (b) its latency component | +0.0137 | [+0.0089, +0.0184] | 0.0005 | 0.0015 | **higher** |
 
 - **(a) and (b) are not separate evidence.** The delivery component was 1.0 for every stage-0 policy on R_0, so the combined score equals its latency component in all 72 stage-0 rows.
-- **Holm family.** The protocol says Holm across the three metrics of the contrast. The script adjusted each metric alone, a single test each. Both adjustments are shown; the reading is the same.
+- **Holm family.** The protocol says Holm across the three metrics of the contrast. The Kaggle run of the script adjusted each metric alone, a single test each. The script now follows the protocol (`HOLM_ACROSS_METRICS`, regression test). Rerun here on the 38 imported runs (`results/analysis_revision/20261226T072251Z_seed0`), every mean, CI and raw p is identical to the Kaggle output; only R1's stage-0 Holm p changes, from 0.0005 to 0.0015, and no reading changes.
 - **Unit of analysis for (a) and (b).** The stage-0 score depends only on (family, seed): the four sequences of a family share R_0 and the stage-0 policy. So the 12 clusters hold four copies of each family's value, and the cluster CI and p above treat them as independent.
 
-  A post-hoc check (`results/analysis_revision_posthoc/20261226T065955Z_seed0`) uses the 9 distinct policies, paired by seed:
+  A post-hoc check (`results/analysis_revision_posthoc/20261226T072314Z_seed0`) uses the 9 distinct policies, paired by seed:
   - mean +0.0137, bootstrap CI [+0.0079, +0.0190], exact sign-flip p 0.012 (Holm with (c): 0.035);
   - 8 of 9 policies are positive.
 
@@ -78,6 +78,15 @@ The 12 clusters are (sequence, family), with 3 seeds each (36 units). "Kaggle" c
   | germany50 | +0.004 |
 
   All three are positive, but with 3 families the smallest attainable two-sided p is 0.25.
+- **Final ACC split into its two factors** (post hoc, `results/analysis_revision_posthoc/20261226T072314Z_seed0`, Holm across the two). On the shifted regimes delivery is no longer always complete:
+
+  | Factor (mean over the 6 regimes after stage 5) | Latency reward | Default reward | Diff [cluster 95% CI] | Holm p |
+  |---|---|---|---|---|
+  | Delivery ratio | 0.9761 | 0.9822 | −0.0061 [−0.0136, −0.0002] | 0.27 |
+  | Paired latency ratio | 0.8872 | 0.8807 | +0.0065 [−0.0034, +0.0162] | 0.27 |
+
+  Neither passes the rule. The factors moved in opposite directions and nearly cancelled. That is consistent with a latency–delivery trade after drift, but does not establish one.
+- **Unit of analysis: kept as a stated limitation.** No extra seeds were added. The starting-score comparisons (R1, R6a) rest on 9 policies from 3 networks, and at network level no test can reach p < 0.25.
 - **Summary:** training on the latency-aligned reward gave higher single-regime latency scores on R_0 (test seeds of the training regime). No clear difference remained in final ACC after five drift stages.
 
 ### R2. External simulator: ns-3 (pre-registered verdict rule)
@@ -94,6 +103,7 @@ The 12 clusters are (sequence, family), with 3 seeds each (36 units). "Kaggle" c
 **Disclosures**
 - *Protocol's modelling differences:* continuous vs tick-boundary service; probes with vs without size; multi-hop vs per-arc background traffic.
 - *Post-hoc: what the agreement mostly measures.* Queueing is only 2.7% of the fast-model path delay (mean static propagation delay 9.46 ms). So R2-a and R2-b mainly confirm the propagation part, which both simulators share by construction. On the queueing part alone (mean delay minus static delay), Spearman ρ is 0.87.
+- *Scope.* The small queueing share belongs to the operating point of every experiment (busiest link at 85% utilisation), not to the check: at this load, path delay depends mostly on path length. A heavier-load check of queueing and loss is pre-registered as amendment A1 of the protocol (R2-H); it has not been run.
 - *Post-hoc: the fast model queues less than ns-3* at every load:
 
   | Load | Fast model (ms) | ns-3 (ms) |
@@ -201,4 +211,6 @@ Final ACC means (36 units each):
 | `results/continual/*_rev_*` | 38 batch run folders (Kaggle) |
 | `results/analysis_revision/20261226T064714Z_seed0` | pooled analysis (Kaggle): `contrasts.csv`, `per_run.csv`, `by_arm.csv`, `r3_magnitudes.csv`, `summary.json`, `kaggle_logs/`, `IMPORT_MANIFEST.json` |
 | `results/rev_ns3/20261223T225117Z_seed0_full` | ns-3 validation (Kaggle), with `kaggle_logs/` |
-| `results/analysis_revision_posthoc/20261226T065955Z_seed0` | post-hoc checks (container, `scripts/analyze_revision_posthoc.py`) |
+| `results/analysis_revision/20261226T072251Z_seed0` | the same analysis rerun in the container with the protocol's R1 Holm family |
+| `results/analysis_revision_posthoc/20261226T072314Z_seed0` | post-hoc checks (container, `scripts/analyze_revision_posthoc.py`), including the R1 final-ACC factors |
+| `results/analysis_revision_posthoc/20261226T065955Z_seed0` | first post-hoc run; its sections are identical in the run above, which supersedes it |

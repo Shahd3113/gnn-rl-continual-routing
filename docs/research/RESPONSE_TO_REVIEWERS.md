@@ -30,6 +30,7 @@ We thank the reviewers for six concrete requests. We addressed each one with new
 
 - The delivery ratio was 1.0 for every starting policy, so the first row is also the latency component.
 - The starting score has only nine distinct values (network × seed). On those nine, the difference was +0.0137 [0.0079, 0.0190], p = 0.012 (post hoc).
+- **Final ACC split into its two factors** (post hoc): with the latency reward, delivery after drift was 0.9761 vs 0.9822 (−0.0061 [−0.0136, −0.0002]) and the paired latency ratio 0.8872 vs 0.8807 (+0.0065 [−0.0034, 0.0162]); Holm p = 0.27 for both. The factors moved in opposite directions and nearly cancelled, which is consistent with, but does not establish, a trade between latency and delivery.
 - **Answer:** aligning the reward improved latency on the training regime, but the improvement did not carry through continual adaptation.
 
 ## 2. Validate with ns-3 or an external simulator
@@ -53,6 +54,7 @@ We pre-registered three readouts and a verdict rule.
 - Queueing was only 2.7% of the path delay, so the agreement mostly concerns propagation delay. On the queueing part alone, ρ was 0.87.
 - Our simulator queued slightly less than ns-3 at every load.
 - No packet was lost in any ns-3 scenario, so drop behaviour was not compared.
+- The small queueing share is a property of the load at which all experiments run (busiest link at 85% utilisation), not of the check. The manuscript now states that at this load routing quality is mostly a matter of path length (Sections 4.4.1 and 6).
 
 ## 3. Add cumulative network-drift sequences
 
@@ -132,7 +134,7 @@ We pre-registered three readouts and a verdict rule.
 
 ## Disclosures
 
-- **Unit of analysis for the starting scores.** The protocol defined clusters as (sequence, network). The starting score depends only on network and seed, so the 12 clusters hold four copies of each network's value. We report the protocol's result in Table 4 and the analysis on the nine distinct policies in the text. Both give the same reading.
-- **Holm family for R1.** The protocol states Holm across the three R1 readouts; our analysis script adjusted each readout separately. The manuscript reports the protocol's adjustment. The reading is unchanged.
+- **Unit of analysis for the starting scores.** The protocol defined clusters as (sequence, network). The starting score depends only on network and seed, so the 12 clusters hold four copies of each network's value. We report the protocol's result in Table 4 and the analysis on the nine distinct policies in the text. Both give the same reading. With three networks no network-level test can reach p < 0.25; Section 6 states this limitation.
+- **Holm family for R1.** The protocol states Holm across the three R1 readouts; the first version of our analysis script adjusted each readout separately. The script was corrected and rerun on the same runs; only R1's stage-0 Holm p changed (0.0005 to 0.0015). The manuscript reports the protocol's adjustment. The reading is unchanged.
 - **Execution problems.** Two bugs in the analysis script stopped the first two pooled-analysis runs; both were fixed with regression tests and did not touch any training output. One training session first failed in its install step and was rerun. Two batches were initially not run and were run later. No result was dropped.
 - **Platform.** All new runs used Kaggle; the earlier PR and Phase 3 runs used a container. Contrasts across the two platforms are marked in Table 4.

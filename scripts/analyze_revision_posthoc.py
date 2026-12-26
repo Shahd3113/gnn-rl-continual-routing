@@ -13,6 +13,10 @@ outputs were verified:
 3. R3 drift profile: Spearman(stage, M from R_0) per cumulative sequence (the frozen check counts positives only).
 4. R2 queueing share: how much of the path delay is queueing (fast-model mean delay minus static propagation delay),
    and the rank agreement of that queueing part alone.
+5. R1 final-ACC components. P_norm = delivery ratio x paired latency ratio per regime. On R_0 every stage-0 policy
+   delivered everything, so readouts (a) and (b) coincide; after drift delivery can fall. This splits final ACC
+   (mean over the six regimes after stage 5) into the mean delivery ratio and the mean paired latency ratio, read
+   from each run's A.csv, and applies the same cluster-level contrast (Holm across the two components).
 
     python scripts/analyze_revision_posthoc.py
 """
@@ -31,6 +35,7 @@ from few.utils.stats import holm
 import analyze_cluster_level as acl
 
 ANA = ROOT / "results/analysis_revision/20261226T064714Z_seed0"
+RUNS = ROOT / "results/continual"
 NS3 = ROOT / "results/rev_ns3/20261223T225117Z_seed0_full"
 CONTROL = "rev_arch_sage"
 
@@ -99,6 +104,38 @@ def main() -> None:
                                                     for (k, g1), (_, g2) in zip(q_fast.groupby(p.load_mult),
                                                                                 q_ns3.groupby(p.load_mult))},
                           "ns3_probe_losses": int(p.ns3_lost.sum()), "ns3_background_loss_max": float(p.ns3_bg_loss.max())}
+
+    # 5. R1: final ACC split into delivery and latency components
+    rows = []
+    for v in ("rev_reward_latency", "rev_arch_sage"):
+        for run in sorted(RUNS.glob(f"*_seed0_{v}")):
+            for a_csv in sorted((run / "runs").rglob("A.csv")):
+                a = pd.read_csv(a_csv)
+                last = a[a.stage == a.stage.max()]
+                d = a_csv.parent
+                rows.append({"method": v, "sequence": d.parent.parent.parent.name, "family": d.parent.parent.name,
+                             "seed": int(d.name[4:]), "final_combined": float(last.p_norm_combined.mean()),
+                             "final_delivery": float(last.p_norm_delivery.mean()),
+                             "final_latency": float(last.p_norm_latency_paired.mean())})
+    comp = pd.DataFrame(rows)
+    comp.to_csv(out / "r1_final_components.csv", index=False)
+    chk = per_run[per_run.variant.isin(["rev_reward_latency", "rev_arch_sage"])].merge(
+        comp.rename(columns={"method": "variant"}), on=["variant", "sequence", "family", "seed"])
+    c_rows = []
+    for metric in ("final_delivery", "final_latency"):
+        x = comp.rename(columns={metric: "acc_final"})[["sequence", "family", "seed", "method", "acc_final"]]
+        r = acl.contrast(x, "rev_reward_latency", "rev_arch_sage")
+        r.pop("_boot")
+        c_rows.append({"metric": metric, **{k: r[k] for k in ("mean_diff", "cluster_ci_lo", "cluster_ci_hi",
+                                                              "p_signflip_exact", "clusters_positive",
+                                                              "clusters_negative", "n_units")}})
+    for r, q in zip(c_rows, holm([r["p_signflip_exact"] for r in c_rows])):
+        r["p_holm_components"] = float(q)
+    res["r1_final_components"] = {
+        "runs": int(len(comp)), "matches_per_run_acc_final": bool(len(chk) == 72 and
+                                                                   (chk.acc_final - chk.final_combined).abs().max() < 1e-12),
+        "means": comp.groupby("method")[["final_combined", "final_delivery", "final_latency"]].mean().to_dict("index"),
+        "contrasts": c_rows}
 
     (out / "summary.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))

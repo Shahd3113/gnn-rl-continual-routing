@@ -8,8 +8,8 @@ split over several batch directories. Each job gives one row per (variant, seque
   stage0_lat  the latency component of that score (p_norm_latency_paired), for R1;
   forgetting_mean, env_steps, wall_seconds.
 Every contrast uses the cluster-level procedure of scripts/analyze_cluster_level.py (cluster = sequence x family:
-cluster bootstrap 95% CI, exact sign-flip p, Holm within the item's family), and the unit-level bootstrap CI for
-reference. Wording follows the rule of the protocol: "higher" / "lower" only if the cluster CI excludes 0 AND the
+cluster bootstrap 95% CI, exact sign-flip p, Holm within the item's family; for R1 across its three metrics, as the protocol states), and the unit-level
+bootstrap CI for reference. Wording follows the rule of the protocol: "higher" / "lower" only if the cluster CI excludes 0 AND the
 Holm-adjusted sign-flip p < 0.05; otherwise "no clear difference". Contrasts against container runs (Phase 3, PR)
 carry the platform caveat and are labelled "cross-platform".
 
@@ -55,6 +55,8 @@ CONTRASTS = {
             ("rev_dfr_ablation:dfr_flat", "p3:uniform", True)],
 }
 METRIC = {"R1": ["acc_final", "stage0", "stage0_lat"], "R6a": ["acc_final", "stage0"]}
+# Holm family: per (item, metric) by default; R1 is ONE family across its three readouts (REVISION_PROTOCOL.md, R1).
+HOLM_ACROSS_METRICS = {"R1"}
 
 
 def row_of(d: Path, variant: str) -> dict:
@@ -134,6 +136,7 @@ def main() -> None:
     checks["per_variant_arm"] = {f"{k[0]}:{k[1]}": int(v) for k, v in checks["per_variant_arm"].items()}
     results = []
     for item, pairs in CONTRASTS.items():
+        item_rows = []
         for metric in METRIC.get(item, ["acc_final"]):
             fam_rows = []
             for a, b, cross in pairs:
@@ -148,10 +151,16 @@ def main() -> None:
                 r = acl.contrast(x, a, b)
                 r.pop("_boot")
                 fam_rows.append({**r, "item": item, "metric": metric, "cross_platform": cross})
-            for r, p in zip(fam_rows, holm([r["p_signflip_exact"] for r in fam_rows]) if fam_rows else []):
+            if item not in HOLM_ACROSS_METRICS:
+                for r, p in zip(fam_rows, holm([r["p_signflip_exact"] for r in fam_rows]) if fam_rows else []):
+                    r["p_signflip_holm"] = float(p)
+                    r["reading"] = word(r)
+            item_rows += fam_rows
+        if item in HOLM_ACROSS_METRICS:
+            for r, p in zip(item_rows, holm([r["p_signflip_exact"] for r in item_rows]) if item_rows else []):
                 r["p_signflip_holm"] = float(p)
                 r["reading"] = word(r)
-            results += fam_rows
+        results += item_rows
     tab = pd.DataFrame(results)
     tab.to_csv(out / "contrasts.csv", index=False)
     if len(rev):

@@ -227,6 +227,13 @@ def test_analyze_revision_secondary_metrics(tmp_path):
     assert set(t[t.item == "R1"].metric) == {"acc_final", "stage0", "stage0_lat"}
     assert set(t[t.item == "R6a"].metric) == {"acc_final", "stage0"}
     assert json.loads((out / "summary.json").read_text())["r3_manipulation_check"] == {}
+    # R1 is one Holm family across its three readouts (protocol); R6a is adjusted per metric
+    from few.utils.stats import holm
+    r1 = t[t.item == "R1"].set_index("metric")
+    want = dict(zip(r1.index, holm(r1.p_signflip_exact.tolist())))
+    assert all(abs(r1.loc[m, "p_signflip_holm"] - want[m]) < 1e-12 for m in r1.index)
+    for m, g in t[t.item == "R6a"].groupby("metric"):
+        assert np.allclose(g.p_signflip_holm.to_numpy(), holm(g.p_signflip_exact.tolist()))
     for m in ["acc_final", "stage0", "stage0_lat"]:
         w = r.pivot_table(index=["sequence", "family", "seed"], columns="variant", values=m)
         got = t[(t.item == "R1") & (t.metric == m)].mean_diff.iloc[0]
