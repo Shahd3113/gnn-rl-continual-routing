@@ -791,3 +791,14 @@ Validation in the development container, without the real run:
   - guide `KAGGLE_REVISION.md`;
   - ZIP via `scripts/make_kaggle_revision_zip.sh`.
 - **Not changed:** any frozen result, Phase 2 policy, or pre-registered decision.
+
+## 2026-12-26: fix in `scripts/analyze_revision.py` (analysis only)
+
+- Symptom: the first Kaggle run of `rev_analyze` stopped with `TypeError: Index(...) must be called with a collection
+  of some kind, 'd' was passed` (in `analyze_cluster_level.cluster_diffs`).
+- Cause: for the secondary metrics of R1 and R6a (`stage0`, `stage0_lat`), the metric column was renamed to
+  `acc_final` while the real `acc_final` column was still present, so the frame had two columns of that name.
+- Fix: select the metric column first, then rename it. No readout, metric, contrast, threshold, seed or training
+  setting changed; batch outputs are unaffected and need no rerun.
+- Test: `test_analyze_revision_secondary_metrics` (synthetic runs) fails on the old code and passes on the new one;
+  it checks that every R1/R6a contrast equals the mean paired difference of the named metric.

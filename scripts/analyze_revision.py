@@ -142,7 +142,9 @@ def main() -> None:
                     continue
                 if (df.method == a).sum() == 0 or (df.method == b).sum() == 0:
                     continue
-                x = sub.rename(columns={metric: "acc_final"})[UNIT + ["method", "acc_final"]]
+                # select the metric first: renaming it to "acc_final" next to the real acc_final column would
+                # duplicate that column name (failed for the "stage0" / "stage0_lat" metrics of R1 and R6a)
+                x = sub[UNIT + ["method", metric]].rename(columns={metric: "acc_final"})
                 r = acl.contrast(x, a, b)
                 r.pop("_boot")
                 fam_rows.append({**r, "item": item, "metric": metric, "cross_platform": cross})

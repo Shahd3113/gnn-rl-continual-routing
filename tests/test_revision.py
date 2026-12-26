@@ -4,6 +4,7 @@ batch plans, ns-3 export, cluster-level statistics, bundled inputs. No test trai
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -192,3 +193,36 @@ def test_cluster_level_reproduces_unit_means():
 def test_bundled_inputs_verify():
     r = subprocess.run([sys.executable, str(ROOT / "scripts/verify_revision_inputs.py")], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_analyze_revision_secondary_metrics(tmp_path):
+    """Regression: R1/R6a also read stage0 and stage0_lat; each contrast must use the named metric
+    (a duplicate "acc_final" column made the analysis fail on Kaggle). Synthetic numbers, not results."""
+    rng = np.random.default_rng(0)
+    for i, v in enumerate(["rev_arch_sage", "rev_reward_latency", "rev_arch_gat"]):
+        d = tmp_path / "pool" / f"20260101T00000{i}Z_seed0_{v}"
+        (d / "runs").mkdir(parents=True)
+        (d / "config.yaml").write_text(f"variant: {v}\n")
+        for s in ["Q-S1", "Q-S2", "Q-S3", "Q-MIX"]:
+            for f in ["abilene", "geant", "germany50"]:
+                for seed in range(3):
+                    p = d / "runs" / s / f / "uniform" / f"seed{seed}"
+                    p.mkdir(parents=True)
+                    pd.DataFrame([{"regime": r, "stage": k, "p_norm_combined": rng.uniform(0.8, 1),
+                                   "p_norm_latency_paired": rng.uniform(0.8, 1)} for r in range(3) for k in range(3)]
+                                 ).to_csv(p / "A.csv", index=False)
+                    (p / "summary.json").write_text(json.dumps({"row": {
+                        "sequence": s, "family": f, "method": "uniform", "seed": seed, "forgetting_mean": 0.0,
+                        "wall_seconds": 1.0}}))
+    out = tmp_path / "out"
+    subprocess.run([sys.executable, str(ROOT / "scripts/analyze_revision.py"), "--runs", str(tmp_path / "pool"),
+                    "--out", str(out)], check=True, cwd=ROOT, capture_output=True,
+                   env={**os.environ, "PYTHONPATH": f"{ROOT / 'src'}{os.pathsep}{ROOT / 'scripts'}"})
+    t = pd.read_csv(out / "contrasts.csv")
+    r = pd.read_csv(out / "per_run.csv")
+    assert set(t[t.item == "R1"].metric) == {"acc_final", "stage0", "stage0_lat"}
+    assert set(t[t.item == "R6a"].metric) == {"acc_final", "stage0"}
+    for m in ["acc_final", "stage0", "stage0_lat"]:
+        w = r.pivot_table(index=["sequence", "family", "seed"], columns="variant", values=m)
+        got = t[(t.item == "R1") & (t.metric == m)].mean_diff.iloc[0]
+        assert abs(got - (w.rev_reward_latency - w.rev_arch_sage).mean()) < 1e-12
