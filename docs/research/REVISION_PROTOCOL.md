@@ -205,3 +205,45 @@ A variant is analysed only when all of its batches are present. Unrun variants a
 - A batch that fails its pre-run checks is not run: input SHA-256, `tests/test_revision.py`, and the dry run where it applies.
 - A session that stops is resumed from its checkpoint; finished jobs are skipped.
 - No result may be dropped once produced.
+
+## Amendment A1 (2026-12-26): heavy-load ns-3 check (R2-H)
+
+**Why, and when.**
+- This amendment was written **after** the R2 result was seen. A post-hoc check of R2 found that queueing is only 2.7% of path delay at the loads used, and that no packet was lost in any ns-3 scenario. So R2 mostly validates propagation delay and says nothing about loss (`docs/research/REVISION_RESULTS.md`).
+- R2-H tests queueing and loss directly. Its readouts, thresholds and verdict rules below are fixed **before any R2-H run**.
+- It is exploratory, like every revision item. It does not replace or re-word the R2 verdict (CONSISTENT), which stands as reported.
+
+**Execution.**
+- The researcher runs `notebooks/revision/rev_ns3_heavy.ipynb` on Kaggle (CPU, Internet on).
+- In the assistant's container, the new code was checked only with a stub in place of ns-3: `tests/test_revision.py`, fast model at smoke size, no ns-3 run, no result kept.
+
+**Design** (`scripts/rev_ns3_heavy.py`)
+- **Same as R2:** families, base regimes R_0, the 30 (s, d) pairs, the probe paths (static shortest path + greedy paths of the Phase 2 stage-0 policies, seeds 0–2, computed at each load), the ns-3 mapping (`scripts/ns3_run_scenario.py`, unchanged), and the measurement settings (2 s warm-up, 20 s measurement, 20 probes/s; 300 fast-model probes per path).
+- **New loads:** background-load multipliers **1.3, 1.6 and 2.0** times the training load. The busiest link then sits at utilisation of about 1.1, 1.36 and 1.7, so overloaded links drop packets in both simulators.
+- **Fast-model probes** use the environment's drop rule: a probe reaching a link whose queue at the end of the previous tick is at the buffer size is dropped. This gives delay of delivered probes **and** probe loss. The R2 function is not changed.
+
+**Pre-registered readouts** (pooled over family × load × path)
+
+| ID | Readout | Paths used |
+|---|---|---|
+| H-a (primary) | Spearman ρ between fast-model and ns-3 mean **queueing** delay (mean delay − static propagation delay) | ≥ 30 delivered probes in both simulators |
+| H-b | Median \|fast/ns-3 − 1\| of mean total delay (Spearman of total delay also reported) | as H-a |
+| H-c | Spearman ρ between per-path probe loss rates; median \|loss_fast − loss_ns3\| | all paths with probes sent in both |
+| H-d | Sign agreement of delay(policy path) − delay(shortest path); \|Δ_ns3\| < 0.5 ms is a tie and left out (as R2-c) | as H-a |
+
+**Verdict rules, reported separately**
+
+| Verdict | CONSISTENT | PARTIAL | INCONSISTENT | Other |
+|---|---|---|---|---|
+| Delay | H-a ≥ 0.8, H-b ≤ 0.25 and H-d ≥ 0.8 | otherwise, H-a ≥ 0.5 | otherwise | — |
+| Loss | ρ ≥ 0.8 and median \|difference\| ≤ 0.05 | otherwise, ρ ≥ 0.5 | otherwise | NOT ASSESSABLE if fewer than 20 paths have loss ≥ 0.01 in at least one simulator |
+
+**Descriptive, reported with any result**
+- per (family, load): busiest-link utilisation, overloaded links, mean static/fast/ns-3 delay, mean probe loss in each simulator;
+- ns-3 end-to-end background loss, and the fast model's per-arc overflow fraction. These two are different quantities and are not compared as one.
+
+**Known differences expected to matter at overload, disclosed in advance**
+- The fast model gives every link its full per-arc Poisson arrival rate. In ns-3, packets dropped upstream never reach downstream links. The fast model is therefore expected to over-state downstream queueing and loss when several links are overloaded.
+- The differences listed for R2 also apply: tick-boundary vs continuous service, probe size, per-arc vs multi-hop background.
+
+**Use in the paper.** Whatever the verdicts, the result is reported in Section 4.4.1 and the limitations, with the readouts above. A PARTIAL or INCONSISTENT verdict narrows the validity statement to the operating load of the experiments.

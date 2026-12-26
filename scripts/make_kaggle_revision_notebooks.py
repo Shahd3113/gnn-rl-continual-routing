@@ -2,6 +2,7 @@
 
     notebooks/revision/<variant>_b<k>.ipynb   one batch of one variant per Kaggle session (no editing needed)
     notebooks/revision/rev_ns3.ipynb          R2: ns-3 cross-simulator validation
+    notebooks/revision/rev_ns3_heavy.ipynb    R2-H (amendment A1): ns-3 check at heavy load (queueing, loss)
     notebooks/revision/rev_analyze.ipynb      pools every finished batch and runs scripts/analyze_revision.py
 
     python scripts/make_kaggle_revision_notebooks.py
@@ -280,6 +281,47 @@ print(OUT, 'sha256', digest)
 ''')]
 
 
+def ns3_heavy_cells() -> list:
+    return [("markdown", f"""
+# Revision R2-H (amendment A1): fast queue model vs ns-3 at heavy load — Kaggle
+
+Protocol `docs/research/REVISION_PROTOCOL.md`, amendment A1 (pre-registered before any run). Same networks, pairs,
+probe paths and ns-3 mapping as R2, at background loads 1.3, 1.6 and 2.0 times the training load, where links are
+overloaded: it compares queueing delay and probe loss. No training. **Input:** the dataset made from `{ZIPNAME}`.
+**Settings:** Accelerator **None (CPU)** · Internet **on** · **Save Version → Save & Run All (Commit)**.
+**Expected:** not measured. R2 took 12 min at lower load; this run simulates up to about twice the background
+packets, so expect roughly 15–45 min. **Output to keep:** `rev_ns3_heavy_results.zip` and its `.sha256`.
+"""), ("code", """
+INPUT = '/kaggle/input'
+WORK = '/kaggle/working'
+LOG_DIR = 'rev_ns3_heavy_logs'
+"""), ("code", FIND), ("code", INSTALL), ("code", r'''
+# ---- 3. ns-3 bindings, checks, smoke, full run ---------------------------------------------------------------
+run([sys.executable, '-m', 'pip', 'install', '-q', 'ns3==3.44.post0'], 'install.log')
+run([sys.executable, 'scripts/verify_revision_inputs.py'], 'checks.log')
+run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:warnings', '-p', 'no:cacheprovider', 'tests/test_revision.py',
+     '-k', 'ns3'], 'checks.log')
+run([sys.executable, 'scripts/rev_ns3_heavy.py', '--variant', 'smoke', '--out', '/tmp/ns3_heavy_smoke'], 'smoke.log')
+out = run([sys.executable, 'scripts/rev_ns3_heavy.py'], 'ns3_heavy.log')
+ANA = REPO / [l for l in out.splitlines() if l.startswith('results: ')][-1][len('results: '):].strip()
+import pandas as pd
+print(json.loads((ANA / 'summary.json').read_text()))
+print(pd.read_csv(ANA / 'by_family_load.csv').round(3).to_string())
+'''), ("code", r'''
+# ---- 4. the file to keep --------------------------------------------------------------------------------------
+OUT = Path(WORK) / 'rev_ns3_heavy_results.zip'
+with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(ANA.rglob('*')):
+        if f.is_file():
+            z.write(f, Path('few-continual-graph-rl') / f.relative_to(REPO))
+    for f in sorted(LOGS.iterdir()):
+        z.write(f, Path(LOG_DIR) / f.name)
+digest = sha256(OUT)
+(Path(WORK) / 'rev_ns3_heavy_results.sha256').write_text(f'{digest}  {OUT.name}\n')
+print(OUT, 'sha256', digest)
+''')]
+
+
 def analyze_cells() -> list:
     return [("markdown", f"""
 # Revision: pool every finished batch and run the fixed analysis (no training) — Kaggle
@@ -377,8 +419,9 @@ def main() -> None:
         for k in b["batches"]:
             write(batch_cells(v, k, b), f"{v}_b{k}"); n += 1
     write(ns3_cells(), "rev_ns3")
+    write(ns3_heavy_cells(), "rev_ns3_heavy")
     write(analyze_cells(), "rev_analyze")
-    print(f"wrote {n} batch notebooks + rev_ns3 + rev_analyze in {NB.relative_to(ROOT)}")
+    print(f"wrote {n} batch notebooks + rev_ns3 + rev_ns3_heavy + rev_analyze in {NB.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

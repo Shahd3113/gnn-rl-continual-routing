@@ -834,3 +834,11 @@ Validation in the development container, without the real run:
   R1's stage-0 Holm p changes (0.0005 -> 0.0015); no reading changes. The Kaggle output is kept unchanged.
 - `scripts/analyze_revision_posthoc.py` adds the split of R1's final ACC into delivery and paired-latency factors:
   `results/analysis_revision_posthoc/20261226T072314Z_seed0` (supersedes 20261226T065955Z_seed0; shared sections identical).
+
+## 2026-12-26: protocol amendment A1 (R2-H, heavy-load ns-3 check), implemented, not run
+
+- `docs/research/REVISION_PROTOCOL.md`, amendment A1: readouts, thresholds and verdict rules fixed before any run.
+- `scripts/rev_ns3_heavy.py` (loads 1.3/1.6/2.0; fast-model probes with the environment's drop rule; R2 code
+  unchanged); `notebooks/revision/rev_ns3_heavy.ipynb` (generator updated; the other 40 notebooks byte-identical).
+- Checked only with a stub in place of ns-3 (`test_ns3_heavy_code_path_with_stub`) and unit tests of the verdict
+  rules; ns-3 was not run in the container.

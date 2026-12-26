@@ -238,3 +238,48 @@ def test_analyze_revision_secondary_metrics(tmp_path):
         w = r.pivot_table(index=["sequence", "family", "seed"], columns="variant", values=m)
         got = t[(t.item == "R1") & (t.metric == m)].mean_diff.iloc[0]
         assert abs(got - (w.rev_reward_latency - w.rev_arch_sage).mean()) < 1e-12
+
+
+def test_ns3_heavy_readouts_and_verdicts():
+    """R2-H (amendment A1): verdict rules as pre-registered, and the readouts on a synthetic table."""
+    import rev_ns3_heavy as h
+    cfg = h.CFG
+    assert cfg["loads"] == [1.3, 1.6, 2.0] and cfg["min_delivered"] == 30
+    assert h.verdict_delay(0.8, 0.25, 0.8) == "CONSISTENT"
+    assert h.verdict_delay(0.79, 0.1, 1.0) == "PARTIAL" and h.verdict_delay(0.9, 0.26, 1.0) == "PARTIAL"
+    assert h.verdict_delay(0.49, 0.1, 1.0) == "INCONSISTENT"
+    assert h.verdict_loss(19, 1.0, 0.0, cfg) == "NOT ASSESSABLE"
+    assert h.verdict_loss(20, 0.8, 0.05, cfg) == "CONSISTENT"
+    assert h.verdict_loss(20, 0.9, 0.06, cfg) == "PARTIAL" and h.verdict_loss(20, 0.49, 0.0, cfg) == "INCONSISTENT"
+    rng = np.random.default_rng(0)
+    rows = []
+    for i in range(40):
+        st = 10 + i % 7
+        q = rng.uniform(0, 20)
+        for ps in ("sp", "pol0"):
+            rows.append({"family": "a", "load_mult": 1.6, "path_set": ps, "src": i, "dst": 99, "nodes": f"{i}-{ps}",
+                         "static_delay": st, "fast_mean_delay": st + q + (ps == "pol0"),
+                         "ns3_mean_delay": st + 1.1 * q + 2 * (ps == "pol0"), "fast_delivered": 300, "ns3_rx": 400,
+                         "fast_sent": 300, "ns3_tx": 400, "fast_loss": q / 100, "ns3_loss": q / 90})
+    summ, dl = h.readouts(pd.DataFrame(rows), cfg)
+    assert summ["Ha_spearman_queueing"] > 0.99 and summ["Hc_spearman_loss"] > 0.99
+    assert summ["Hd_pairs_policy_differs"] == 40 and summ["Hd_sign_agreement"] == 1.0
+    assert summ["verdict_delay"] == "CONSISTENT" and summ["verdict_loss"] == "CONSISTENT"
+
+
+def test_ns3_heavy_code_path_with_stub(tmp_path):
+    """Code path of scripts/rev_ns3_heavy.py at smoke size with a STUB in place of ns-3 (no ns-3 run, no result)."""
+    stub = tmp_path / "stub.py"
+    stub.write_text("import json, sys\n"
+                    "s = json.load(open(sys.argv[1]))\n"
+                    "fl = [{'flow': i, 'kind': f['kind'], 'probe': f.get('probe'), 'tx': 10, 'rx': 9, 'lost': 1,\n"
+                    "       'mean_delay_ms': 5.0} for i, f in enumerate(s['flows'])]\n"
+                    "json.dump({'flows': fl}, open(sys.argv[2], 'w'))\n")
+    out = tmp_path / "out"
+    subprocess.run([sys.executable, str(ROOT / "scripts/rev_ns3_heavy.py"), "--variant", "smoke", "--ns3-runner",
+                    str(stub), "--out", str(out)], check=True, cwd=ROOT, capture_output=True,
+                   env={**os.environ, "PYTHONPATH": f"{ROOT / 'src'}{os.pathsep}{ROOT / 'scripts'}"})
+    df = pd.read_csv(out / "paths.csv")
+    assert {"fast_loss", "ns3_loss", "fast_delivered", "fast_arc_overflow"} <= set(df.columns)
+    assert (df.load_mult == 1.6).all() and (df.fast_sent == 20).all()
+    assert json.loads((out / "summary.json").read_text())["verdict_delay"].startswith("SMOKE")
