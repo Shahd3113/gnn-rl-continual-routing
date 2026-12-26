@@ -842,3 +842,11 @@ Validation in the development container, without the real run:
   unchanged); `notebooks/revision/rev_ns3_heavy.ipynb` (generator updated; the other 40 notebooks byte-identical).
 - Checked only with a stub in place of ns-3 (`test_ns3_heavy_code_path_with_stub`) and unit tests of the verdict
   rules; ns-3 was not run in the container.
+
+## 2026-12-26: R2-H (amendment A1) results imported and verified
+
+- Kaggle run of `rev_ns3_heavy` (release `2786efdf`, code hash `290107dd8b9ef678`), SHA-256 checked, imported to
+  `results/rev_ns3_heavy/20261226T103618Z_seed0_full` with `IMPORT_MANIFEST.json`; readouts recomputed exactly
+  (CSV read with `float_precision="round_trip"`). Delay and loss verdicts: CONSISTENT.
+- Post-hoc (labelled): loss on the 128 lossy paths and queueing shares, in
+  `results/analysis_revision_posthoc/20261226T105509Z_seed0` (supersedes 20261226T072314Z_seed0).

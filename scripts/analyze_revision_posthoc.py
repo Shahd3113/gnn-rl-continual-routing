@@ -17,6 +17,10 @@ outputs were verified:
    delivered everything, so readouts (a) and (b) coincide; after drift delivery can fall. This splits final ACC
    (mean over the six regimes after stage 5) into the mean delivery ratio and the mean paired latency ratio, read
    from each run's A.csv, and applies the same cluster-level contrast (Holm across the two components).
+6. R2-H loss on lossy paths. Most probe paths lose nothing in either simulator, so the pre-registered median
+   |loss difference| (over all paths) is 0 by construction of the sample. This repeats the loss comparison on the
+   paths with loss >= 0.01 in at least one simulator, and reports per-load queueing shares. Read with
+   ``float_precision="round_trip"`` so that ties in the CSV match the Kaggle computation exactly.
 
     python scripts/analyze_revision_posthoc.py
 """
@@ -37,6 +41,7 @@ import analyze_cluster_level as acl
 ANA = ROOT / "results/analysis_revision/20261226T064714Z_seed0"
 RUNS = ROOT / "results/continual"
 NS3 = ROOT / "results/rev_ns3/20261223T225117Z_seed0_full"
+NS3H = ROOT / "results/rev_ns3_heavy/20261226T103618Z_seed0_full"
 CONTROL = "rev_arch_sage"
 
 
@@ -136,6 +141,27 @@ def main() -> None:
                                                                    (chk.acc_final - chk.final_combined).abs().max() < 1e-12),
         "means": comp.groupby("method")[["final_combined", "final_delivery", "final_latency"]].mean().to_dict("index"),
         "contrasts": c_rows}
+
+    # 6. R2-H: loss on the lossy paths, queueing share at heavy load
+    hv = pd.read_csv(NS3H / "paths.csv", float_precision="round_trip")
+    lossy = hv[(hv.fast_loss >= 0.01) | (hv.ns3_loss >= 0.01)]
+    qf, qn = hv.fast_mean_delay - hv.static_delay, hv.ns3_mean_delay - hv.static_delay
+    res["r2h_posthoc"] = {
+        "paths": int(len(hv)), "zero_loss_both": int(((hv.fast_loss == 0) & (hv.ns3_loss == 0)).sum()),
+        "lossy_paths": int(len(lossy)),
+        "lossy_both": int(((hv.fast_loss >= 0.01) & (hv.ns3_loss >= 0.01)).sum()),
+        "lossy_spearman": float(stats.spearmanr(lossy.fast_loss, lossy.ns3_loss).statistic),
+        "lossy_median_abs_diff": float((lossy.fast_loss - lossy.ns3_loss).abs().median()),
+        "lossy_mean_loss": {"fast": float(lossy.fast_loss.mean()), "ns3": float(lossy.ns3_loss.mean())},
+        "lossy_fast_higher": int((lossy.fast_loss > lossy.ns3_loss).sum()),
+        "queueing_share": {"fast": float(qf.sum() / hv.fast_mean_delay.sum()),
+                           "ns3": float(qn.sum() / hv.ns3_mean_delay.sum())},
+        "spearman_queueing_by_load": {str(k): float(stats.spearmanr(g.fast_mean_delay - g.static_delay,
+                                                                    g.ns3_mean_delay - g.static_delay).statistic)
+                                      for k, g in hv.groupby("load_mult")},
+        "mean_queueing_by_load": {str(k): {"fast": float(g1.mean()), "ns3": float(g2.mean())}
+                                  for (k, g1), (_, g2) in zip(qf.groupby(hv.load_mult), qn.groupby(hv.load_mult))},
+        "probe_paths_by_set": hv.path_set.value_counts().to_dict()}
 
     (out / "summary.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))

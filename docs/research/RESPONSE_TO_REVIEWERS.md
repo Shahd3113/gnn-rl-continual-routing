@@ -56,6 +56,23 @@ We pre-registered three readouts and a verdict rule.
 - No packet was lost in any ns-3 scenario, so drop behaviour was not compared.
 - The small queueing share is a property of the load at which all experiments run (busiest link at 85% utilisation), not of the check. The manuscript now states that at this load routing quality is mostly a matter of path length (Sections 4.4.1 and 6).
 
+**Added: a heavy-load check of queueing and loss.** To test what the first check could not, we pre-registered a second ns-3 comparison as a protocol amendment. It was written after the first result was known and before it was run. It used the same networks, pairs and probe paths at 1.3, 1.6 and 2.0 times the training load, with 1 to 4 overloaded links per scenario.
+- Over 1,021 probe paths, queueing was 29% of the delay in our simulator and 27% in ns-3.
+
+| Readout | Value | Threshold |
+|---|---|---|
+| Spearman ρ of queueing delay alone | 0.889 | ≥ 0.8 |
+| Median relative error of total delay | 0.013 | ≤ 0.25 |
+| Sign agreement, policy − shortest path (188 pairs) | 0.995 | ≥ 0.8 |
+| **Delay verdict** | **consistent** | |
+| Spearman ρ of per-path probe loss | 0.937 | ≥ 0.8 |
+| Median absolute loss difference | 0.000 | ≤ 0.05 |
+| **Loss verdict** | **consistent** | |
+
+- **The zero median is weak evidence:** 880 of the 1,021 paths lost nothing in either simulator.
+- **On the 128 paths that lost packets** (post hoc), the ranking still agreed (ρ = 0.887). But our simulator lost more on 119 of them (mean 0.383 vs 0.206). It over-states loss levels, in the direction we predicted in the amendment: packets dropped upstream in ns-3 never reach later links.
+- The manuscript reports this as agreement in delay and in the ranking of paths by loss, not in loss levels (Sections 4.4.1 and 6).
+
 ## 3. Add cumulative network-drift sequences
 
 **What we did.**

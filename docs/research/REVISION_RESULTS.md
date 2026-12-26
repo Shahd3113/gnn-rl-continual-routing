@@ -65,7 +65,7 @@ The 12 clusters are (sequence, family), with 3 seeds each (36 units). "Kaggle" c
 - **Holm family.** The protocol says Holm across the three metrics of the contrast. The Kaggle run of the script adjusted each metric alone, a single test each. The script now follows the protocol (`HOLM_ACROSS_METRICS`, regression test). Rerun here on the 38 imported runs (`results/analysis_revision/20261226T072251Z_seed0`), every mean, CI and raw p is identical to the Kaggle output; only R1's stage-0 Holm p changes, from 0.0005 to 0.0015, and no reading changes.
 - **Unit of analysis for (a) and (b).** The stage-0 score depends only on (family, seed): the four sequences of a family share R_0 and the stage-0 policy. So the 12 clusters hold four copies of each family's value, and the cluster CI and p above treat them as independent.
 
-  A post-hoc check (`results/analysis_revision_posthoc/20261226T072314Z_seed0`) uses the 9 distinct policies, paired by seed:
+  A post-hoc check (`results/analysis_revision_posthoc/20261226T105509Z_seed0`) uses the 9 distinct policies, paired by seed:
   - mean +0.0137, bootstrap CI [+0.0079, +0.0190], exact sign-flip p 0.012 (Holm with (c): 0.035);
   - 8 of 9 policies are positive.
 
@@ -78,7 +78,7 @@ The 12 clusters are (sequence, family), with 3 seeds each (36 units). "Kaggle" c
   | germany50 | +0.004 |
 
   All three are positive, but with 3 families the smallest attainable two-sided p is 0.25.
-- **Final ACC split into its two factors** (post hoc, `results/analysis_revision_posthoc/20261226T072314Z_seed0`, Holm across the two). On the shifted regimes delivery is no longer always complete:
+- **Final ACC split into its two factors** (post hoc, `results/analysis_revision_posthoc/20261226T105509Z_seed0`, Holm across the two). On the shifted regimes delivery is no longer always complete:
 
   | Factor (mean over the 6 regimes after stage 5) | Latency reward | Default reward | Diff [cluster 95% CI] | Holm p |
   |---|---|---|---|---|
@@ -103,7 +103,7 @@ The 12 clusters are (sequence, family), with 3 seeds each (36 units). "Kaggle" c
 **Disclosures**
 - *Protocol's modelling differences:* continuous vs tick-boundary service; probes with vs without size; multi-hop vs per-arc background traffic.
 - *Post-hoc: what the agreement mostly measures.* Queueing is only 2.7% of the fast-model path delay (mean static propagation delay 9.46 ms). So R2-a and R2-b mainly confirm the propagation part, which both simulators share by construction. On the queueing part alone (mean delay minus static delay), Spearman ρ is 0.87.
-- *Scope.* The small queueing share belongs to the operating point of every experiment (busiest link at 85% utilisation), not to the check: at this load, path delay depends mostly on path length. A heavier-load check of queueing and loss is pre-registered as amendment A1 of the protocol (R2-H); it has not been run.
+- *Scope.* The small queueing share belongs to the operating point of every experiment (busiest link at 85% utilisation), not to the check: at this load, path delay depends mostly on path length. Queueing and loss at heavy load were tested separately in R2-H (next section).
 - *Post-hoc: the fast model queues less than ns-3* at every load:
 
   | Load | Fast model (ms) | ns-3 (ms) |
@@ -114,6 +114,67 @@ The 12 clusters are (sequence, family), with 3 seeds each (36 units). "Kaggle" c
 
 - *Post-hoc: losses are not validated.* No probe or background packet was lost in any ns-3 scenario, so the comparison says nothing about drop behaviour.
 - *Descriptive:* in ns-3, the policy path was slower than the shortest path in 92% of the 185 non-tied pairs.
+
+### R2-H. ns-3 at heavy load (amendment A1, pre-registered after R2 and before any R2-H run)
+
+**Provenance.**
+- One Kaggle session (`rev_ns3_heavy`), release `2786efdf`; the code hash `290107dd8b9ef678` equals the hash of that commit.
+- The log shows the right package (`3 passed, 21 deselected` in the pre-run tests) and all 661 inputs verified.
+- `rev_ns3_heavy_results.zip` SHA-256 matches its Kaggle `.sha256`.
+- Folder: `results/rev_ns3_heavy/20261226T103618Z_seed0_full`, with `kaggle_logs/` and `IMPORT_MANIFEST.json`.
+- **Recomputed here** from `paths.csv` with `scripts/rev_ns3_heavy.py`'s readout function: identical. This needs `float_precision="round_trip"` when reading the CSV; with pandas' default parser, last-digit rounding breaks ties and moves H-a in the fourth decimal.
+- The first attempt picked up an older package copy and stopped before measuring anything (missing script). It was rerun with only the new package attached.
+
+**Setup.**
+- Loads 1.3, 1.6 and 2.0 × the training load; the busiest link at utilisation 1.10, 1.36 and 1.70; 1 to 4 overloaded links per scenario.
+- 1,021 probe paths: 270 shortest paths and 751 policy paths. Policy paths whose greedy rollout dropped the packet at that load are left out, as in R2.
+- Every path had at least 51 delivered fast-model probes and 106 delivered ns-3 probes, so all 1,021 enter the delay readouts.
+- Runtime: 537 s of simulation.
+
+| Readout | Value | Threshold for CONSISTENT |
+|---|---|---|
+| H-a: Spearman ρ of mean **queueing** delay | 0.889 | ≥ 0.8 |
+| H-b: median \|fast/ns-3 − 1\| of total delay (Spearman of total delay 0.987) | 0.013 | ≤ 0.25 |
+| H-d: sign agreement, policy − shortest path (188 non-tied of 235) | 0.995 | ≥ 0.8 |
+| **Delay verdict** | **CONSISTENT** | |
+| H-c: Spearman ρ of per-path probe loss (1,021 paths; 128 with loss ≥ 0.01 in at least one simulator) | 0.937 | ≥ 0.8 |
+| H-c: median \|loss_fast − loss_ns3\| | 0.000 | ≤ 0.05 |
+| **Loss verdict** | **CONSISTENT** | |
+
+**Per (family, load), descriptive.**
+
+| Family | Load | Max util | Overloaded links | Mean delay fast / ns-3 (ms) | Probe loss fast / ns-3 | ns-3 background loss |
+|---|---|---|---|---|---|---|
+| abilene | 1.3 | 1.10 | 1 | 17.69 / 17.61 | 0.026 / 0.011 | 0.015 |
+| abilene | 1.6 | 1.36 | 2 | 19.21 / 18.87 | 0.078 / 0.038 | 0.062 |
+| abilene | 2.0 | 1.70 | 2 | 18.27 / 18.11 | 0.084 / 0.047 | 0.105 |
+| geant | 1.3 | 1.10 | 2 | 15.38 / 14.95 | 0.023 / 0.010 | 0.020 |
+| geant | 1.6 | 1.36 | 2 | 16.82 / 16.33 | 0.079 / 0.042 | 0.065 |
+| geant | 2.0 | 1.70 | 4 | 15.72 / 14.01 | 0.114 / 0.058 | 0.121 |
+| germany50 | 1.3 | 1.10 | 1 | 6.35 / 6.33 | 0.013 / 0.009 | 0.012 |
+| germany50 | 1.6 | 1.36 | 3 | 5.79 / 5.82 | 0.019 / 0.015 | 0.067 |
+| germany50 | 2.0 | 1.70 | 4 | 5.84 / 5.39 | 0.014 / 0.011 | 0.155 |
+
+**Disclosures**
+- *Post-hoc: this time queueing is a real part of the delay.* Queueing is 28.8% of the fast-model delay and 26.7% of the ns-3 delay (2.7% in R2). The queueing-only Spearman ρ is 0.90, 0.89 and 0.87 at the three loads.
+- *Post-hoc: the fast model now queues more than ns-3.*
+
+  | Load | Fast model (ms) | ns-3 (ms) |
+  |---|---|---|
+  | 1.3 | 3.56 | 3.38 |
+  | 1.6 | 4.30 | 4.04 |
+  | 2.0 | 3.66 | 2.91 |
+
+  This is the reverse of R2 at low load.
+- *The loss criterion is weaker than it looks.* 880 of the 1,021 paths lost nothing in either simulator, so the pre-registered median |difference| over all paths is 0 almost by construction. The pre-registered rule was met and the verdict stands. But a post-hoc check on the 128 lossy paths shows:
+  - Spearman ρ 0.887 (ranks still agree);
+  - median |difference| 0.177;
+  - mean loss 0.383 (fast) vs 0.206 (ns-3);
+  - the fast model higher on 119 of 128 paths.
+
+  So the fast model ranks paths by loss as ns-3 does but over-states the loss level on lossy paths, roughly by a factor of 1.9. The amendment predicted this direction: in ns-3, packets dropped upstream never reach downstream links.
+- The ns-3 end-to-end background loss and the fast model's per-arc overflow fraction are different quantities and are not compared.
+- The protocol's known modelling differences apply.
 
 ### R3. Cumulative drift (`rev_chain`)
 
@@ -194,7 +255,9 @@ Final ACC means (36 units each):
 
 ## What the revision adds, in one paragraph
 
-- **R2:** the fast queue model agrees with ns-3 by the pre-registered rule. The agreement rests mostly on propagation delay, the model under-counts queueing slightly, and losses are untested.
+- **R2 and R2-H:** the fast queue model agrees with ns-3 by the pre-registered rules.
+  - At the operating load (R2), the agreement rests mostly on propagation delay.
+  - At overload (R2-H), queueing delay also agrees (ρ 0.89) and paths are ranked alike by loss, but the fast model over-states the loss level on lossy paths (about 1.9×).
 - **R1:** a latency-aligned reward improved the single-regime latency score of the starting policies, but not final continual ACC.
 - **R3:** under cumulative drift, which passed its manipulation check, FT, uniform replay, DFR and PR showed no clear difference.
 - **R5:** no single PR factor (re-initialisation, memory, schedule/mixture) showed a clear effect.
@@ -212,5 +275,6 @@ Final ACC means (36 units each):
 | `results/analysis_revision/20261226T064714Z_seed0` | pooled analysis (Kaggle): `contrasts.csv`, `per_run.csv`, `by_arm.csv`, `r3_magnitudes.csv`, `summary.json`, `kaggle_logs/`, `IMPORT_MANIFEST.json` |
 | `results/rev_ns3/20261223T225117Z_seed0_full` | ns-3 validation (Kaggle), with `kaggle_logs/` |
 | `results/analysis_revision/20261226T072251Z_seed0` | the same analysis rerun in the container with the protocol's R1 Holm family |
-| `results/analysis_revision_posthoc/20261226T072314Z_seed0` | post-hoc checks (container, `scripts/analyze_revision_posthoc.py`), including the R1 final-ACC factors |
-| `results/analysis_revision_posthoc/20261226T065955Z_seed0` | first post-hoc run; its sections are identical in the run above, which supersedes it |
+| `results/rev_ns3_heavy/20261226T103618Z_seed0_full` | R2-H ns-3 heavy-load check (Kaggle), with `kaggle_logs/` |
+| `results/analysis_revision_posthoc/20261226T105509Z_seed0` | post-hoc checks (container, `scripts/analyze_revision_posthoc.py`): R1 Holm, stage-0 unit, R3 profile, R2 queueing share, R1 final-ACC factors, R2-H lossy paths |
+| `results/analysis_revision_posthoc/20261226T072314Z_seed0`, `.../20261226T065955Z_seed0` | earlier post-hoc runs; their sections are identical in the run above, which supersedes them |

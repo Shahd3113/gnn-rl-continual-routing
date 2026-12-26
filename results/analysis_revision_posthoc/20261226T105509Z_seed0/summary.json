@@ -1,0 +1,214 @@
+{
+ "status": "POST-HOC (not pre-registered); readings of analyze_revision.py unchanged",
+ "r1_holm_across_metrics": {
+  "acc_final": {
+   "p_exact": 0.82275390625,
+   "p_holm_protocol": 0.82275390625,
+   "cluster_ci": [
+    -0.013610071223332,
+    0.0148022804565362
+   ]
+  },
+  "stage0": {
+   "p_exact": 0.00048828125,
+   "p_holm_protocol": 0.00146484375,
+   "cluster_ci": [
+    0.0088744192455673,
+    0.0183749959018761
+   ]
+  },
+  "stage0_lat": {
+   "p_exact": 0.00048828125,
+   "p_holm_protocol": 0.00146484375,
+   "cluster_ci": [
+    0.0088744192455673,
+    0.0183749959018761
+   ]
+  }
+ },
+ "stage0_unit": {
+  "stage0_constant_across_sequences": {
+   "rev_arch_sage": true,
+   "rev_reward_latency": true,
+   "rev_arch_gat": true,
+   "rev_arch_mlp": true
+  },
+  "stage0_equals_stage0_lat": true,
+  "r1": {
+   "contrast": "rev_reward_latency:uniform - rev_arch_sage:uniform",
+   "metric": "stage0",
+   "n_policies": 9,
+   "mean_diff": 0.013693092158822529,
+   "policies_positive": 8,
+   "policy_ci_lo": 0.007859763462083193,
+   "policy_ci_hi": 0.018978520894058156,
+   "p_signflip_policies": 0.01171875,
+   "family_means": {
+    "abilene": 0.014240168839628716,
+    "geant": 0.02305689964492974,
+    "germany50": 0.003782207991909129
+   },
+   "p_signflip_families": 0.25,
+   "p_holm_with_r1_acc_final": 0.03515625
+  },
+  "r6a": [
+   {
+    "contrast": "rev_arch_gat:uniform - rev_arch_sage:uniform",
+    "metric": "stage0",
+    "n_policies": 9,
+    "mean_diff": 0.0012661615303350355,
+    "policies_positive": 5,
+    "policy_ci_lo": -0.0023291508132064613,
+    "policy_ci_hi": 0.005080544234983966,
+    "p_signflip_policies": 0.55078125,
+    "family_means": {
+     "abilene": 0.008494385758893608,
+     "geant": -0.00177446533189111,
+     "germany50": -0.0029214358359973915
+    },
+    "p_signflip_families": 1.0,
+    "p_holm_r6a_stage0": 0.55078125
+   },
+   {
+    "contrast": "rev_arch_mlp:uniform - rev_arch_sage:uniform",
+    "metric": "stage0",
+    "n_policies": 9,
+    "mean_diff": 0.009381426073915282,
+    "policies_positive": 9,
+    "policy_ci_lo": 0.004485223498680724,
+    "policy_ci_hi": 0.014677614675739902,
+    "p_signflip_policies": 0.00390625,
+    "family_means": {
+     "abilene": 0.0004433934988228305,
+     "geant": 0.018866103248693755,
+     "germany50": 0.008834781474229262
+    },
+    "p_signflip_families": 0.25,
+    "p_holm_r6a_stage0": 0.0078125
+   }
+  ]
+ },
+ "r3_profile": {
+  "spearman": {
+   "Q-CUM-MIX/abilene": 0.19999999999999998,
+   "Q-CUM-MIX/geant": 0.7999999999999999,
+   "Q-CUM-MIX/germany50": 0.7,
+   "Q-CUM-S1/abilene": 0.3,
+   "Q-CUM-S1/geant": 0.09999999999999999,
+   "Q-CUM-S1/germany50": 0.7,
+   "Q-CUM-S2/abilene": 0.6668859288553501,
+   "Q-CUM-S2/geant": -0.6668859288553501,
+   "Q-CUM-S2/germany50": 0.49999999999999994,
+   "Q-CUM-S3/abilene": -0.09999999999999999,
+   "Q-CUM-S3/geant": 0.3,
+   "Q-CUM-S3/germany50": -0.09999999999999999
+  },
+  "median_spearman": 0.3,
+  "positive": 9,
+  "last_stage_below_stage1": 3
+ },
+ "r2_queueing": {
+  "paths": 1080,
+  "mean_static_delay": 9.45648148148148,
+  "queueing_share_fast": 0.026583029713061358,
+  "spearman_queueing_part": 0.8693452011453707,
+  "mean_queueing_by_load": {
+   "0.6": {
+    "fast": 0.0664166666666666,
+    "ns3": 0.14915726384629674
+   },
+   "1.0": {
+    "fast": 0.25042592592592583,
+    "ns3": 0.31157955635954004
+   },
+   "1.1": {
+    "fast": 0.45789814814814805,
+    "ns3": 0.5126512617987883
+   }
+  },
+  "ns3_probe_losses": 0,
+  "ns3_background_loss_max": 0.0
+ },
+ "r1_final_components": {
+  "runs": 72,
+  "matches_per_run_acc_final": true,
+  "means": {
+   "rev_arch_sage": {
+    "final_combined": 0.8662413118993975,
+    "final_delivery": 0.9821754058174919,
+    "final_latency": 0.8806677494413928
+   },
+   "rev_reward_latency": {
+    "final_combined": 0.8680908342645723,
+    "final_delivery": 0.9760878053274047,
+    "final_latency": 0.8872062455760854
+   }
+  },
+  "contrasts": [
+   {
+    "metric": "final_delivery",
+    "mean_diff": -0.0060876004900872315,
+    "cluster_ci_lo": -0.013611033273249497,
+    "cluster_ci_hi": -0.0001957533401133526,
+    "p_signflip_exact": 0.1328125,
+    "clusters_positive": 2,
+    "clusters_negative": 7,
+    "n_units": 36,
+    "p_holm_components": 0.265625
+   },
+   {
+    "metric": "final_latency",
+    "mean_diff": 0.006538496134692647,
+    "cluster_ci_lo": -0.003427471010029746,
+    "cluster_ci_hi": 0.016161023178835422,
+    "p_signflip_exact": 0.23876953125,
+    "clusters_positive": 8,
+    "clusters_negative": 4,
+    "n_units": 36,
+    "p_holm_components": 0.265625
+   }
+  ]
+ },
+ "r2h_posthoc": {
+  "paths": 1021,
+  "zero_loss_both": 880,
+  "lossy_paths": 128,
+  "lossy_both": 109,
+  "lossy_spearman": 0.8872908301687632,
+  "lossy_median_abs_diff": 0.17674185463659145,
+  "lossy_mean_loss": {
+   "fast": 0.3834375,
+   "ns3": 0.20596156468421642
+  },
+  "lossy_fast_higher": 119,
+  "queueing_share": {
+   "fast": 0.2877080571429486,
+   "ns3": 0.26659699367494605
+  },
+  "spearman_queueing_by_load": {
+   "1.3": 0.9015370262739898,
+   "1.6": 0.8857770847434684,
+   "2.0": 0.8654925248609171
+  },
+  "mean_queueing_by_load": {
+   "1.3": {
+    "fast": 3.555396271857311,
+    "ns3": 3.3795074636706826
+   },
+   "1.6": {
+    "fast": 4.302881157676745,
+    "ns3": 4.0387227544019435
+   },
+   "2.0": {
+    "fast": 3.6576343276942067,
+    "ns3": 2.912166521935611
+   }
+  },
+  "probe_paths_by_set": {
+   "sp": 270,
+   "pol2": 251,
+   "pol0": 250,
+   "pol1": 250
+  }
+ }
+}
