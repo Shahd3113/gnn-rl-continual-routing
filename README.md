@@ -161,3 +161,9 @@ Results go to `results/<experiment>/<run_id>/`, with:
   - the datasets listed above, under their own terms.
 - **Our own code:** the PPO implementation follows the CleanRL single-file style but is written for this project. No RL library code is copied.
 - **AI assistance.** An AI coding assistant (Claude, Anthropic) wrote most of the code, configs, analysis scripts and documentation drafts under the team's direction. The team reviewed and ran it. Every reported number comes from a result file in `results/`. Details: `docs/AI_ASSISTANCE.md`.
+
+## How to cite
+
+If you use this code or the result files, please cite the paper:
+
+> S. I. Eldeihy, A. Hamdy, M. S. Omar, A. B. Zaky, Fine-Tuning, Replay, or Retraining? Continual Learning for Packet Routing with Graph Neural Networks and Reinforcement Learning Under Non-Stationary Shifts, submitted to *Neurocomputing*.
