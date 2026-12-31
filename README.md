@@ -1,12 +1,11 @@
-# Continual Graph Reinforcement Learning for Evolving Networks
+# Fine-Tuning, Replay, or Retraining? Continual Learning for GNN-RL Packet Routing Under Non-Stationary Shifts
 
-**Fine-tune, replay, or retrain? Continual GNN-PPO routing under topology, capacity and demand shifts, and a pre-registered keep-or-adapt test**
+Code, configurations, pre-registration documents and result files for the paper of the same title (submitted to *Neurocomputing*).
 
-Course project 7: continual graph RL for evolving networks.
+**Authors:** Shahd I. Eldeihy, Ali Hamdi, Mohamed S. Omar, Ahmed B. Zaki (corresponding author)
+Department of AI and Data Science, Egypt-Japan University of Science and Technology, Alexandria, Egypt.
 
-| Team member | Student ID |
-|---|---|
-| _[to be filled in by the team]_ | _[ID]_ |
+The project started as course project 7, "Continual graph RL for evolving networks". The experiments added after review (cluster-level re-analysis, ns-3 check, latency-aligned reward, cumulative drift, decomposition of periodic retraining, architecture and DFR ablations) are described in `docs/research/REVISION_PROTOCOL.md` and `docs/research/REVISION_RESULTS.md`.
 
 ## What this repository does
 
