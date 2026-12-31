@@ -1,0 +1,214 @@
+{
+ "name": "funet_addL0.1_r2",
+ "family": "funet",
+ "demand_scale": 0.0009071809677853547,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "funet",
+  "provenance": {
+   "topology": "funet",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "add_links",
+  "params": {
+   "fraction": 0.1
+  },
+  "target_count": 3,
+  "achieved_count": 3,
+  "achieved_fraction": 0.1,
+  "unit": "links",
+  "added": [
+   [
+    "Koupio",
+    "Rovaniemi"
+   ],
+   [
+    "Jyvaskyla",
+    "Kouvola"
+   ],
+   [
+    "Helsinki",
+    "Salo"
+   ]
+  ],
+  "parent": "funet"
+ },
+ "topo": {
+  "name": "funet_addL0.1",
+  "nodes": [
+   "Oulu",
+   "Haukipudas",
+   "Rovaniemi",
+   "Sodankyla",
+   "Ristijavi",
+   "Kokkola",
+   "Vaasa",
+   "Koupio",
+   "Joensuu",
+   "Lappeenranta",
+   "Mikkeli",
+   "Jyvaskyla",
+   "Kouvola",
+   "Lahti",
+   "Tampere",
+   "Hameenlinna",
+   "Seinajoki",
+   "Pori",
+   "Rauma",
+   "Turku",
+   "Salo",
+   "Espoo",
+   "Helsinki",
+   "Kotka",
+   "NORDU",
+   "NORDU"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    23
+   ],
+   [
+    13,
+    22
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    22
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    25
+   ],
+   [
+    22,
+    25
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Funet.graphml",
+   "raw_nodes": 26,
+   "raw_simple_edges": 30,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

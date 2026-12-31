@@ -1,0 +1,43 @@
+{
+  "experiment": "continual",
+  "run_id": "20261224T233942Z_seed0_rev_arch_mlp",
+  "seed": 0,
+  "utc_start": "2026-12-24T23:39:42.313207+00:00",
+  "git_commit": "unavailable",
+  "code_hash": "8b88d05f7a5d08dc",
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "networkx": "3.7",
+    "gymnasium": "1.2.0",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.3",
+    "torch": "2.11.0+cpu",
+    "torch_geometric": "2.8.1",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "shap": "0.54.1",
+    "matplotlib": "3.10.0"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "utc_end": "2026-12-25T00:53:01.079953+00:00",
+  "jobs": 20,
+  "seconds": 4398.7,
+  "pretrained": {
+    "abilene_seed0": "/tmp/few-continual-graph-rl/results/continual/20261224T233942Z_seed0_rev_arch_mlp/pretrained/abilene/seed0/model.pt",
+    "abilene_seed1": "/tmp/few-continual-graph-rl/results/continual/20261224T233942Z_seed0_rev_arch_mlp/pretrained/abilene/seed1/model.pt",
+    "abilene_seed2": "/tmp/few-continual-graph-rl/results/continual/20261224T233942Z_seed0_rev_arch_mlp/pretrained/abilene/seed2/model.pt",
+    "geant_seed0": "/tmp/few-continual-graph-rl/results/continual/20261224T233942Z_seed0_rev_arch_mlp/pretrained/geant/seed0/model.pt",
+    "geant_seed1": "/tmp/few-continual-graph-rl/results/continual/20261224T233942Z_seed0_rev_arch_mlp/pretrained/geant/seed1/model.pt",
+    "geant_seed2": "/tmp/few-continual-graph-rl/results/continual/20261224T233942Z_seed0_rev_arch_mlp/pretrained/geant/seed2/model.pt",
+    "germany50_seed0": "/tmp/few-continual-graph-rl/results/continual/20261224T233942Z_seed0_rev_arch_mlp/pretrained/germany50/seed0/model.pt",
+    "germany50_seed1": "/tmp/few-continual-graph-rl/results/continual/20261224T233942Z_seed0_rev_arch_mlp/pretrained/germany50/seed1/model.pt",
+    "germany50_seed2": "/tmp/few-continual-graph-rl/results/continual/20261224T233942Z_seed0_rev_arch_mlp/pretrained/germany50/seed2/model.pt"
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "hiberniaglobal",
+  "event_id": "hiberniaglobal_e08",
+  "h": 1,
+  "action": "retrain",
+  "seed": 8,
+  "y_G": 0.1341330250292293,
+  "y_F": 0.006341022013519493,
+  "p_new_before": 0.6219607843137254,
+  "p_new_after": 0.7560938093429547,
+  "p_old0_before": 0.8353462157809984,
+  "p_old0_after": 0.8290051937674789,
+  "c": 100352,
+  "train_seconds": 311.9,
+  "seconds": 318.9,
+  "replay_episodes_r0": 8752
+ },
+ "action_config": {
+  "steps": 100352,
+  "replay_fraction": 0.5,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

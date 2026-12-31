@@ -1,0 +1,14 @@
+# Exact versions used for the final runs (from results/*/meta.json), Python 3.13.18, CPU (Linux x86_64)
+# Install: pip install -r requirements-lock.txt && pip install -e . --no-deps
+numpy==2.5.3
+scipy==1.18.1
+networkx==3.7
+gymnasium==1.4.0
+pandas==3.0.5
+pyyaml==6.0.3
+torch==2.15.0
+torch-geometric==2.8.1
+scikit-learn==1.6.1
+lightgbm==4.6.0
+shap==0.54.1
+matplotlib==3.11.2

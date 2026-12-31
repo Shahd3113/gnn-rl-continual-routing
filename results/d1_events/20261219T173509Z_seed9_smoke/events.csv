@@ -1,0 +1,13 @@
+event_id,family,kind,shift,bin,regime,M_base,order,bin_requested,retrain
+globenet_e00,globenet,controlled,S1,medium,globenet_addN0.1_r0,0.031425364758698,-1,small,True
+globenet_e01,globenet,controlled,S1,large,globenet_rmL0.05_r0,0.1491503052301599,-1,large,True
+globenet_e02,globenet,controlled,S2,medium,globenet_lat2x0.5_r0,0.0694698354661792,-1,small,True
+globenet_e03,globenet,controlled,S2,large,globenet_capdeganti1_r0,0.6484507042253521,-1,large,True
+globenet_e04,globenet,controlled,S3,small,globenet_hot4c26_r0,0.0099378881987577,-1,small,True
+globenet_e05,globenet,controlled,S3,large,globenet_hot8c38_r0,0.5893965031020869,-1,large,True
+renater2010_e00,renater2010,controlled,S1,small,renater2010_addL0.05_r0,0.0,-1,small,True
+renater2010_e01,renater2010,controlled,S1,large,renater2010_addN0.2_r0,0.1554845580404685,-1,large,True
+renater2010_e02,renater2010,controlled,S2,small,renater2010_lat2x0.5_r0,0.0071090047393365,-1,small,True
+renater2010_e03,renater2010,controlled,S2,large,renater2010_capheavy1_r0,0.4325626204238921,-1,large,True
+renater2010_e04,renater2010,controlled,S3,small,renater2010_mass0.5_r0,-0.0018248175182482,-1,small,True
+renater2010_e05,renater2010,controlled,S3,large,renater2010_load1.5_r0,0.3887525562372188,-1,large,True

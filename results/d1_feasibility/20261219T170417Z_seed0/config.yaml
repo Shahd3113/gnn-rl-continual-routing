@@ -1,0 +1,15 @@
+events_run: results/fews_events/20261217T230931Z_seed0
+seed: 0
+n_boot: 2000
+delta: 0.01
+action: adapt
+feature_set: few_zero_update (+h)
+C_grid:
+- 0.01
+- 0.1
+- 1.0
+- 10.0
+go_margin: 0.03
+go_min_families: 2
+status: exploratory (design data)
+preregistration: "docs/proposal_v4_addendum_D1.md \xA77 P2"

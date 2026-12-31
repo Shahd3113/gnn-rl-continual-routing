@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "arpanet19728",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "arpanet19728",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "arpanet19728_mix1",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+capacity_redraw=0.25+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "arpanet19728_mix2",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+capacity_redraw=0.5+hotspot=8.0",
+   "bin": "composed"
+  }
+ ]
+}

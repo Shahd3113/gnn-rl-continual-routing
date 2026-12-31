@@ -1,0 +1,21 @@
+{
+ "family": "abilene",
+ "source": {
+  "sequence": "Q-MIX",
+  "method": "dfr",
+  "seed": 0
+ },
+ "models": {
+  "1": "results/single_regime/20261213T232208Z_seed0/abilene/sage_ppo_fdist/seed0/model.pt",
+  "3": "results/fews_events/20261215T002123Z_seed0_smoke/histories/abilene/h3/model.pt"
+ },
+ "regimes": [
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/abilene/stage0",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/abilene/stage1",
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/abilene/stage2"
+ ],
+ "check": {
+  "compared_entries": 9,
+  "max_abs_diff_vs_phase3": 1.1102230246251565e-16
+ }
+}

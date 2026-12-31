@@ -1,0 +1,23 @@
+families:
+- abilene
+- geant
+- germany50
+loads:
+- 1.3
+- 1.6
+- 2.0
+n_od: 30
+seeds:
+- 0
+- 1
+- 2
+fast_probes: 300
+fast_warmup: 1000
+ns3_warmup_s: 2.0
+ns3_measure_s: 20.0
+probe_pps: 20.0
+seed: 0
+min_delivered: 30
+loss_floor: 0.01
+loss_paths_min: 20
+variant: full

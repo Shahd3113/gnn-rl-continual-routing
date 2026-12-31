@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "pionierl3",
+  "event_id": "pionierl3_e06",
+  "h": 3,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": -0.026923553927261423,
+  "y_F": -0.001434730876000952,
+  "p_new_before": 0.7942645943896892,
+  "p_new_after": 0.7673410404624278,
+  "p_old0_before": 0.9456898544025883,
+  "p_old1_before": 0.8755892255892256,
+  "p_old2_before": 0.951071761416589,
+  "p_old0_after": 0.9432918395573997,
+  "p_old1_after": 0.8751472320376914,
+  "p_old2_after": 0.9582159624413147,
+  "c": 20480,
+  "train_seconds": 53.4,
+  "seconds": 63.9,
+  "replay_episodes_r0": 210,
+  "replay_episodes_r1": 295,
+  "replay_episodes_r2": 637
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

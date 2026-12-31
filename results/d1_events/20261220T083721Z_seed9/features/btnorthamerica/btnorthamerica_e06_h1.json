@@ -1,0 +1,48 @@
+{
+ "family": "btnorthamerica",
+ "event_id": "btnorthamerica_e06",
+ "h": 1,
+ "drift": {
+  "0": 0.20246913580246906
+ },
+ "features": {
+  "d_M_cur": 0.20246913580246906,
+  "d_M_base": 0.20246913580246906,
+  "d_M_hist_mean": 0.20246913580246906,
+  "d_node_edit_fraction": 0.0,
+  "d_edge_edit_fraction": 0.0,
+  "d_spectral_w1": 0.0,
+  "d_capacity_w1": 0.0,
+  "d_latency_w1": 1.6052631578947367,
+  "d_capacity_changed_fraction": 0.0,
+  "d_latency_changed_fraction": 0.25333333333333335,
+  "d_demand_tv": 0.0,
+  "d_load_ratio": 1.0,
+  "b_zs_p_norm": 0.7115919629057187,
+  "b_zs_delivery": 1.0,
+  "b_zs_latency": 0.7115919629057187,
+  "b_zs_drop": 0.051641520885828296,
+  "b_entropy_new": 0.14797034859657288,
+  "b_entropy_change": -0.013013988733291626,
+  "b_dijkstra_disagree": 0.32098765432098764,
+  "b_dijkstra_disagree_change": -0.01778785588309395,
+  "r_cov_alignment": 0.9999016022331635,
+  "r_mahalanobis_ratio": 1.7245487471760852,
+  "r_mean_shift": 0.030538421960110494,
+  "g_pg_cos": -0.20436754822731018,
+  "g_pg_norm_ratio": 0.7441864013671875,
+  "g_v_cos": 0.9467090368270874,
+  "g_v_norm_ratio": 15.833154678344727,
+  "v_td_new": 0.013954550959169865,
+  "v_td_ratio": 1.8451309310829929,
+  "v_explained_var_new": 0.6499441862106323
+ },
+ "label_before_test": {
+  "0": 0.7357115458381281,
+  "1": 0.6779756856092735
+ },
+ "seconds": {
+  "descriptors_and_before": 8.7,
+  "features": 14.3
+ }
+}

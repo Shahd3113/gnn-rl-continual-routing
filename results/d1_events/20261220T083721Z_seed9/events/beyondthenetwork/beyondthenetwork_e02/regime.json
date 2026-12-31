@@ -1,0 +1,353 @@
+{
+ "name": "beyondthenetwork_rmL0.1_r1",
+ "family": "beyondthenetwork",
+ "demand_scale": 0.0005891785515006878,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "beyondthenetwork",
+  "provenance": {
+   "topology": "beyondthenetwork",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_links",
+  "params": {
+   "fraction": 0.1
+  },
+  "target_count": 6,
+  "achieved_count": 6,
+  "achieved_fraction": 0.09230769230769231,
+  "unit": "links",
+  "removed": [
+   [
+    "Philadelphia",
+    "Pittsburgh"
+   ],
+   [
+    "Chicago",
+    "Pittsburgh"
+   ],
+   [
+    "Sacramento",
+    "San Jose"
+   ],
+   [
+    "Chicago",
+    "Denver"
+   ],
+   [
+    "Atlanta",
+    "PAIX"
+   ],
+   [
+    "Los Angeles",
+    "Sunnyvale"
+   ]
+  ],
+  "parent": "beyondthenetwork"
+ },
+ "topo": {
+  "name": "beyondthenetwork_rmL0.1",
+  "nodes": [
+   "Denver",
+   "Minneapolis",
+   "Chicago",
+   "Kansas City",
+   "Atlanta",
+   "Raleigh",
+   "Ashburn",
+   "Vienna",
+   "Washington",
+   "Baltimore",
+   "Philadelphia",
+   "New York",
+   "Boston",
+   "Detroit",
+   "Seattle",
+   "Portland",
+   "Sacramento",
+   "San Jose",
+   "Sunnyvale",
+   "Los Angeles",
+   "San Diego",
+   "Phoenix",
+   "San Antonio",
+   "Dallas",
+   "Houston",
+   "New Orleans",
+   "Miami",
+   "Tampa",
+   "Ameritech AADS",
+   "NY-IIX",
+   "MAE East",
+   "MAE Central",
+   "PAIX",
+   "PAIX",
+   "PAIX",
+   "MAE West",
+   "BtN Frankfurt POP",
+   "BtN London POP",
+   "BtN London POP",
+   "SIX",
+   "PAIX",
+   "Pittsburgh",
+   "BtN Hong Kong POP",
+   "BtN Hong Kong POP",
+   "Chicago",
+   "Atlanta",
+   "Dallas",
+   "New York",
+   "Miami",
+   "AShburn",
+   "Los Angeles",
+   "San Jose",
+   "Seattle"
+  ],
+  "edges": [
+   [
+    0,
+    51
+   ],
+   [
+    1,
+    44
+   ],
+   [
+    3,
+    44
+   ],
+   [
+    3,
+    46
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    45
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    45
+   ],
+   [
+    6,
+    49
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    30
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    41
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    47
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    47
+   ],
+   [
+    13,
+    44
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    52
+   ],
+   [
+    18,
+    51
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    50
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    50
+   ],
+   [
+    22,
+    24
+   ],
+   [
+    22,
+    46
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    24,
+    46
+   ],
+   [
+    25,
+    27
+   ],
+   [
+    25,
+    46
+   ],
+   [
+    27,
+    48
+   ],
+   [
+    28,
+    44
+   ],
+   [
+    29,
+    47
+   ],
+   [
+    31,
+    46
+   ],
+   [
+    35,
+    51
+   ],
+   [
+    36,
+    47
+   ],
+   [
+    38,
+    47
+   ],
+   [
+    39,
+    52
+   ],
+   [
+    40,
+    48
+   ],
+   [
+    40,
+    51
+   ],
+   [
+    40,
+    52
+   ],
+   [
+    43,
+    50
+   ],
+   [
+    44,
+    44
+   ],
+   [
+    44,
+    47
+   ],
+   [
+    44,
+    52
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    45,
+    46
+   ],
+   [
+    45,
+    48
+   ],
+   [
+    46,
+    46
+   ],
+   [
+    46,
+    50
+   ],
+   [
+    47,
+    47
+   ],
+   [
+    48,
+    48
+   ],
+   [
+    50,
+    50
+   ],
+   [
+    51,
+    51
+   ],
+   [
+    52,
+    52
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/BeyondTheNetwork.graphml",
+   "raw_nodes": 53,
+   "raw_simple_edges": 65,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

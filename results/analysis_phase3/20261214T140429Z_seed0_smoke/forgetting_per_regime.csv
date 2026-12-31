@@ -1,0 +1,13 @@
+sequence,family,method,seed,regime,forgetting,bin,M_calibration
+Q-NAT-D,abilene,dfr,0,0,0.0,base,
+Q-NAT-D,abilene,dfr,0,1,0.0,base,
+Q-NAT-D,abilene,ft,0,0,0.0,base,
+Q-NAT-D,abilene,ft,0,1,0.0,base,
+Q-NAT-D,abilene,uniform,0,0,0.0,base,
+Q-NAT-D,abilene,uniform,0,1,0.0,base,
+Q-S1,abilene,dfr,0,0,0.0,base,
+Q-S1,abilene,dfr,0,1,0.0,large,0.2431731731731732
+Q-S1,abilene,ft,0,0,0.0,base,
+Q-S1,abilene,ft,0,1,0.0,large,0.2431731731731732
+Q-S1,abilene,uniform,0,0,0.0,base,
+Q-S1,abilene,uniform,0,1,0.0,large,0.2431731731731732

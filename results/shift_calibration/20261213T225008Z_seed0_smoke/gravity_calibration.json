@@ -1,0 +1,19 @@
+{
+ "sigma_log_mass": 1.374733345506245,
+ "split": "train",
+ "sources": {
+  "abilene": {
+   "sigma_log_mass": 1.1822219718533227,
+   "nodes": 12,
+   "gravity_log_corr": 0.9070099985552516,
+   "matrices_used": 33667
+  },
+  "geant": {
+   "sigma_log_mass": 1.5672447191591672,
+   "nodes": 22,
+   "gravity_log_corr": 0.6946173103874195,
+   "matrices_used": 7399
+  }
+ },
+ "note": "masses ~ lognormal(0, sigma); fitted on training splits only"
+}

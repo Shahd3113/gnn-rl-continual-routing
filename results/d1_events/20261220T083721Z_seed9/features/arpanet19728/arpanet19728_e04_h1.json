@@ -1,0 +1,48 @@
+{
+ "family": "arpanet19728",
+ "event_id": "arpanet19728_e04",
+ "h": 1,
+ "drift": {
+  "0": 0.04429764911598988
+ },
+ "features": {
+  "d_M_cur": 0.04429764911598988,
+  "d_M_base": 0.04429764911598988,
+  "d_M_hist_mean": 0.04429764911598988,
+  "d_node_edit_fraction": 0.0,
+  "d_edge_edit_fraction": 0.0,
+  "d_spectral_w1": 0.0,
+  "d_capacity_w1": 0.0,
+  "d_latency_w1": 0.0,
+  "d_capacity_changed_fraction": 0.28125,
+  "d_latency_changed_fraction": 0.0,
+  "d_demand_tv": 0.0,
+  "d_load_ratio": 1.0,
+  "b_zs_p_norm": 0.932955791012057,
+  "b_zs_delivery": 1.0,
+  "b_zs_latency": 0.932955791012057,
+  "b_zs_drop": 0.002733769928005003,
+  "b_entropy_new": 0.012975268065929413,
+  "b_entropy_change": -0.0034841224551200867,
+  "b_dijkstra_disagree": 0.05213764337851934,
+  "b_dijkstra_disagree_change": 0.0019284383575988162,
+  "r_cov_alignment": 0.9999941016117581,
+  "r_mahalanobis_ratio": 0.9789515566566082,
+  "r_mean_shift": 0.016439264084263137,
+  "g_pg_cos": 0.9225561618804932,
+  "g_pg_norm_ratio": 0.7628772854804993,
+  "g_v_cos": 0.9890674352645874,
+  "g_v_norm_ratio": 1.2470444440841675,
+  "v_td_new": 0.004863858222961426,
+  "v_td_ratio": 0.9365298853198629,
+  "v_explained_var_new": 0.9902147054672241
+ },
+ "label_before_test": {
+  "0": 0.9399080947331213,
+  "1": 0.9367714588484635
+ },
+ "seconds": {
+  "descriptors_and_before": 8.1,
+  "features": 12.6
+ }
+}

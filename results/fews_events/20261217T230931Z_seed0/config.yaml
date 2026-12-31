@@ -1,0 +1,68 @@
+experiment: fews_events
+workers: 4
+torch_threads: 1
+setting:
+  name: c8_u85
+  capacity_max: 8
+  target_max_util: 0.85
+regime_seed: 0
+calibration_run: results/shift_calibration/20261213T230140Z_seed0
+continual_run: results/continual/20261214T144744Z_seed0
+k_hops: 2
+fdist: true
+families:
+- abilene
+- geant
+- germany50
+histories:
+- 1
+- 3
+- 5
+history:
+  sequence: Q-MIX
+  method: dfr
+  seed: 0
+events:
+  per_type_bin: 4
+  natural: 4
+  target_events: 40
+  selection_seed: 0
+seeds:
+- 0
+- 1
+- 2
+retrain_histories:
+- 1
+actions:
+  adapt:
+    steps: 20480
+    replay_fraction: 0.25
+  retrain:
+    steps: 100352
+    replay_fraction: 0.5
+dfr:
+  budget: 160
+  scenarios_per_regime: 2000
+  lam_d: 0.5
+  lam_f: 0.5
+  tau: 5.0
+  floor: 0.05
+  refresh_updates: 5
+  probe_episodes: 30
+  num_envs: 16
+  num_steps: 128
+episodes:
+  test: 200
+  val: 50
+  feat: 200
+  magnitude: 200
+feature_seed: 0
+features:
+  episodes: 200
+  old_episodes_per_regime: 100
+  grad_envs: 16
+  grad_steps: 64
+  probe: true
+  probe_steps: 5
+  probe_new_episodes: 100
+  probe_old_episodes: 50

@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "asnetam",
+  "event_id": "asnetam_e04",
+  "h": 3,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": -0.006088950741422128,
+  "y_F": -0.009340841729949903,
+  "p_new_before": 0.8955491049830672,
+  "p_new_after": 0.889460154241645,
+  "p_old0_before": 0.8998664886515354,
+  "p_old1_before": 0.6899314028523399,
+  "p_old2_before": 0.9473156046161564,
+  "p_old0_after": 0.9010695187165775,
+  "p_old1_after": 0.7258521577200225,
+  "p_old2_after": 0.9382143448732814,
+  "c": 20480,
+  "train_seconds": 83.0,
+  "seconds": 95.3,
+  "replay_episodes_r0": 643,
+  "replay_episodes_r1": 332,
+  "replay_episodes_r2": 379
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

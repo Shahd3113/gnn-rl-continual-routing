@@ -1,0 +1,30 @@
+{
+ "status": "POST-HOC robustness analysis requested in review; no pre-registered decision changes",
+ "pr_noninferiority_cluster_sensitivity": {
+  "uniform": {
+   "p_noninferiority_cluster": 0.1648,
+   "p_holm": 0.2878,
+   "cluster_ci95": [
+    -0.02890666767217725,
+    0.0009017429862589885
+   ],
+   "reading": "inconclusive"
+  },
+  "dfr": {
+   "p_noninferiority_cluster": 0.1439,
+   "p_holm": 0.2878,
+   "cluster_ci95": [
+    -0.026550673047217647,
+    -0.0003512669601016803
+   ],
+   "reading": "inconclusive"
+  }
+ },
+ "e4_friedman_cluster_means": {
+  "statistic": 0.4000000000000057,
+  "p": 0.8187307530779795,
+  "n_blocks": 15
+ },
+ "pre_registered_pr_decision_unchanged": "INCONCLUSIVE",
+ "matched_caveat": "matched replay ran on Kaggle, PR/uniform in the container (platform component)"
+}

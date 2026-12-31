@@ -1,0 +1,66 @@
+{
+ "name": "Q-CUM-MIX",
+ "family": "abilene",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "abilene",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "abilene_q-cum-mix_1",
+   "shift": "S1",
+   "generator": "add_links",
+   "magnitude_param": 0.1,
+   "parent": "abilene",
+   "M_calibration_from_R0": 0.0436849925705795,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 2,
+   "regime": "abilene_q-cum-mix_2",
+   "shift": "S2",
+   "generator": "latency_rescale",
+   "magnitude_param": 0.5,
+   "parent": "abilene_q-cum-mix_1",
+   "M_calibration_from_R0": 0.0405140103515971,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 3,
+   "regime": "abilene_q-cum-mix_3",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 4.0,
+   "parent": "abilene_q-cum-mix_2",
+   "M_calibration_from_R0": 0.0472820842714699,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 4,
+   "regime": "abilene_q-cum-mix_4",
+   "shift": "S1",
+   "generator": "remove_nodes",
+   "magnitude_param": 0.1,
+   "parent": "abilene_q-cum-mix_3",
+   "M_calibration_from_R0": 0.0449972051425375,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 5,
+   "regime": "abilene_q-cum-mix_5",
+   "shift": "S2",
+   "generator": "latency_rescale",
+   "magnitude_param": 0.25,
+   "parent": "abilene_q-cum-mix_4",
+   "M_calibration_from_R0": 0.0401096163428001,
+   "bin_requested": "medium",
+   "cumulative": true
+  }
+ ]
+}

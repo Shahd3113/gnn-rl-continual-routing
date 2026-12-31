@@ -1,0 +1,8 @@
+events_run: results/fews_events/20261217T230931Z_seed0
+group_a:
+- 0
+group_b:
+- 1
+- 2
+stop_rule: 0.4
+variant: null

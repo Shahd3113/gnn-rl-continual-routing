@@ -1,0 +1,4 @@
+absorption_run: /home/user/few-continual-graph-rl/results/absorption/20261214T135936Z_seed0_smoke
+continual_runs:
+- /home/user/few-continual-graph-rl/results/continual/20261214T135810Z_seed0_smoke
+variant: smoke

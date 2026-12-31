@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "ntt",
+  "event_id": "ntt_e00",
+  "h": 3,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": 0.009858828926946894,
+  "y_F": 0.002044812831175339,
+  "p_new_before": 0.9410082230961745,
+  "p_new_after": 0.9508670520231214,
+  "p_old0_before": 0.8967720242098185,
+  "p_old1_before": 0.8000101573934282,
+  "p_old2_before": 0.8935651113144252,
+  "p_old0_after": 0.9013180128421765,
+  "p_old1_after": 0.7852232729545183,
+  "p_old2_after": 0.897671568627451,
+  "c": 20480,
+  "train_seconds": 78.5,
+  "seconds": 88.0,
+  "replay_episodes_r0": 307,
+  "replay_episodes_r1": 631,
+  "replay_episodes_r2": 619
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

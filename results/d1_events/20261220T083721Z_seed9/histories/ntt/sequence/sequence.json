@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "ntt",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "ntt",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "ntt_mix1",
+   "shift": "MIX",
+   "generator": "add_nodes=0.2+capacity_redraw=1.0+hotspot=8.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "ntt_mix2",
+   "shift": "MIX",
+   "generator": "add_nodes=0.2+capacity_redraw=0.25+hotspot=8.0",
+   "bin": "composed"
+  }
+ ]
+}

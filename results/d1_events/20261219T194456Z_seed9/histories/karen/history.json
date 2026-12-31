@@ -1,0 +1,39 @@
+{
+ "family": "karen",
+ "models": {
+  "1": "results/d1_events/20261219T194456Z_seed9/histories/karen/h1/model.pt",
+  "3": "results/d1_events/20261219T194456Z_seed9/histories/karen/h3/model.pt"
+ },
+ "regimes": [
+  "results/d1_events/20261219T194456Z_seed9/histories/karen/sequence/stage0",
+  "results/d1_events/20261219T194456Z_seed9/histories/karen/sequence/stage1",
+  "results/d1_events/20261219T194456Z_seed9/histories/karen/sequence/stage2"
+ ],
+ "sequence": [
+  {
+   "stage": 0,
+   "regime": "karen",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "karen_mix1",
+   "shift": "MIX",
+   "generator": "add_nodes=0.2+capacity_redraw=0.5+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "karen_mix2",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+capacity_redraw=1.0+load_level=1.25",
+   "bin": "composed"
+  }
+ ],
+ "seconds": {
+  "calibration": 892.9,
+  "base_policy": 734.3,
+  "history": 299.7,
+  "refs": 14.9
+ }
+}

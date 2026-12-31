@@ -1,0 +1,100 @@
+{
+ "status": "EXPLORATORY",
+ "preregistered_pr_decision_unchanged": "INCONCLUSIVE",
+ "checks": {
+  "n_matched_runs": 36,
+  "complete": true,
+  "stage_steps_ok": true,
+  "stage0_max_abs_diff_vs_phase3_uniform": 0.0
+ },
+ "contrasts": {
+  "C-a matched-pr": {
+   "mean": 0.002156264877002329,
+   "ci_unit": [
+    -0.00888880084757344,
+    0.012047253915903746
+   ],
+   "ci_cluster": [
+    -0.007302603614825852,
+    0.01310993083616006
+   ],
+   "n_units": 36,
+   "n_clusters": 12,
+   "units_negative": 18,
+   "clusters_negative": 6,
+   "per_cluster": {
+    "Q-MIX/abilene": 0.004616779978107277,
+    "Q-MIX/geant": 0.04665380456490731,
+    "Q-MIX/germany50": -0.019263627578619175,
+    "Q-S1/abilene": -0.002294836063051031,
+    "Q-S1/geant": -0.0023011138651092278,
+    "Q-S1/germany50": 0.0003115915383993621,
+    "Q-S2/abilene": -0.0035366000958551025,
+    "Q-S2/geant": 0.02518657889560764,
+    "Q-S2/germany50": 0.0005904182374818859,
+    "Q-S3/abilene": 0.004948448474979957,
+    "Q-S3/geant": -0.02590413726359775,
+    "Q-S3/germany50": -0.003132128299223195
+   },
+   "wording": "With matched training compute, replay reached PR's controlled final ACC; PR's advantage is consistent with a compute effect."
+  },
+  "C-b matched-uniform": {
+   "mean": 0.014857450607549913,
+   "ci_unit": [
+    0.006472925723803213,
+    0.02390267239573898
+   ],
+   "ci_cluster": [
+    0.001909593589887777,
+    0.02798131072724065
+   ],
+   "n_units": 36,
+   "n_clusters": 12,
+   "units_negative": 9,
+   "clusters_negative": 4,
+   "per_cluster": {
+    "Q-MIX/abilene": 0.013477642469846543,
+    "Q-MIX/geant": 0.019861601548925467,
+    "Q-MIX/germany50": -0.0230886815551609,
+    "Q-S1/abilene": -0.0009806805805561518,
+    "Q-S1/geant": -0.003531913995274453,
+    "Q-S1/germany50": 0.02666839514697143,
+    "Q-S2/abilene": 0.02989529981590063,
+    "Q-S2/geant": 0.05911636027789998,
+    "Q-S2/germany50": 0.000455186037112217,
+    "Q-S3/abilene": -0.00019723232938580656,
+    "Q-S3/geant": 0.05292485522049184,
+    "Q-S3/germany50": 0.0036885752338281508
+   }
+  },
+  "ref uniform-pr": {
+   "mean": -0.012701185730547583,
+   "ci_unit": [
+    -0.027164062634796194,
+    -0.0011248772590268707
+   ],
+   "ci_cluster": [
+    -0.028482561778507536,
+    0.0008446971731128462
+   ],
+   "n_units": 36,
+   "n_clusters": 12,
+   "units_negative": 20,
+   "clusters_negative": 7,
+   "per_cluster": {
+    "Q-MIX/abilene": -0.008860862491739266,
+    "Q-MIX/geant": 0.02679220301598184,
+    "Q-MIX/germany50": 0.003825053976541722,
+    "Q-S1/abilene": -0.0013141554824948793,
+    "Q-S1/geant": 0.0012308001301652254,
+    "Q-S1/germany50": -0.026356803608572066,
+    "Q-S2/abilene": -0.033431899911755734,
+    "Q-S2/geant": -0.033929781382292336,
+    "Q-S2/germany50": 0.00013523220036966896,
+    "Q-S3/abilene": 0.005145680804365764,
+    "Q-S3/geant": -0.07882899248408959,
+    "Q-S3/germany50": -0.006820703533051346
+   }
+  }
+ }
+}

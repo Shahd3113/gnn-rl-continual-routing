@@ -1,0 +1,13 @@
+seed: 0
+topologies:
+- abilene
+- gtsce
+k_hops:
+- 2
+load: 0.6
+capacity_max: 2
+steps: 300
+policies:
+- random_valid
+- dijkstra_queue_aware
+variant: smoke

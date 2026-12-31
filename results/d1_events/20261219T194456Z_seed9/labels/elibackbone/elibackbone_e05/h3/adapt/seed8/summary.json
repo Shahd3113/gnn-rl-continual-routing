@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "elibackbone",
+  "event_id": "elibackbone_e05",
+  "h": 3,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": 0.012034901392065644,
+  "y_F": -0.0052537368194750895,
+  "p_new_before": 0.8164629928522019,
+  "p_new_after": 0.8284978942442676,
+  "p_old0_before": 0.8232786885245902,
+  "p_old1_before": 0.8064442904176052,
+  "p_old2_before": 0.784132931101596,
+  "p_old0_after": 0.827893175074184,
+  "p_old1_after": 0.801391208042256,
+  "p_old2_after": 0.8003327373857766,
+  "c": 20480,
+  "train_seconds": 63.0,
+  "seconds": 72.2,
+  "replay_episodes_r0": 83,
+  "replay_episodes_r1": 432,
+  "replay_episodes_r2": 848
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

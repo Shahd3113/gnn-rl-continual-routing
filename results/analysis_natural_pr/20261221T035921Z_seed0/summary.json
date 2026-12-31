@@ -1,0 +1,63 @@
+{
+ "exploratory": true,
+ "note": "Descriptive extension (protocol: docs/research/EXTENSION_NATURAL_PR_PROTOCOL.md). No hypothesis test; it does not change the pre-registered controlled-sequence decision.",
+ "complete": true,
+ "n_units": 9,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "pairing_check": "passed",
+ "pairing": {
+  "n_units": 9,
+  "stage0_max_abs_diff": 0.0,
+  "units_identical": 9,
+  "tolerance": 0.02
+ },
+ "controlled_decision": "INCONCLUSIVE",
+ "replay_minus_pr": {
+  "uniform": {
+   "per_sequence_mean_diff": {
+    "Q-NAT-D/abilene": 0.00061037515072034,
+    "Q-NAT-D/geant": -0.0009950883604239458,
+    "Q-NAT-T/as733s577": 0.002871562551137926
+   },
+   "sequences_where_replay_below_pr": 1,
+   "sequences_total": 3,
+   "sign_agrees_with_controlled": {
+    "Q-NAT-D/abilene": false,
+    "Q-NAT-D/geant": true,
+    "Q-NAT-T/as733s577": false
+   },
+   "pooled_mean_diff": 0.0008289497804781067,
+   "pooled_ci95": [
+    -0.0014995775734734105,
+    0.003289694544743951
+   ],
+   "pooled_mean_within_margin": true
+  },
+  "dfr": {
+   "per_sequence_mean_diff": {
+    "Q-NAT-D/abilene": 0.0010878987584095705,
+    "Q-NAT-D/geant": 0.0038725101663361996,
+    "Q-NAT-T/as733s577": 0.012386251961448233
+   },
+   "sequences_where_replay_below_pr": 0,
+   "sequences_total": 3,
+   "sign_agrees_with_controlled": {
+    "Q-NAT-D/abilene": false,
+    "Q-NAT-D/geant": false,
+    "Q-NAT-T/as733s577": false
+   },
+   "pooled_mean_diff": 0.005782220295398001,
+   "pooled_ci95": [
+    -0.005847150561760512,
+    0.01757107343019704
+   ],
+   "pooled_mean_within_margin": true
+  }
+ },
+ "compute_ratio_pr_over_replay": 2.92,
+ "memory_ratio_pr_over_replay": 75.0
+}

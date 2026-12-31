@@ -1,0 +1,139 @@
+{
+ "row": {
+  "sequence": "Q-MIX",
+  "family": "abilene",
+  "method": "dfr_forget",
+  "base_method": "dfr",
+  "seed": 0,
+  "acc_final": 0.8711103442124406,
+  "forgetting_mean": 0.030153696748998392,
+  "forgetting_max": 0.07576410671801248,
+  "forgetting_base": 0.0,
+  "bwt": -0.0298874185786407,
+  "zero_shot_mean": 0.7667010507890648,
+  "learned_mean": 0.880126692151516,
+  "absorption_mean": 0.8461860088484385,
+  "one_step_forgetting_mean": 0.04105212065442816,
+  "base_final": 0.9767970882620564,
+  "acc_final_delivery": 0.9678011797252636,
+  "forgetting_mean_delivery": 0.020752701380973647,
+  "forgetting_max_delivery": 0.05494505494505508,
+  "forgetting_base_delivery": 0.0,
+  "bwt_delivery": -0.020752701380973647,
+  "zero_shot_mean_delivery": 0.9339945275233233,
+  "learned_mean_delivery": 0.9821141170512899,
+  "absorption_mean_delivery": 0.9488420909759185,
+  "one_step_forgetting_mean_delivery": 0.02033845594055019,
+  "base_final_delivery": 1.0,
+  "adapt_steps_mean": 2457.6,
+  "adapt_steps_combined_mean": 8192.0,
+  "adapt_steps_stage1": 0.0,
+  "adapt_steps_stage2": 12288.0,
+  "adapt_steps_stage3": 0.0,
+  "adapt_steps_stage4": 0.0,
+  "adapt_steps_stage5": 0.0,
+  "adapt_steps_combined_stage1": 0.0,
+  "adapt_steps_combined_stage2": 20480.0,
+  "adapt_steps_combined_stage3": 0.0,
+  "adapt_steps_combined_stage4": 20480.0,
+  "adapt_steps_combined_stage5": 0.0,
+  "env_steps_total": 204800,
+  "stored_scenarios": 156,
+  "seconds": 550.2,
+  "wall_seconds": 550.3,
+  "pretrained": "/tmp/few-continual-graph-rl/results/single_regime/20261213T232208Z_seed0/abilene/sage_ppo_fdist/seed0/model.pt"
+ },
+ "config": {
+  "method": "dfr",
+  "stage_steps": 40960,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_stage": 2000,
+  "lam_d": 0.0,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "test_episodes": 200,
+  "val_episodes": 50,
+  "eval_every_updates": 2,
+  "eval_width": 32,
+  "pr_period": 2,
+  "pr_steps": 300000,
+  "pr_eval_every_updates": 10,
+  "pr_reinit": true,
+  "pr_memory": "unbounded",
+  "ppo": {
+   "num_envs": 16,
+   "num_steps": 128
+  }
+ },
+ "env_config": {
+  "k_hops": 2,
+  "use_distance_feature": true,
+  "target_max_util": 0.6,
+  "p_fail": 0.0,
+  "failure_resample_every": 1,
+  "warmup_ticks": 200,
+  "hmax_factor": 4,
+  "hmax_cap": 50,
+  "r_deliver": 1.0,
+  "w_latency_deliver": 0.01,
+  "w_queue": 0.1,
+  "r_hop": -0.02,
+  "r_drop": -1.0,
+  "reward_mode": "default",
+  "w_hop_latency": 0.1,
+  "invalid_action": "raise",
+  "arrival_chunk": 256,
+  "norms": {
+   "capacity": 16.0,
+   "latency": 22.0,
+   "degree": 8.0,
+   "hop": 47.0
+  }
+ },
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "abilene",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "abilene_mix1",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.2+capacity_degree=1.0+hotspot=8.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "abilene_mix2",
+   "shift": "MIX",
+   "generator": "add_nodes=0.2+capacity_redraw=1.0+load_level=1.25",
+   "bin": "composed"
+  },
+  {
+   "stage": 3,
+   "regime": "abilene_mix3",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.05+capacity_redraw=1.0+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 4,
+   "regime": "abilene_mix4",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.2+capacity_redraw=0.25+hotspot=2.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 5,
+   "regime": "abilene_mix5",
+   "shift": "MIX",
+   "generator": "remove_links=0.1+latency_rescale=0.25+hotspot=8.0",
+   "bin": "composed"
+  }
+ ]
+}

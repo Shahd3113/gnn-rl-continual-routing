@@ -1,0 +1,354 @@
+{
+ "name": "pionierl3_mix1",
+ "family": "pionierl3",
+ "demand_scale": 0.0014277639829405908,
+ "meta": {
+  "shift": "MIX",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "pionierl3",
+  "provenance": {
+   "topology": "pionierl3",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "add_links=0.2+latency_rescale=0.25+load_level=1.25",
+  "params": {
+   "factor": 1.25
+  },
+  "target_count": 9,
+  "achieved_count": 9,
+  "achieved_fraction": 0.25925925925925924,
+  "unit": "links",
+  "added": [
+   [
+    "Bielsko-Biala",
+    "Rzeszow"
+   ],
+   [
+    "GEANT3",
+    "Warszawa"
+   ],
+   [
+    "Belarus",
+    "Suwalki"
+   ],
+   [
+    "Gorzow Wlkp",
+    "Warszawa"
+   ],
+   [
+    "Bialystok",
+    "Lodz"
+   ],
+   [
+    "Gorzow Wlkp",
+    "Zielona gora"
+   ],
+   [
+    "Bydgoszcz",
+    "Gorzow Wlkp"
+   ],
+   [
+    "GEANT3",
+    "Geant2/Internet"
+   ],
+   [
+    "CESNET",
+    "SANET"
+   ]
+  ],
+  "parent": "pionierl3",
+  "changed_edges": [
+   2,
+   5,
+   9,
+   10,
+   12,
+   13,
+   15,
+   21,
+   30,
+   31,
+   34,
+   43,
+   48,
+   52
+  ]
+ },
+ "topo": {
+  "name": "pionierl3_addL0.2",
+  "nodes": [
+   "Gdansk",
+   "Koszalin",
+   "Szczecin",
+   "Zielona gora",
+   "Poznan",
+   "Bydgoszcz",
+   "Torun",
+   "Russia",
+   "Olsztyn",
+   "Lithuania",
+   "Belarus",
+   "Bialystok",
+   "Warszawa",
+   "Radom",
+   "Lodz",
+   "Pulawy",
+   "Lublin",
+   "Ukraine",
+   "Rzeszow",
+   "Kielce",
+   "Krakow",
+   "SANET",
+   "CESNET",
+   "Czechtochowa",
+   "Gliwice",
+   "Opole",
+   "Wroclaw",
+   "Geant2/Internet",
+   "Zamosc",
+   "Bielsko-Biala",
+   "Elblag",
+   "Suwalki",
+   "Sochaczew",
+   "Gorzow Wlkp",
+   "SURFnet/NORDUnet",
+   "DFN",
+   "GEANT3",
+   "Internet"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    30
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    33
+   ],
+   [
+    2,
+    35
+   ],
+   [
+    3,
+    26
+   ],
+   [
+    3,
+    33
+   ],
+   [
+    3,
+    35
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    4,
+    27
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    33
+   ],
+   [
+    4,
+    34
+   ],
+   [
+    4,
+    36
+   ],
+   [
+    4,
+    37
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    33
+   ],
+   [
+    7,
+    30
+   ],
+   [
+    8,
+    30
+   ],
+   [
+    8,
+    31
+   ],
+   [
+    9,
+    31
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    31
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    11,
+    31
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    12,
+    33
+   ],
+   [
+    12,
+    36
+   ],
+   [
+    13,
+    15
+   ],
+   [
+    13,
+    19
+   ],
+   [
+    14,
+    23
+   ],
+   [
+    14,
+    32
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    17,
+    28
+   ],
+   [
+    18,
+    20
+   ],
+   [
+    18,
+    28
+   ],
+   [
+    18,
+    29
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    20,
+    29
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    29
+   ],
+   [
+    22,
+    29
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    24,
+    29
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    27,
+    36
+   ],
+   [
+    33,
+    35
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/PionierL3.graphml",
+   "raw_nodes": 38,
+   "raw_simple_edges": 45,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

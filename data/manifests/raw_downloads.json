@@ -1,0 +1,127 @@
+[
+  {
+    "source": "sndlib",
+    "file": "data/raw/sndlib/sndlib-networks-native.tgz",
+    "url": "https://sndlib.put.poznan.pl/download/sndlib-networks-native.tgz",
+    "mirrors": [],
+    "downloaded_from": "cached",
+    "bytes": 590108,
+    "sha256": "c5250a63d185bcbd6e144aad6d43b9788b3d641dd4daf4701cb8d443039bbe59",
+    "ok": true,
+    "error": "",
+    "note": "SNDlib network topologies (native ASCII format).",
+    "utc": "2026-12-12T21:52:15Z"
+  },
+  {
+    "source": "sndlib",
+    "file": "data/raw/sndlib/directed-abilene-zhang-5min-over-6months-ALL-native.tgz",
+    "url": "https://sndlib.put.poznan.pl/download/directed-abilene-zhang-5min-over-6months-ALL-native.tgz",
+    "mirrors": [],
+    "downloaded_from": "cached",
+    "bytes": 49203514,
+    "sha256": "2f311130d77e40db88da1aa6db8055b6fce8d077bf4bae87398563e1b84e70ce",
+    "ok": true,
+    "error": "",
+    "note": "Abilene real traffic matrices, 5-min, 6 months (Zhang).",
+    "utc": "2026-12-12T21:52:15Z"
+  },
+  {
+    "source": "sndlib",
+    "file": "data/raw/sndlib/directed-geant-uhlig-15min-over-4months-ALL-native.tgz",
+    "url": "https://sndlib.put.poznan.pl/download/directed-geant-uhlig-15min-over-4months-ALL-native.tgz",
+    "mirrors": [],
+    "downloaded_from": "cached",
+    "bytes": 39570674,
+    "sha256": "92d72a808d6de9d26be66844c098d3f32d5b9bb6c69af170e82b73118faef0df",
+    "ok": true,
+    "error": "",
+    "note": "GEANT real traffic matrices, 15-min, 4 months (Uhlig).",
+    "utc": "2026-12-12T21:52:15Z"
+  },
+  {
+    "source": "sndlib",
+    "file": "data/raw/sndlib/directed-germany50-DFN-aggregated-5min-over-1day-native.tgz",
+    "url": "https://sndlib.put.poznan.pl/download/directed-germany50-DFN-aggregated-5min-over-1day-native.tgz",
+    "mirrors": [],
+    "downloaded_from": "cached",
+    "bytes": 5739063,
+    "sha256": "5676e11b5b11900efdc3b9de60ad5f43f982240c74ec141d77dd0f9ed0f01fd3",
+    "ok": true,
+    "error": "",
+    "note": "Germany50 DFN traffic matrices, 5-min, 1 day.",
+    "utc": "2026-12-12T21:52:15Z"
+  },
+  {
+    "source": "snap",
+    "file": "data/raw/snap/as-733.tar.gz",
+    "url": "https://snap.stanford.edu/data/as-733.tar.gz",
+    "mirrors": [],
+    "downloaded_from": "cached",
+    "bytes": 39235459,
+    "sha256": "2afc026fef6fe7c55a330660847744c07414ac5763cec26a2230586862123cde",
+    "ok": true,
+    "error": "",
+    "note": "AS-733: 733 daily AS-graph snapshots (Leskovec et al.).",
+    "utc": "2026-12-12T21:52:15Z"
+  },
+  {
+    "source": "topologyzoo",
+    "file": "data/raw/topologyzoo/Cogentco.graphml",
+    "url": "http://www.topology-zoo.org/files/Cogentco.graphml",
+    "mirrors": [
+      "https://raw.githubusercontent.com/sk2/topologyzoo/master/sources/Cogentco.graphml"
+    ],
+    "downloaded_from": "cached",
+    "bytes": 292693,
+    "sha256": "243a01a3c9280a3ee8fa6453632889f2319d704b923366d17067fdedd11f67bc",
+    "ok": true,
+    "error": "",
+    "note": "Internet Topology Zoo GraphML.",
+    "utc": "2026-12-12T21:52:15Z"
+  },
+  {
+    "source": "topologyzoo",
+    "file": "data/raw/topologyzoo/GtsCe.graphml",
+    "url": "http://www.topology-zoo.org/files/GtsCe.graphml",
+    "mirrors": [
+      "https://raw.githubusercontent.com/sk2/topologyzoo/master/sources/GtsCe.graphml"
+    ],
+    "downloaded_from": "cached",
+    "bytes": 221501,
+    "sha256": "994fc5600b6ff9c844677794572abd3da3754d9f67fc0d492df34c5e6569c266",
+    "ok": true,
+    "error": "",
+    "note": "Internet Topology Zoo GraphML.",
+    "utc": "2026-12-12T21:52:15Z"
+  },
+  {
+    "source": "topologyzoo",
+    "file": "data/raw/topologyzoo/Interoute.graphml",
+    "url": "http://www.topology-zoo.org/files/Interoute.graphml",
+    "mirrors": [
+      "https://raw.githubusercontent.com/sk2/topologyzoo/master/sources/Interoute.graphml"
+    ],
+    "downloaded_from": "cached",
+    "bytes": 169259,
+    "sha256": "686b62be4bf07fe0b3d891527dd1a34708b2587c2c00a3d22a8ed84a1e952c59",
+    "ok": true,
+    "error": "",
+    "note": "Internet Topology Zoo GraphML.",
+    "utc": "2026-12-12T21:52:15Z"
+  },
+  {
+    "source": "topologyzoo",
+    "file": "data/raw/topologyzoo/UsCarrier.graphml",
+    "url": "http://www.topology-zoo.org/files/UsCarrier.graphml",
+    "mirrors": [
+      "https://raw.githubusercontent.com/sk2/topologyzoo/master/sources/UsCarrier.graphml"
+    ],
+    "downloaded_from": "cached",
+    "bytes": 212610,
+    "sha256": "a16111b4f40c088780f1da21d260084ab33b130891b7a0f8802f7412b3ee7d82",
+    "ok": true,
+    "error": "",
+    "note": "Internet Topology Zoo GraphML.",
+    "utc": "2026-12-12T21:52:15Z"
+  }
+]

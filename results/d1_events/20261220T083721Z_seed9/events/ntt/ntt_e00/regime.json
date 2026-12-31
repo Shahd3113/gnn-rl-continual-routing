@@ -1,0 +1,288 @@
+{
+ "name": "ntt_rmN0.05_r0",
+ "family": "ntt",
+ "demand_scale": 0.0015024091722095653,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "ntt",
+  "provenance": {
+   "topology": "ntt",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_nodes",
+  "params": {
+   "fraction": 0.05
+  },
+  "target_count": 2,
+  "achieved_count": 2,
+  "achieved_fraction": 0.0625,
+  "unit": "nodes",
+  "removed": [
+   "Osaka",
+   "Miami"
+  ],
+  "parent": "ntt"
+ },
+ "topo": {
+  "name": "ntt_rmN0.05",
+  "nodes": [
+   "Kuala Lumpur",
+   "Singapore",
+   "Jakarta",
+   "Sydney",
+   "San Jose",
+   "Los Angeles",
+   "Seattle",
+   "Chicago",
+   "Dallas",
+   "Houston",
+   "Atlanta",
+   "New York City",
+   "Washington DC",
+   "Paris",
+   "Madrid",
+   "Geneva",
+   "Frankfurt",
+   "Dusseldorf",
+   "Amsterdam",
+   "Warsaw",
+   "Tokyo",
+   "Hong Kong",
+   "Tapei",
+   "Manila",
+   "Hanoi",
+   "Rangoon",
+   "Colombo",
+   "Seoul",
+   "London",
+   "Mountain View"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    25
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    1,
+    21
+   ],
+   [
+    1,
+    26
+   ],
+   [
+    1,
+    28
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    20
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    20
+   ],
+   [
+    4,
+    29
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    5,
+    20
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    28
+   ],
+   [
+    12,
+    18
+   ],
+   [
+    13,
+    15
+   ],
+   [
+    13,
+    18
+   ],
+   [
+    13,
+    28
+   ],
+   [
+    14,
+    18
+   ],
+   [
+    14,
+    28
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    16,
+    19
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    18,
+    20
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    22
+   ],
+   [
+    20,
+    23
+   ],
+   [
+    20,
+    24
+   ],
+   [
+    20,
+    27
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    23
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Ntt.graphml",
+   "raw_nodes": 47,
+   "raw_simple_edges": 63,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+events_run: results/fews_events/20261217T230931Z_seed0
+reliability_run: results/fews_reliability/20261218T120056Z_seed0_pilot
+seed: 0
+n_boot: 2000
+models:
+- ridge
+- lgbm
+protocols:
+- loto
+- lotype
+- temporal
+- history
+primary_action: adapt
+lam_F:
+- 0.0
+- 0.5
+- 1.0
+- 2.0
+lam_c:
+- 0.0
+- 0.01
+- 0.05
+- 0.1

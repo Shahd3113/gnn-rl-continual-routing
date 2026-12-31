@@ -1,0 +1,11 @@
+event_id,family,kind,shift,bin,regime,M_base,order
+abilene_e00,abilene,controlled,S1,small,abilene_addL0.05_r2,0.0105232388190588,-1
+abilene_e01,abilene,controlled,S1,medium,abilene_rmN0.1_r1,0.0449972051425375,-1
+abilene_e02,abilene,controlled,S1,large,abilene_srlg0.2_r2,0.1933333333333333,-1
+abilene_e03,abilene,controlled,S2,small,abilene_capheavy0.25_r0,0.0083549409392106,-1
+abilene_e04,abilene,controlled,S2,medium,abilene_lat2x0.5_r2,0.059710873664362,-1
+abilene_e05,abilene,controlled,S2,large,abilene_capheavy1_r2,0.2962567496951751,-1
+abilene_e06,abilene,controlled,S3,small,abilene_mass0.5_r0,0.0003275466754011,-1
+abilene_e07,abilene,controlled,S3,medium,abilene_mass0.25_r2,0.0358624777711913,-1
+abilene_e08,abilene,controlled,S3,large,abilene_load1.5_r0,0.4130753840657377,-1
+abilene_e09,abilene,natural_tm,S3,small,abilene_tm4610w12,-0.0014958863126399,0

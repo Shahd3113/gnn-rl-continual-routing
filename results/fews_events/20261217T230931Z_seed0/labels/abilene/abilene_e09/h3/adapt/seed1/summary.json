@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "abilene",
+  "event_id": "abilene_e09",
+  "h": 3,
+  "action": "adapt",
+  "seed": 1,
+  "y_G": 0.0,
+  "y_F": -0.012458154045531114,
+  "p_new_before": 0.986339754816112,
+  "p_new_after": 0.986339754816112,
+  "p_old0_before": 0.9754656974102679,
+  "p_old1_before": 1.0,
+  "p_old2_before": 0.7173228104700345,
+  "p_old0_after": 0.9754656974102679,
+  "p_old1_after": 1.0,
+  "p_old2_after": 0.7546972726066279,
+  "c": 20480,
+  "train_seconds": 46.7,
+  "seconds": 54.6,
+  "replay_episodes_r0": 463,
+  "replay_episodes_r1": 675,
+  "replay_episodes_r2": 403
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

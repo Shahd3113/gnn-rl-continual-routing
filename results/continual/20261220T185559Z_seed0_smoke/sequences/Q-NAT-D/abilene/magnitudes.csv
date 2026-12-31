@@ -1,0 +1,3 @@
+sequence,family,stage,regime,M_from_base,M_drop_from_base,M_from_prev,new_max_util,new_mean_util,desc_node_edit_fraction,desc_edge_edit_fraction,desc_spectral_w1,desc_capacity_w1,desc_latency_w1,desc_capacity_changed_fraction,desc_latency_changed_fraction,desc_demand_tv,desc_load_ratio
+Q-NAT-D,abilene,1,abilene_tm0w12,-0.008146639511201537,-0.008146639511201537,-0.008146639511201537,0.7220996199002383,0.12150157023759545,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.220580422284114,0.8459927136082825
+Q-NAT-D,abilene,2,abilene_tm2016w12,0.22670375521557729,0.22670375521557729,0.22670375521557729,1.0473624141928,0.1451754677994566,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.21998118023559082,0.9019027805117531

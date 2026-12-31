@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "karen",
+  "event_id": "karen_e01",
+  "h": 3,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": 0.0,
+  "y_F": 0.011932252622789666,
+  "p_new_before": 0.9572359105069383,
+  "p_new_after": 0.9572359105069383,
+  "p_old0_before": 0.9603934077618289,
+  "p_old1_before": 0.6120481562271723,
+  "p_old2_before": 1.2,
+  "p_old0_after": 0.9621837549933423,
+  "p_old1_after": 0.6411277177939564,
+  "p_old2_after": 1.1333333333333335,
+  "c": 20480,
+  "train_seconds": 57.2,
+  "seconds": 65.8,
+  "replay_episodes_r0": 102,
+  "replay_episodes_r1": 798,
+  "replay_episodes_r2": 940
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

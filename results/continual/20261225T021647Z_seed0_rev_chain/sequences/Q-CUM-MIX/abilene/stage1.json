@@ -1,0 +1,184 @@
+{
+ "name": "abilene_q-cum-mix_1",
+ "family": "abilene",
+ "demand_scale": 0.003878951344108866,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 0,
+  "capacity_max": 8,
+  "demand": "real TM, mean over the valid train-split matrices",
+  "source": "abilene",
+  "provenance": {
+   "topology": "abilene",
+   "capacity": "real (relative to max, scaled to capacity_max)",
+   "latency": "derived from real node coordinates (great-circle / fibre speed)",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "add_links",
+  "params": {
+   "fraction": 0.1
+  },
+  "target_count": 2,
+  "achieved_count": 2,
+  "achieved_fraction": 0.13333333333333333,
+  "unit": "links",
+  "added": [
+   [
+    "ATLAng",
+    "LOSAng"
+   ],
+   [
+    "ATLAng",
+    "CHINng"
+   ]
+  ],
+  "parent": "abilene",
+  "chain": true
+ },
+ "topo": {
+  "name": "abilene_addL0.1",
+  "nodes": [
+   "ATLAM5",
+   "ATLAng",
+   "CHINng",
+   "DNVRng",
+   "HSTNng",
+   "IPLSng",
+   "KSCYng",
+   "LOSAng",
+   "NYCMng",
+   "SNVAng",
+   "STTLng",
+   "WASHng"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "lonlat": [
+   [
+    -84.3833,
+    33.75
+   ],
+   [
+    -85.5,
+    34.5
+   ],
+   [
+    -87.6167,
+    41.8333
+   ],
+   [
+    -105.0,
+    40.75
+   ],
+   [
+    -95.517364,
+    29.770031
+   ],
+   [
+    -86.159535,
+    39.780622
+   ],
+   [
+    -96.596704,
+    38.961694
+   ],
+   [
+    -118.25,
+    34.05
+   ],
+   [
+    -73.9667,
+    40.7833
+   ],
+   [
+    -122.02553,
+    37.38575
+   ],
+   [
+    -122.3,
+    47.6
+   ],
+   [
+    -77.026842,
+    38.897303
+   ]
+  ],
+  "capacity": null,
+  "provenance": {
+   "source": "SNDlib",
+   "file": "/home/user/few-continual-graph-rl/data/extracted/sndlib-networks-native/sndlib-networks-native/abilene.txt",
+   "unit": "MBITPERSEC",
+   "capacity": "real (pre_installed_capacity)",
+   "geography": "real (node coordinates)"
+  }
+ }
+}

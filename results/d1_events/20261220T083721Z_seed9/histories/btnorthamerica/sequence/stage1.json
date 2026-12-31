@@ -1,0 +1,428 @@
+{
+ "name": "btnorthamerica_mix1",
+ "family": "btnorthamerica",
+ "demand_scale": 0.0012745820919811616,
+ "meta": {
+  "shift": "MIX",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "btnorthamerica",
+  "provenance": {
+   "topology": "btnorthamerica",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "srlg_failure=0.1+latency_rescale=0.5+load_level=1.25",
+  "params": {
+   "factor": 1.25
+  },
+  "target_count": 8,
+  "achieved_count": 8,
+  "achieved_fraction": 0.5074626865671642,
+  "unit": "links",
+  "groups": [
+   [
+    [
+     "Cermak",
+     "Kansas"
+    ],
+    [
+     "Cermak",
+     "Eckington"
+    ],
+    [
+     "Cermak",
+     "Salt Lake"
+    ]
+   ],
+   [
+    [
+     "Denver",
+     "Phoenix"
+    ],
+    [
+     "Denver",
+     "Sunnyvale"
+    ],
+    [
+     "Burbank",
+     "Phoenix"
+    ]
+   ],
+   [
+    [
+     "Fargo",
+     "Sioux City"
+    ]
+   ],
+   [
+    [
+     "?",
+     "Omaha"
+    ]
+   ]
+  ],
+  "parent": "btnorthamerica",
+  "changed_edges": [
+   0,
+   4,
+   7,
+   8,
+   10,
+   11,
+   13,
+   15,
+   17,
+   23,
+   24,
+   29,
+   30,
+   35,
+   36,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   48,
+   52,
+   53,
+   54,
+   56,
+   57,
+   60,
+   62,
+   64,
+   65
+  ]
+ },
+ "topo": {
+  "name": "btnorthamerica_srlg0.1",
+  "nodes": [
+   "Sunnyvale",
+   "Boise",
+   "Helena",
+   "Billings",
+   "Fargo",
+   "Minneapolis",
+   "Sioux City",
+   "Omaha",
+   "?",
+   "Kansas",
+   "Denver",
+   "?",
+   "Cheyenne",
+   "Salt Lake",
+   "Spokane",
+   "Seattle",
+   "Portland",
+   "Eugene",
+   "Burbank",
+   "Los Angeles",
+   "Phoenix",
+   "Tucson",
+   "Albuquerque",
+   "Dallas",
+   "Houston",
+   "Tampa",
+   "Atlanta",
+   "Cermak",
+   "Chicago",
+   "Washington",
+   "Newark",
+   "New York",
+   "Boston",
+   "Eckington",
+   "Europe",
+   "Tukwita"
+  ],
+  "edges": [
+   [
+    0,
+    13
+   ],
+   [
+    0,
+    18
+   ],
+   [
+    0,
+    19
+   ],
+   [
+    0,
+    24
+   ],
+   [
+    0,
+    28
+   ],
+   [
+    0,
+    33
+   ],
+   [
+    0,
+    35
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    35
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    27
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    23
+   ],
+   [
+    9,
+    28
+   ],
+   [
+    9,
+    30
+   ],
+   [
+    9,
+    33
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    10,
+    22
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    18
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    20
+   ],
+   [
+    15,
+    28
+   ],
+   [
+    15,
+    35
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    16,
+    18
+   ],
+   [
+    16,
+    35
+   ],
+   [
+    17,
+    35
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    18,
+    24
+   ],
+   [
+    19,
+    24
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    23
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    24,
+    26
+   ],
+   [
+    24,
+    30
+   ],
+   [
+    24,
+    33
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    25,
+    33
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    26,
+    29
+   ],
+   [
+    26,
+    33
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    28,
+    29
+   ],
+   [
+    28,
+    30
+   ],
+   [
+    28,
+    31
+   ],
+   [
+    29,
+    31
+   ],
+   [
+    29,
+    33
+   ],
+   [
+    29,
+    34
+   ],
+   [
+    30,
+    31
+   ],
+   [
+    30,
+    32
+   ],
+   [
+    30,
+    33
+   ],
+   [
+    30,
+    34
+   ],
+   [
+    31,
+    32
+   ],
+   [
+    31,
+    33
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/BtNorthAmerica.graphml",
+   "raw_nodes": 36,
+   "raw_simple_edges": 76,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

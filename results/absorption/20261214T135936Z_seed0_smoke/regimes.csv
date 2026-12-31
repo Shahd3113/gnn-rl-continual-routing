@@ -1,0 +1,11 @@
+topology,regime,shift,generator,magnitude_param,rep,bin,M,ref_delivery,static_dijkstra_p_norm_combined
+abilene,identity,none,identity,0.0,0,identity,0.0,1.0,0.9917525773195877
+abilene,abilene_srlg0.2_r2,S1,srlg_failure,0.2,2,large,0.1933333333333333,1.0,1.0
+abilene,abilene_rmN0.1_r1,S1,remove_nodes,0.1,1,medium,0.0449972051425375,1.0,0.9826589595375723
+abilene,abilene_addL0.05_r2,S1,add_links,0.05,2,small,0.0105232388190588,1.0,0.9714867617107943
+abilene,abilene_capheavy1_r2,S2,capacity_redraw,1.0,2,large,0.2962567496951751,1.0,0.6994565217391305
+abilene,abilene_lat2x0.5_r2,S2,latency_rescale,0.5,2,medium,0.059710873664362,1.0,1.0
+abilene,abilene_capheavy0.25_r0,S2,capacity_redraw,0.25,0,small,0.0083549409392106,1.0,1.0
+abilene,abilene_load1.5_r0,S3,load_level,1.5,0,large,0.4130753840657377,1.0,0.7163538873994639
+abilene,abilene_mass0.25_r2,S3,mass_reassignment,0.25,2,medium,0.0358624777711913,1.0,0.9852941176470589
+abilene,abilene_mass0.5_r0,S3,mass_reassignment,0.5,0,small,0.0003275466754011,1.0,1.0

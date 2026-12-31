@@ -1,0 +1,39 @@
+{
+ "family": "globenet",
+ "models": {
+  "1": "results/d1_events/20261219T173646Z_seed9_timing/histories/globenet/h1/model.pt",
+  "3": "results/d1_events/20261219T173646Z_seed9_timing/histories/globenet/h3/model.pt"
+ },
+ "regimes": [
+  "results/d1_events/20261219T173646Z_seed9_timing/histories/globenet/sequence/stage0",
+  "results/d1_events/20261219T173646Z_seed9_timing/histories/globenet/sequence/stage1",
+  "results/d1_events/20261219T173646Z_seed9_timing/histories/globenet/sequence/stage2"
+ ],
+ "sequence": [
+  {
+   "stage": 0,
+   "regime": "globenet",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "globenet_mix1",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.1+capacity_redraw=0.5+mass_reassignment=0.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "globenet_mix2",
+   "shift": "MIX",
+   "generator": "remove_nodes=0.05+capacity_redraw=0.25+mass_reassignment=1.0",
+   "bin": "composed"
+  }
+ ],
+ "seconds": {
+  "calibration": 429.4,
+  "base_policy": 307.9,
+  "history": 122.7,
+  "refs": 7.5
+ }
+}

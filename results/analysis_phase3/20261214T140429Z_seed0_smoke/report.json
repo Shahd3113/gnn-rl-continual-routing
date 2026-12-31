@@ -1,0 +1,100 @@
+{
+ "inputs": {
+  "absorption_run": "/home/user/few-continual-graph-rl/results/absorption/20261214T135936Z_seed0_smoke",
+  "continual_runs": [
+   "/home/user/few-continual-graph-rl/results/continual/20261214T135810Z_seed0_smoke"
+  ],
+  "variant": "smoke"
+ },
+ "E1": {
+  "H1": "not computable: both encoders with and without F-dist are needed"
+ },
+ "E2": {
+  "n_blocks": 0,
+  "note": "Friedman test not computable (too few blocks or no variation)",
+  "forgetting_by_type": {
+   "Q-S1": "nan [nan, nan]",
+   "Q-S2": "nan [nan, nan]",
+   "Q-S3": "nan [nan, nan]"
+  }
+ },
+ "E4": {
+  "paired": [
+   {
+    "metric": "acc_final",
+    "a": "uniform",
+    "b": "ft",
+    "n_units": 2,
+    "mean_diff": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "wilcoxon_p": 1.0,
+    "holm_p": 1.0
+   },
+   {
+    "metric": "acc_final",
+    "a": "dfr",
+    "b": "ft",
+    "n_units": 2,
+    "mean_diff": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "wilcoxon_p": 1.0,
+    "holm_p": 1.0
+   },
+   {
+    "metric": "acc_final",
+    "a": "dfr",
+    "b": "uniform",
+    "n_units": 2,
+    "mean_diff": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "wilcoxon_p": 1.0,
+    "holm_p": 1.0
+   },
+   {
+    "metric": "forgetting_mean",
+    "a": "uniform",
+    "b": "ft",
+    "n_units": 2,
+    "mean_diff": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "wilcoxon_p": 1.0,
+    "holm_p": 1.0
+   },
+   {
+    "metric": "forgetting_mean",
+    "a": "dfr",
+    "b": "ft",
+    "n_units": 2,
+    "mean_diff": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "wilcoxon_p": 1.0,
+    "holm_p": 1.0
+   },
+   {
+    "metric": "forgetting_mean",
+    "a": "dfr",
+    "b": "uniform",
+    "n_units": 2,
+    "mean_diff": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "wilcoxon_p": 1.0,
+    "holm_p": 1.0
+   }
+  ]
+ },
+ "gate_A": {
+  "friedman_p": null,
+  "ft_forgetting_mean": 0.0,
+  "ft_forgetting_ci": [
+   0.0,
+   0.0
+  ],
+  "forgetting_measurable": false
+ }
+}

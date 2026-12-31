@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "arpanet19728",
+  "event_id": "arpanet19728_e10",
+  "h": 1,
+  "action": "retrain",
+  "seed": 8,
+  "y_G": 0.08106379181348478,
+  "y_F": -0.0004986249839432633,
+  "p_new_before": 0.8037485473647856,
+  "p_new_after": 0.8848123391782704,
+  "p_old0_before": 0.9399080947331213,
+  "p_old0_after": 0.9404067197170646,
+  "c": 100352,
+  "train_seconds": 215.8,
+  "seconds": 220.5,
+  "replay_episodes_r0": 9545
+ },
+ "action_config": {
+  "steps": 100352,
+  "replay_fraction": 0.5,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

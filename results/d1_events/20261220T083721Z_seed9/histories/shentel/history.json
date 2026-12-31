@@ -1,0 +1,39 @@
+{
+ "family": "shentel",
+ "models": {
+  "1": "results/d1_events/20261220T083721Z_seed9/histories/shentel/h1/model.pt",
+  "3": "results/d1_events/20261220T083721Z_seed9/histories/shentel/h3/model.pt"
+ },
+ "regimes": [
+  "results/d1_events/20261220T083721Z_seed9/histories/shentel/sequence/stage0",
+  "results/d1_events/20261220T083721Z_seed9/histories/shentel/sequence/stage1",
+  "results/d1_events/20261220T083721Z_seed9/histories/shentel/sequence/stage2"
+ ],
+ "sequence": [
+  {
+   "stage": 0,
+   "regime": "shentel",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "shentel_mix1",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.2+latency_rescale=0.25+load_level=0.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "shentel_mix2",
+   "shift": "MIX",
+   "generator": "add_links=0.1+latency_rescale=0.5+mass_reassignment=1.0",
+   "bin": "composed"
+  }
+ ],
+ "seconds": {
+  "calibration": 906.4,
+  "base_policy": 563.6,
+  "history": 226.1,
+  "refs": 14.8
+ }
+}

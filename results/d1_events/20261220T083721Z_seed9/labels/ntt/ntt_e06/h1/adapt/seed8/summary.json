@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "ntt",
+  "event_id": "ntt_e06",
+  "h": 1,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": 0.052803121960518506,
+  "y_F": -0.014291530658256058,
+  "p_new_before": 0.6187877324317799,
+  "p_new_after": 0.6715908543922984,
+  "p_old0_before": 0.8839907192575406,
+  "p_old0_after": 0.8982822499157966,
+  "c": 20480,
+  "train_seconds": 83.8,
+  "seconds": 88.2,
+  "replay_episodes_r0": 1710
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

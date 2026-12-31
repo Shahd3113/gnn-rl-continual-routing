@@ -1,0 +1,47 @@
+{
+ "name": "Q-NAT-T",
+ "family": "as733s577",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "as733s577_d0",
+   "shift": "none",
+   "day": 0
+  },
+  {
+   "stage": 1,
+   "regime": "as733s577_d30",
+   "shift": "S1",
+   "generator": "as733_snapshot",
+   "day": 30
+  },
+  {
+   "stage": 2,
+   "regime": "as733s577_d60",
+   "shift": "S1",
+   "generator": "as733_snapshot",
+   "day": 60
+  },
+  {
+   "stage": 3,
+   "regime": "as733s577_d90",
+   "shift": "S1",
+   "generator": "as733_snapshot",
+   "day": 90
+  },
+  {
+   "stage": 4,
+   "regime": "as733s577_d120",
+   "shift": "S1",
+   "generator": "as733_snapshot",
+   "day": 120
+  },
+  {
+   "stage": 5,
+   "regime": "as733s577_d150",
+   "shift": "S1",
+   "generator": "as733_snapshot",
+   "day": 150
+  }
+ ]
+}

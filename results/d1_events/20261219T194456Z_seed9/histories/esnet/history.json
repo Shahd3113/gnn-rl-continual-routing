@@ -1,0 +1,39 @@
+{
+ "family": "esnet",
+ "models": {
+  "1": "results/d1_events/20261219T194456Z_seed9/histories/esnet/h1/model.pt",
+  "3": "results/d1_events/20261219T194456Z_seed9/histories/esnet/h3/model.pt"
+ },
+ "regimes": [
+  "results/d1_events/20261219T194456Z_seed9/histories/esnet/sequence/stage0",
+  "results/d1_events/20261219T194456Z_seed9/histories/esnet/sequence/stage1",
+  "results/d1_events/20261219T194456Z_seed9/histories/esnet/sequence/stage2"
+ ],
+ "sequence": [
+  {
+   "stage": 0,
+   "regime": "esnet",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "esnet_mix1",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+latency_rescale=0.5+hotspot=8.0",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "esnet_mix2",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.05+latency_rescale=0.25+mass_reassignment=1.0",
+   "bin": "composed"
+  }
+ ],
+ "seconds": {
+  "calibration": 1135.1,
+  "base_policy": 725.2,
+  "history": 220.5,
+  "refs": 9.6
+ }
+}

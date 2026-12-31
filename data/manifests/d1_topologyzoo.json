@@ -1,0 +1,202 @@
+[
+ {
+  "name": "EliBackbone",
+  "file": "data/raw/topologyzoo/EliBackbone.graphml",
+  "downloaded_from": "cached",
+  "sha256": "d2e23a3bc1072bb2a2dac066f815e5d462781655aa6aa1ae7d2cdb8e97d6c0f2",
+  "bytes": 31943,
+  "nodes": 20,
+  "edges": 30,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Missouri",
+  "file": "data/raw/topologyzoo/Missouri.graphml",
+  "downloaded_from": "cached",
+  "sha256": "353df09ac4f9a4752187323108fc3e8540083ee3658dde084c301f61433a7ecd",
+  "bytes": 96427,
+  "nodes": 67,
+  "edges": 83,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "PionierL3",
+  "file": "data/raw/topologyzoo/PionierL3.graphml",
+  "downloaded_from": "cached",
+  "sha256": "7b3002d006e00fb513d2c210fba0e1a34dc66e2884d3bbf1998c6dd0ff072e41",
+  "bytes": 57035,
+  "nodes": 38,
+  "edges": 45,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "HiberniaGlobal",
+  "file": "data/raw/topologyzoo/HiberniaGlobal.graphml",
+  "downloaded_from": "cached",
+  "sha256": "ac868c205cd4fef33507ed05c3171fdaea0448070920cef5fd09da45d88007ec",
+  "bytes": 85195,
+  "nodes": 55,
+  "edges": 81,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Cwix",
+  "file": "data/raw/topologyzoo/Cwix.graphml",
+  "downloaded_from": "cached",
+  "sha256": "6f13b102ea1ecb1c136187754ec1a9f3a3e400c4ba138771468cd3ac1d2183de",
+  "bytes": 48737,
+  "nodes": 36,
+  "edges": 41,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Karen",
+  "file": "data/raw/topologyzoo/Karen.graphml",
+  "downloaded_from": "cached",
+  "sha256": "4db3647bae7d27e68c9b8c5aec1863d77c6ff97db7ae33ffa34054798e1d8489",
+  "bytes": 39066,
+  "nodes": 25,
+  "edges": 28,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Garr201201",
+  "file": "data/raw/topologyzoo/Garr201201.graphml",
+  "downloaded_from": "cached",
+  "sha256": "99f8637c1032c60acbf199384388f95beaa59eface626136ad744304e10db3d7",
+  "bytes": 99970,
+  "nodes": 61,
+  "edges": 75,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "AsnetAm",
+  "file": "data/raw/topologyzoo/AsnetAm.graphml",
+  "downloaded_from": "cached",
+  "sha256": "84d327359cabb78d8330d8007bbe9dff7e2d0a7cd364d2a8a79cfa061761f63a",
+  "bytes": 90648,
+  "nodes": 65,
+  "edges": 77,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Packetexchange",
+  "file": "data/raw/topologyzoo/Packetexchange.graphml",
+  "downloaded_from": "cached",
+  "sha256": "e68cd1bbd694b8216143772b840ae57f6a73da0dce4e888eb8bd8f1dd70f8f2d",
+  "bytes": 31689,
+  "nodes": 21,
+  "edges": 27,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Esnet",
+  "file": "data/raw/topologyzoo/Esnet.graphml",
+  "downloaded_from": "cached",
+  "sha256": "431b43663edf0ea2039b50acd885aa62fe9a89c9546641f1fade414dd07fc04e",
+  "bytes": 96456,
+  "nodes": 68,
+  "edges": 79,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Ntt",
+  "file": "data/raw/topologyzoo/Ntt.graphml",
+  "downloaded_from": "cached",
+  "sha256": "bef7e89fb296d133ec6ff5c4f2e7df98cca15a2fe015af4baf6634869164b929",
+  "bytes": 153636,
+  "nodes": 32,
+  "edges": 63,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Agis",
+  "file": "data/raw/topologyzoo/Agis.graphml",
+  "downloaded_from": "cached",
+  "sha256": "af1ce2557f049b87fa954767b0f61266a30cab59b93b6334fe51145dc19fe3f6",
+  "bytes": 35758,
+  "nodes": 25,
+  "edges": 30,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "BeyondTheNetwork",
+  "file": "data/raw/topologyzoo/BeyondTheNetwork.graphml",
+  "downloaded_from": "cached",
+  "sha256": "21df994c501d550f38f355725f11a8df13872f8abf14fdb94afe5ac81c25a2c1",
+  "bytes": 74168,
+  "nodes": 53,
+  "edges": 65,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Arpanet19728",
+  "file": "data/raw/topologyzoo/Arpanet19728.graphml",
+  "downloaded_from": "cached",
+  "sha256": "24cddbc0b2df9ea2399fdf221114d3fb0e8991912fc8d352ac54e0bc052bc5b8",
+  "bytes": 40696,
+  "nodes": 29,
+  "edges": 32,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Shentel",
+  "file": "data/raw/topologyzoo/Shentel.graphml",
+  "downloaded_from": "cached",
+  "sha256": "0f3dbc498d908d7daef23748ece4a852a39729a28d79e2fbe3589d423e499713",
+  "bytes": 42223,
+  "nodes": 28,
+  "edges": 35,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "BtNorthAmerica",
+  "file": "data/raw/topologyzoo/BtNorthAmerica.graphml",
+  "downloaded_from": "cached",
+  "sha256": "31826bddf98c11c6f93f48714ef25e269731183a8a4e0c7744356e7b4b289b6c",
+  "bytes": 65239,
+  "nodes": 36,
+  "edges": 76,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Darkstrand",
+  "file": "data/raw/topologyzoo/Darkstrand.graphml",
+  "downloaded_from": "cached",
+  "sha256": "098f748601c061b7e36d120e9f7faf7f983ffea1af71a9966406fee68e2b1d54",
+  "bytes": 39213,
+  "nodes": 28,
+  "edges": 31,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Funet",
+  "file": "data/raw/topologyzoo/Funet.graphml",
+  "downloaded_from": "cached",
+  "sha256": "6b57f0f73ea6a40233faa81fb7be7e451d347b584b70268bd8dbca45f3486382",
+  "bytes": 38704,
+  "nodes": 26,
+  "edges": 30,
+  "utc": "2026-12-19T17:30:27Z"
+ },
+ {
+  "name": "Globenet",
+  "file": "data/raw/topologyzoo/Globenet.graphml",
+  "downloaded_from": "https://raw.githubusercontent.com/sk2/topologyzoo/master/sources/Globenet.graphml",
+  "sha256": "44a508f12832c8383ed8b019c62578d7ec6f86845ac042987d81b5b8e6a46d9c",
+  "bytes": 108886,
+  "nodes": 67,
+  "edges": 95,
+  "utc": "2026-12-19T17:30:43Z"
+ },
+ {
+  "name": "Renater2010",
+  "file": "data/raw/topologyzoo/Renater2010.graphml",
+  "downloaded_from": "https://raw.githubusercontent.com/sk2/topologyzoo/master/sources/Renater2010.graphml",
+  "sha256": "2b9e96ce88174a2b4b1286dbfaccaa377471d30f1d91aaa57dfac61e70744077",
+  "bytes": 64738,
+  "nodes": 43,
+  "edges": 56,
+  "utc": "2026-12-19T17:31:00Z"
+ }
+]

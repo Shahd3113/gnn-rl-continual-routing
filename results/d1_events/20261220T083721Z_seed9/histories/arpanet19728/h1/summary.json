@@ -1,0 +1,27 @@
+{
+ "seconds": 507.5,
+ "seed": 9,
+ "final_val": {
+  "update": 146,
+  "global_step": 299008,
+  "lr": 2.054794520547953e-06,
+  "pg_loss": -3.0780211091041565e-06,
+  "v_loss": 1.917165718623437e-05,
+  "entropy": 0.009383300319314003,
+  "approx_kl": 1.1641532182693481e-10,
+  "clipfrac": 0.0,
+  "grad_norm": 0.05302299186587334,
+  "explained_var": 0.9893165230751038,
+  "episodes": 410,
+  "train_return": 0.9180662390704095,
+  "train_delivery": 1.0,
+  "train_ep_len": 4.958536585365854,
+  "rollout_sps": 874.4717846832505,
+  "update_seconds": 1.0045444965362549,
+  "sps": 591.5407009491358,
+  "val_p_norm_delivery": 1.0,
+  "val_p_norm_latency_paired": 0.9364362625911775,
+  "val_p_norm_combined": 0.9364362625911775,
+  "val_paired_delivered": 100
+ }
+}

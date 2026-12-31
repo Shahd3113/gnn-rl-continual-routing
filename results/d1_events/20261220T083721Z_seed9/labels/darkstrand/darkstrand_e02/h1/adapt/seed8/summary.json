@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "darkstrand",
+  "event_id": "darkstrand_e02",
+  "h": 1,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": 0.04615384615384599,
+  "y_F": 0.0,
+  "p_new_before": 1.0384615384615385,
+  "p_new_after": 1.0846153846153845,
+  "p_old0_before": 0.9759238521836506,
+  "p_old0_after": 0.9759238521836506,
+  "c": 20480,
+  "train_seconds": 40.2,
+  "seconds": 44.6,
+  "replay_episodes_r0": 1122
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

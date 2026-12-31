@@ -1,0 +1,276 @@
+{
+ "name": "karen_mix1",
+ "family": "karen",
+ "demand_scale": 0.0021562081360345965,
+ "meta": {
+  "shift": "MIX",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "karen",
+  "provenance": {
+   "topology": "karen",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "add_nodes=0.2+capacity_redraw=0.5+load_level=1.5",
+  "params": {
+   "factor": 1.5
+  },
+  "target_count": 5,
+  "achieved_count": 5,
+  "achieved_fraction": 0.5,
+  "unit": "nodes",
+  "added": [
+   [
+    "new0",
+    "ROT",
+    "HLT"
+   ],
+   [
+    "new1",
+    "GIS",
+    "NAP"
+   ],
+   [
+    "new2",
+    "INV",
+    "DUD"
+   ],
+   [
+    "new3",
+    "WRK",
+    "NSH"
+   ],
+   [
+    "new4",
+    "LCN",
+    "DUD"
+   ]
+  ],
+  "parent": "karen",
+  "changed_edges": [
+   0,
+   2,
+   7,
+   9,
+   11,
+   13,
+   14,
+   16,
+   17,
+   20,
+   22,
+   25,
+   26,
+   29,
+   30,
+   32,
+   33,
+   34,
+   36
+  ]
+ },
+ "topo": {
+  "name": "karen_addN0.2",
+  "nodes": [
+   "LAX",
+   "TAU",
+   "GIS",
+   "POR",
+   "NAP",
+   "ROT",
+   "HLT",
+   "AKL",
+   "NSH",
+   "WRK",
+   "AVL",
+   "PNR",
+   "WLG",
+   "DUD",
+   "IVM",
+   "INV",
+   "LCN",
+   "CHC",
+   "TPO",
+   "NLS",
+   "WAG",
+   "NPL",
+   "MTA",
+   "Syd",
+   "MUP",
+   "new0",
+   "new1",
+   "new2",
+   "new3",
+   "new4"
+  ],
+  "edges": [
+   [
+    0,
+    7
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    26
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    24
+   ],
+   [
+    4,
+    26
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    25
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    25
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    7,
+    22
+   ],
+   [
+    7,
+    23
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    28
+   ],
+   [
+    9,
+    28
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    24
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    20
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    24
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    17
+   ],
+   [
+    12,
+    19
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    13,
+    15
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    13,
+    27
+   ],
+   [
+    13,
+    29
+   ],
+   [
+    15,
+    27
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    19
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Karen.graphml",
+   "raw_nodes": 25,
+   "raw_simple_edges": 28,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

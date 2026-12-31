@@ -1,0 +1,5 @@
+,forgetting_mean,forgetting_mean,forgetting_base,forgetting_base,acc_final,acc_final,zero_shot_mean,zero_shot_mean,learned_mean,learned_mean,absorption_mean,absorption_mean,adapt_steps_mean,adapt_steps_mean
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+sequence,,,,,,,,,,,,,,
+Q-NAT-D,0.0,,0.0,,0.9843401697060232,,0.99006039006039,,0.99006039006039,,1.0,,0.0,
+Q-S1,0.0,,0.0,,0.9348660681048292,,0.915849237658599,,0.915849237658599,,1.0,,0.0,

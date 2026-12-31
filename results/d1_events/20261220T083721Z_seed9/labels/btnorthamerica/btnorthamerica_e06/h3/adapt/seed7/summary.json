@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "btnorthamerica",
+  "event_id": "btnorthamerica_e06",
+  "h": 3,
+  "action": "adapt",
+  "seed": 7,
+  "y_G": -0.0095354349130784,
+  "y_F": -0.014181238237126173,
+  "p_new_before": 0.734006734006734,
+  "p_new_after": 0.7244712990936556,
+  "p_old0_before": 0.7340221967087639,
+  "p_old1_before": 0.6826390130520293,
+  "p_old2_before": 0.7344449975111996,
+  "p_old0_after": 0.732620320855615,
+  "p_old1_after": 0.7112836661684068,
+  "p_old2_after": 0.7497459349593496,
+  "c": 20480,
+  "train_seconds": 96.4,
+  "seconds": 106.0,
+  "replay_episodes_r0": 908,
+  "replay_episodes_r1": 752,
+  "replay_episodes_r2": 270
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

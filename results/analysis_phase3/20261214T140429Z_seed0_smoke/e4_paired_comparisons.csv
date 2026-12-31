@@ -1,0 +1,7 @@
+metric,a,b,n_units,mean_diff,ci_low,ci_high,wilcoxon_p,holm_p
+acc_final,uniform,ft,2,0.0,0.0,0.0,1.0,1.0
+acc_final,dfr,ft,2,0.0,0.0,0.0,1.0,1.0
+acc_final,dfr,uniform,2,0.0,0.0,0.0,1.0,1.0
+forgetting_mean,uniform,ft,2,0.0,0.0,0.0,1.0,1.0
+forgetting_mean,dfr,ft,2,0.0,0.0,0.0,1.0,1.0
+forgetting_mean,dfr,uniform,2,0.0,0.0,0.0,1.0,1.0

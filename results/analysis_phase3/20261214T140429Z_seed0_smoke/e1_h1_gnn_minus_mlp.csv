@@ -1,0 +1,4 @@
+shift,fdist,gnn,mlp,n_units,gap_mean,gap_sd,ci_low,ci_high,wilcoxon_p,holm_p
+S1,on,sage_ppo_fdist,mlp_ppo_fdist,1,0.0,,0.0,0.0,1.0,1.0
+S2,on,sage_ppo_fdist,mlp_ppo_fdist,1,0.008011574432558177,,0.008011574432558177,0.008011574432558177,1.0,1.0
+S3,on,sage_ppo_fdist,mlp_ppo_fdist,1,-0.0006720097626938815,,-0.0006720097626938815,-0.0006720097626938815,1.0,1.0

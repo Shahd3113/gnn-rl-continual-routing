@@ -1,0 +1,9 @@
+,,,acc_final,acc_final,forgetting_mean,forgetting_mean,forgetting_base,forgetting_base,bwt,bwt,zero_shot_mean,zero_shot_mean,learned_mean,learned_mean,absorption_mean,absorption_mean,adapt_steps_mean,adapt_steps_mean
+,,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+sequence,family,method,,,,,,,,,,,,,,,,
+Q-NAT-D,abilene,dfr,0.9843401697060233,,0.0,,0.0,,0.0,,0.99006039006039,,0.99006039006039,,1.0,,0.0,
+Q-NAT-D,abilene,ft,0.9843401697060233,,0.0,,0.0,,0.0,,0.99006039006039,,0.99006039006039,,1.0,,0.0,
+Q-NAT-D,abilene,uniform,0.9843401697060233,,0.0,,0.0,,0.0,,0.99006039006039,,0.99006039006039,,1.0,,0.0,
+Q-S1,abilene,dfr,0.9348660681048293,,0.0,,0.0,,0.0,,0.915849237658599,,0.915849237658599,,1.0,,0.0,
+Q-S1,abilene,ft,0.9348660681048293,,0.0,,0.0,,0.0,,0.915849237658599,,0.915849237658599,,1.0,,0.0,
+Q-S1,abilene,uniform,0.9348660681048293,,0.0,,0.0,,0.0,,0.915849237658599,,0.915849237658599,,1.0,,0.0,

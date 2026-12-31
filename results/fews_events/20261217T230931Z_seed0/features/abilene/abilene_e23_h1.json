@@ -1,0 +1,51 @@
+{
+ "family": "abilene",
+ "event_id": "abilene_e23",
+ "h": 1,
+ "drift": {
+  "0": 0.4491260282021151
+ },
+ "features": {
+  "d_M_cur": 0.4491260282021151,
+  "d_M_base": 0.4491260282021151,
+  "d_M_hist_mean": 0.4491260282021151,
+  "d_node_edit_fraction": 0.0,
+  "d_edge_edit_fraction": 0.0,
+  "d_spectral_w1": 0.0,
+  "d_capacity_w1": 5.4,
+  "d_latency_w1": 0.0,
+  "d_capacity_changed_fraction": 0.9333333333333333,
+  "d_latency_changed_fraction": 0.0,
+  "d_demand_tv": 0.0,
+  "d_load_ratio": 1.0,
+  "b_zs_p_norm": 0.6556343577620174,
+  "b_zs_delivery": 0.723404255319149,
+  "b_zs_latency": 0.9063180827886711,
+  "b_zs_drop": 0.3243133318630915,
+  "b_entropy_new": 0.03400883451104164,
+  "b_entropy_change": 0.013616073876619339,
+  "b_dijkstra_disagree": 0.2784810126582279,
+  "b_dijkstra_disagree_change": 0.16827693102557484,
+  "r_cov_alignment": 0.9963918238142724,
+  "r_mahalanobis_ratio": 96.6969031021599,
+  "r_mean_shift": 0.3001529399137737,
+  "g_pg_cos": -0.09932784736156464,
+  "g_pg_norm_ratio": 3.7684829235076904,
+  "g_v_cos": 0.7740090489387512,
+  "g_v_norm_ratio": 7563.8779296875,
+  "v_td_new": 0.4370689392089844,
+  "v_td_ratio": 94.83831535097057,
+  "v_explained_var_new": 0.01915532350540161,
+  "p_kl": 0.0021936476696282625,
+  "p_gain_new": 0.0,
+  "p_drop_old": 0.0
+ },
+ "label_before_test": {
+  "0": 0.9754656974102679,
+  "1": 0.6386178651936745
+ },
+ "seconds": {
+  "descriptors_and_before": 7.8,
+  "features": 13.5
+ }
+}

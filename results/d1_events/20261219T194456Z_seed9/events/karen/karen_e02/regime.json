@@ -1,0 +1,169 @@
+{
+ "name": "karen_rmN0.1_r0",
+ "family": "karen",
+ "demand_scale": 0.001437472090689731,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "karen",
+  "provenance": {
+   "topology": "karen",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_nodes",
+  "params": {
+   "fraction": 0.1
+  },
+  "target_count": 2,
+  "achieved_count": 2,
+  "achieved_fraction": 0.08,
+  "unit": "nodes",
+  "removed": [
+   "MUP",
+   "LAX"
+  ],
+  "parent": "karen"
+ },
+ "topo": {
+  "name": "karen_rmN0.1",
+  "nodes": [
+   "TAU",
+   "GIS",
+   "POR",
+   "NAP",
+   "ROT",
+   "HLT",
+   "AKL",
+   "NSH",
+   "WRK",
+   "AVL",
+   "PNR",
+   "WLG",
+   "DUD",
+   "IVM",
+   "INV",
+   "LCN",
+   "CHC",
+   "TPO",
+   "NLS",
+   "WAG",
+   "NPL",
+   "MTA",
+   "Syd"
+  ],
+  "edges": [
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    21
+   ],
+   [
+    6,
+    22
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    19
+   ],
+   [
+    10,
+    20
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    11,
+    18
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    16,
+    18
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Karen.graphml",
+   "raw_nodes": 25,
+   "raw_simple_edges": 28,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

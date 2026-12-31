@@ -1,0 +1,33 @@
+{
+ "row": {
+  "family": "arpanet19728",
+  "event_id": "arpanet19728_e06",
+  "h": 1,
+  "action": "adapt",
+  "seed": 6,
+  "y_G": 0.28045567758671686,
+  "y_F": 0.0,
+  "p_new_before": 0.6065173116089614,
+  "p_new_after": 0.8869729891956782,
+  "p_old0_before": 0.9399080947331213,
+  "p_old0_after": 0.9399080947331213,
+  "c": 20480,
+  "train_seconds": 40.2,
+  "seconds": 45.0,
+  "replay_episodes_r0": 1062
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

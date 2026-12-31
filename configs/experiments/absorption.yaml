@@ -1,0 +1,33 @@
+# Phase 3, E1 / pilot: zero-shot absorption of single-regime policies (proposal §3 RQ1/H1, §9 E1).
+experiment: absorption
+seeds: [0, 1, 2, 3, 4]
+topologies: [abilene, geant, germany50]
+setting: {name: c8_u85, capacity_max: 8, target_max_util: 0.85}
+regime_seed: 0
+k_hops: 2
+calibration_run: results/shift_calibration/20261213T230140Z_seed0
+model_runs:                         # Phase 2 single-regime policies (seeds 0-2, then 3-4)
+  - results/single_regime/20261213T232208Z_seed0
+  - results/single_regime/20261214T134947Z_seed3_seeds34
+methods:                            # 2 encoders x F-dist on/off (E1), plus the imitation (non-RL GNN) baseline
+  - {name: sage_ppo,             encoder: sage, fdist: false, trainer: ppo}
+  - {name: sage_ppo_fdist,       encoder: sage, fdist: true,  trainer: ppo}
+  - {name: mlp_ppo,              encoder: mlp,  fdist: false, trainer: ppo}
+  - {name: mlp_ppo_fdist,        encoder: mlp,  fdist: true,  trainer: ppo}
+  - {name: sage_imitation,       encoder: sage, fdist: false, trainer: imitation}
+  - {name: sage_imitation_fdist, encoder: sage, fdist: true,  trainer: imitation}
+regimes_per_cell: 6                 # distinct regimes per (shift type x magnitude bin) and topology
+selection_seed: 0
+test_episodes: 200
+torch_threads: 1
+workers: 4
+variants:
+  smoke:
+    seeds: [0]
+    topologies: [abilene]
+    regimes_per_cell: 1
+    test_episodes: 40
+    workers: 2
+    methods:
+      - {name: sage_ppo_fdist, encoder: sage, fdist: true,  trainer: ppo}
+      - {name: mlp_ppo_fdist,  encoder: mlp,  fdist: true,  trainer: ppo}

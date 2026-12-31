@@ -1,0 +1,48 @@
+{
+ "family": "missouri",
+ "event_id": "missouri_e06",
+ "h": 1,
+ "drift": {
+  "0": 0.1137610545636576
+ },
+ "features": {
+  "d_M_cur": 0.1137610545636576,
+  "d_M_base": 0.1137610545636576,
+  "d_M_hist_mean": 0.1137610545636576,
+  "d_node_edit_fraction": 0.0,
+  "d_edge_edit_fraction": 0.0,
+  "d_spectral_w1": 0.0,
+  "d_capacity_w1": 0.0,
+  "d_latency_w1": 0.0,
+  "d_capacity_changed_fraction": 0.30120481927710846,
+  "d_latency_changed_fraction": 0.0,
+  "d_demand_tv": 0.0,
+  "d_load_ratio": 1.0,
+  "b_zs_p_norm": 0.8989104951041236,
+  "b_zs_delivery": 1.0,
+  "b_zs_latency": 0.8989104951041236,
+  "b_zs_drop": -0.006917167330979246,
+  "b_entropy_new": 0.04920312389731407,
+  "b_entropy_change": -0.01026545837521553,
+  "b_dijkstra_disagree": 0.10613207547169812,
+  "b_dijkstra_disagree_change": -0.005495831505046067,
+  "r_cov_alignment": 0.9999528517953892,
+  "r_mahalanobis_ratio": 1.1223191009621605,
+  "r_mean_shift": 0.020779955740750825,
+  "g_pg_cos": -0.3889628052711487,
+  "g_pg_norm_ratio": 1.0894838571548462,
+  "g_v_cos": 0.9029657244682312,
+  "g_v_norm_ratio": 1.9555814266204834,
+  "v_td_new": 0.010349779389798641,
+  "v_td_ratio": 1.0006464182898107,
+  "v_explained_var_new": 0.966908872127533
+ },
+ "label_before_test": {
+  "0": 0.9004908522980811,
+  "1": 0.9051342578931838
+ },
+ "seconds": {
+  "descriptors_and_before": 13.1,
+  "features": 19.6
+ }
+}

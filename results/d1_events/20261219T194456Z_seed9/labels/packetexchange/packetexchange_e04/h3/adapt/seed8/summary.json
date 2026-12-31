@@ -1,0 +1,39 @@
+{
+ "row": {
+  "family": "packetexchange",
+  "event_id": "packetexchange_e04",
+  "h": 3,
+  "action": "adapt",
+  "seed": 8,
+  "y_G": 0.0,
+  "y_F": 0.006317357320049233,
+  "p_new_before": 0.9092194570135747,
+  "p_new_after": 0.9092194570135747,
+  "p_old0_before": 0.9369885433715223,
+  "p_old1_before": 0.9688225538971809,
+  "p_old2_before": 0.9055596354205417,
+  "p_old0_after": 0.9369885433715223,
+  "p_old1_after": 0.9683407923089674,
+  "p_old2_after": 0.8870893250486075,
+  "c": 20480,
+  "train_seconds": 49.3,
+  "seconds": 58.1,
+  "replay_episodes_r0": 84,
+  "replay_episodes_r1": 217,
+  "replay_episodes_r2": 1078
+ },
+ "action_config": {
+  "steps": 20480,
+  "replay_fraction": 0.25,
+  "budget": 160,
+  "scenarios_per_regime": 2000,
+  "lam_d": 0.5,
+  "lam_f": 0.5,
+  "tau": 5.0,
+  "floor": 0.05,
+  "refresh_updates": 5,
+  "probe_episodes": 30,
+  "num_envs": 16,
+  "num_steps": 128
+ }
+}

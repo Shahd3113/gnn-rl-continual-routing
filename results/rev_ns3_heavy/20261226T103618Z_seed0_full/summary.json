@@ -1,0 +1,17 @@
+{
+ "Ha_spearman_queueing": 0.8885760802304465,
+ "Hb_median_abs_rel_err": 0.013088452607135204,
+ "Hb_spearman_total": 0.9873230156289309,
+ "Hc_spearman_loss": 0.9366423506751799,
+ "Hc_median_abs_loss_diff": 0.0,
+ "Hd_sign_agreement": 0.9946808510638298,
+ "Hd_pairs_nontied": 188,
+ "Hd_pairs_policy_differs": 235,
+ "paths": 1021,
+ "paths_delay_readouts": 1021,
+ "paths_loss_readouts": 1021,
+ "paths_lossy": 128,
+ "verdict_delay": "CONSISTENT",
+ "verdict_loss": "CONSISTENT",
+ "seconds": 536.9
+}

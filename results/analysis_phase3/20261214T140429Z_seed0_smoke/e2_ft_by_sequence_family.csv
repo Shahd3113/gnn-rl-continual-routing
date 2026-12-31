@@ -1,0 +1,5 @@
+,,forgetting_mean,forgetting_mean,acc_final,acc_final,zero_shot_mean,zero_shot_mean
+,,mean,std,mean,std,mean,std
+sequence,family,,,,,,
+Q-NAT-D,abilene,0.0,,0.9843401697060232,,0.99006039006039,
+Q-S1,abilene,0.0,,0.9348660681048292,,0.915849237658599,

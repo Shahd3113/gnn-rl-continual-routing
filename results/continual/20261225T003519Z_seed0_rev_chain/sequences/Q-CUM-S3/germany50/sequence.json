@@ -1,0 +1,66 @@
+{
+ "name": "Q-CUM-S3",
+ "family": "germany50",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "germany50",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "germany50_q-cum-s3_1",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 2.0,
+   "parent": "germany50",
+   "M_calibration_from_R0": 0.033306255077173,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 2,
+   "regime": "germany50_q-cum-s3_2",
+   "shift": "S3",
+   "generator": "mass_reassignment",
+   "magnitude_param": 0.5,
+   "parent": "germany50_q-cum-s3_1",
+   "M_calibration_from_R0": 0.0514883346741753,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 3,
+   "regime": "germany50_q-cum-s3_3",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 4.0,
+   "parent": "germany50_q-cum-s3_2",
+   "M_calibration_from_R0": 0.0235294117647059,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 4,
+   "regime": "germany50_q-cum-s3_4",
+   "shift": "S3",
+   "generator": "hotspot",
+   "magnitude_param": 2.0,
+   "parent": "germany50_q-cum-s3_3",
+   "M_calibration_from_R0": 0.0594766058683584,
+   "bin_requested": "medium",
+   "cumulative": true
+  },
+  {
+   "stage": 5,
+   "regime": "germany50_q-cum-s3_5",
+   "shift": "S3",
+   "generator": "mass_reassignment",
+   "magnitude_param": 0.5,
+   "parent": "germany50_q-cum-s3_4",
+   "M_calibration_from_R0": 0.009685230024213,
+   "bin_requested": "medium",
+   "cumulative": true
+  }
+ ]
+}

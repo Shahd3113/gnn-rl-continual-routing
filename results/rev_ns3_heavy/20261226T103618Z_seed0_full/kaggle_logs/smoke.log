@@ -1,0 +1,23 @@
+ns-3 abilene_x1.6: 136 flows, setup 17s, total 18s
+  abilene_x1.6: 6 probe paths, max util 1.36, 2 overloaded arcs | elapsed 23s
+                   paths  max_util  overloaded_arcs  mean_static  mean_fast  mean_ns3  loss_fast  loss_ns3  ns3_bg_loss  fast_arc_overflow
+family  load_mult                                                                                                                         
+abilene 1.6            6      1.36                2         12.0     22.378    22.151      0.175     0.056        0.065              0.025
+{
+ "Ha_spearman_queueing": 0.8451542547285165,
+ "Hb_median_abs_rel_err": 0.0070342432960479595,
+ "Hb_spearman_total": 0.9710083124552246,
+ "Hc_spearman_loss": 0.9797958971132713,
+ "Hc_median_abs_loss_diff": 0.0,
+ "Hd_sign_agreement": NaN,
+ "Hd_pairs_nontied": 0,
+ "Hd_pairs_policy_differs": 0,
+ "paths": 6,
+ "paths_delay_readouts": 6,
+ "paths_loss_readouts": 6,
+ "paths_lossy": 2,
+ "verdict_delay": "SMOKE (code-path check, not a result)",
+ "verdict_loss": "SMOKE (code-path check, not a result)",
+ "seconds": 23.3
+}
+results: /tmp/ns3_heavy_smoke

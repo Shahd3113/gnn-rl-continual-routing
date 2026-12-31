@@ -1,0 +1,34 @@
+{
+ "primary_action": "adapt",
+ "protocol": "loto",
+ "labels": {
+  "y_G": {
+   "few_model": "lgbm",
+   "few_spearman": 0.2714497780672038,
+   "few_ci": [
+    0.16015012914367566,
+    0.37500765048723994
+   ],
+   "best_baseline": "zero_shot",
+   "best_baseline_spearman": 0.35588580694164257,
+   "rho_rel": 0.849624060150376,
+   "ceiling": 0.9217505411717294,
+   "h4_threshold": 0.6,
+   "h4_met": false
+  },
+  "y_F": {
+   "few_model": "lgbm",
+   "few_spearman": 0.18713114313683246,
+   "few_ci": [
+    0.09360239313046272,
+    0.2752045731145743
+   ],
+   "best_baseline": "M_only",
+   "best_baseline_spearman": 0.3710692147266778,
+   "rho_rel": 0.3279306678491318,
+   "ceiling": 0.5726523097387557,
+   "h4_threshold": 0.4294892323040667,
+   "h4_met": false
+  }
+ }
+}

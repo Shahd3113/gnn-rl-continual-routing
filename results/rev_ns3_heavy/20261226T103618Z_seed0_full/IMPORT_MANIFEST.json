@@ -1,0 +1,37 @@
+{
+ "source": {
+  "rev_ns3_heavy_outer.zip": "87b7c397d8c7e724e54a0f8a4d5f80ae03bc47618fbd6a2c65806877597559f9",
+  "rev_ns3_heavy_results.zip": "37b50da9023a0078b010b403865a953c94b8af994714953b0c1d6fcad1da9c1c"
+ },
+ "files": {
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/by_family_load.csv": "81ed3f13c9eb982f9f1e6696268f5e7b7b47a0dcd19072fc126f66990be4025d",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/config.yaml": "e8e433b07f3169d75ff617860f0092b176970e4548c2d5817e12eac3f9b721e5",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/meta.json": "02f14171c6b65d84a0bc16b6a27598c907ca411b5bfe1c4aa85fc62b3b23c238",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/ns3_abilene_x1.3.json": "17c42fb498eb8ff8dafa132a70ee312bc155c1eafc9e1f8bf1699444ff176275",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/ns3_abilene_x1.6.json": "f20d76538a5787ba16cf9b13b44ae940f3c77649c1061de751f4984727171bd1",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/ns3_abilene_x2.json": "844a6edd8cbe4fc27ad66d2bfce9463303dc2554ec1730772547da080fbcbf45",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/ns3_geant_x1.3.json": "41d0d7cb4899e4debc3b73655a92e4441ba3d7ff898b4eba220ca5681703b4b8",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/ns3_geant_x1.6.json": "f48306506f86bf6431872e81117b0c9b40b326560817005a91dac4f3a8f9c988",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/ns3_geant_x2.json": "3d216375affa3ffdc746ec5b20ffc0d160863bb87cc37e1dd089ecdc67d2e1bb",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/ns3_germany50_x1.3.json": "d0ac7d4cf06e2dab631f21ea66ce0ec643822606798942bd9e789fd4d388bf78",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/ns3_germany50_x1.6.json": "1eef8ac32122c938f25cd90db069613a7e1162d30538e176c95479773f3eab6d",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/ns3_germany50_x2.json": "cc9ad0e3ed0b71778d95d7361053d69bbe5b642e848ad69b1c5e9a37e34cfe3a",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/paths.csv": "c5b8e607eb0cc2b7d202ed1b213b6f3818e84fcbf8f3481e2dc245db296d9675",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/policy_vs_sp.csv": "18486ca48a7e740c341487c54ea6f50db886db35b0ce11333e3cbd711341865f",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/scenario_abilene_x1.3.json": "173c6c8119e435a9400f52e5065010c8929496c210e94ffb83b45996d210d125",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/scenario_abilene_x1.6.json": "13eacdf0890d581d0e8cdbb6e627f8e9e25063c345a68f07e7ef6884d8fd77e8",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/scenario_abilene_x2.json": "198ea6d2815d1dca27e017c54db6a773057d2e73319b03a3962ebc83ef795686",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/scenario_geant_x1.3.json": "8e997cd387f60abe915e661b3ccececdce0addf231825184bb2b41f28cad8a99",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/scenario_geant_x1.6.json": "7366654e12a1162b6c9a71b56030ed539b4035e0d51eca6b50bc43e1f6325d08",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/scenario_geant_x2.json": "f4846799d4eab1222a01297771271d24572d235b6a21a301956cb35245dd5e7d",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/scenario_germany50_x1.3.json": "44ddee0fbe1e5e4e5ad2430cd90840d1aa1638845a5258ce3780ccfb4699d7f6",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/scenario_germany50_x1.6.json": "63776233bbb0a714801d136dbdfc14e01e7838ee0e089fa255eb569b33f569ce",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/scenario_germany50_x2.json": "87d69f9a394de60841f6fff93603b8fc189411e5ae15582e1d268c13903fb230",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/summary.json": "67570f4843366448391e2fb03b541d51be072e558960408aa446c3ae9ef3a1d5",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/kaggle_logs/checks.log": "2d60f1f3919d7f8730df4dd30b1d509a77ecf865f2470081498e55f4683657e7",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/kaggle_logs/install.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/kaggle_logs/ns3_heavy.log": "f6a5a0856de184f3af8b4198c7d0dcbf298a5a7bf24ba97050031d31f4025ed3",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/kaggle_logs/smoke.log": "f5b8878aa23c0fbb375cd002803b98d2cad123788c25742fcc3dc0ed0586c3f7",
+  "results/rev_ns3_heavy/20261226T103618Z_seed0_full/kaggle_logs/versions.json": "f389b5679bad36f25a1d1b00705970f8451d99b0b6077b14db3ec8ab220e991b"
+ }
+}

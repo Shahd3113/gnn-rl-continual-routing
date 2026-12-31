@@ -1,0 +1,117 @@
+{
+ "label_checks": {
+  "seeds": [
+   6,
+   7,
+   8
+  ],
+  "rho_rel_g": 0.7559734934946265,
+  "n_pairs": 192,
+  "beneficial_per_topology": {
+   "agis": 10,
+   "arpanet19728": 5,
+   "beyondthenetwork": 4,
+   "btnorthamerica": 4,
+   "darkstrand": 14,
+   "funet": 7,
+   "ntt": 9,
+   "shentel": 5
+  },
+  "topologies_with_2plus": 8,
+  "stop_reliability": false,
+  "stop_sparse": false,
+  "stop": false
+ },
+ "primary": {
+  "eps": 0.2,
+  "H1": {
+   "mean_miss_rate": 0.1853174603174603,
+   "lower95": 0.07738095238095238,
+   "upper95": 0.2996031746031746,
+   "eps": 0.2,
+   "p_fail": 0.6224,
+   "failed": false
+  },
+  "H4prime": {
+   "mean_excess_event": 0.16964285714285715,
+   "mean_excess_topology": 0.07142857142857142,
+   "n_violations_event": 4,
+   "n_violations_topology": 3,
+   "p": 0.125
+  },
+  "H2": {
+   "mean_coverage_hurdle": 0.125,
+   "mean_coverage_zero_shot": 0.4479166666666667,
+   "mean_diff": -0.32291666666666663,
+   "p": 0.98828125
+  },
+  "H3": {
+   "0.0": {
+    "mean_regret_d1": 0.004626947578212127,
+    "mean_regret_partB": 0.003995173159771401,
+    "p": 0.953125
+   },
+   "0.01": {
+    "mean_regret_d1": 0.004702747593155766,
+    "mean_regret_partB": 0.0044943759254624256,
+    "p": 0.78125
+   },
+   "0.05": {
+    "mean_regret_d1": 0.006380108326433833,
+    "mean_regret_partB": 0.005855136743576866,
+    "p": 0.8515625
+   },
+   "0.1": {
+    "mean_regret_d1": 0.00936623288057151,
+    "mean_regret_partB": 0.00603593036818644,
+    "p": 0.9453125
+   }
+  }
+ },
+ "secondary_eps0.10": {
+  "eps": 0.1,
+  "H1": {
+   "mean_miss_rate": 0.07678571428571429,
+   "lower95": 0.0,
+   "upper95": 0.15714285714285714,
+   "eps": 0.1,
+   "p_fail": 0.7103,
+   "failed": false
+  },
+  "H4prime": {
+   "mean_excess_event": 0.12281746031746031,
+   "mean_excess_topology": 0.05178571428571429,
+   "n_violations_event": 5,
+   "n_violations_topology": 2,
+   "p": 0.03125
+  },
+  "H2": {
+   "mean_coverage_hurdle": 0.005208333333333333,
+   "mean_coverage_zero_shot": 0.026041666666666664,
+   "mean_diff": -0.020833333333333332,
+   "p": 0.875
+  }
+ },
+ "holm_primary": {
+  "H4prime": 0.25,
+  "H1_fail": 0.6224
+ },
+ "holm_secondary": {
+  "H3_lam0.01": 1.0,
+  "H3_lam0.05": 1.0,
+  "H3_lam0.1": 1.0,
+  "H3_lam0.0": 1.0,
+  "H2": 1.0
+ },
+ "decisions": {
+  "H1_holds": true,
+  "H4prime_holds": false,
+  "H2_holds": false,
+  "H3_holds_by_lam_c": {
+   "0.0": false,
+   "0.01": false,
+   "0.05": false,
+   "0.1": false
+  }
+ }
+}

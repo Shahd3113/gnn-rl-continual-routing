@@ -1,0 +1,521 @@
+{
+ "name": "missouri_mix1",
+ "family": "missouri",
+ "demand_scale": 0.0003176926905383554,
+ "meta": {
+  "shift": "MIX",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "missouri",
+  "provenance": {
+   "topology": "missouri",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_nodes=0.05+latency_rescale=0.5+mass_reassignment=1.0",
+  "params": {
+   "fraction": 1.0
+  },
+  "target_count": 3,
+  "achieved_count": 3,
+  "achieved_fraction": 0.5066666666666667,
+  "unit": "nodes",
+  "removed": [
+   "Carrollton",
+   "Saint Joseph",
+   "Sullivan"
+  ],
+  "parent": "missouri",
+  "changed_edges": [
+   0,
+   11,
+   12,
+   13,
+   14,
+   15,
+   18,
+   19,
+   21,
+   24,
+   25,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   36,
+   38,
+   39,
+   41,
+   42,
+   43,
+   46,
+   47,
+   49,
+   51,
+   53,
+   55,
+   59,
+   60,
+   61,
+   62,
+   63,
+   71,
+   73,
+   74
+  ],
+  "nodes": [
+   "Kirksville",
+   "Tipton",
+   "Burlington Junction",
+   "None",
+   "Columbia",
+   "Moberly",
+   "Lathrop",
+   "Cleveland",
+   "To Des Moines",
+   "Oregon",
+   "Farber",
+   "Trenton",
+   "Springfield",
+   "Cuba",
+   "Tina",
+   "Rolla",
+   "Lees Summit",
+   "To Omaha",
+   "Albany",
+   "Atlanta",
+   "Palmyra",
+   "Joplin",
+   "Savannah",
+   "Alma",
+   "Hurdland",
+   "Kansas City",
+   "Green City",
+   "Maitland",
+   "Rich Hill",
+   "East Saint Louis",
+   "Linneus",
+   "Sedalia",
+   "Jefferson City",
+   "None",
+   "Peculiar",
+   "Cameron",
+   "Saint Louis",
+   "To Chicago",
+   "Marshall",
+   "Hannibal",
+   "Shelbina",
+   "Higginsville",
+   "Bevier",
+   "Mokane",
+   "Rock Port",
+   "Chillicothe",
+   "Maryville",
+   "Kearney",
+   "Branson",
+   "Paris",
+   "Auxvasse",
+   "Warrensburg",
+   "Bethany",
+   "Vandalia",
+   "Steelville",
+   "Louisburg",
+   "New London",
+   "Unionville",
+   "Pilot Grove",
+   "Huntsville",
+   "Mexico",
+   "Tulsa",
+   "None",
+   "Princeton"
+  ]
+ },
+ "topo": {
+  "name": "missouri_rmN0.05",
+  "nodes": [
+   "Rock Port",
+   "Oregon",
+   "Kansas City",
+   "Lathrop",
+   "Cameron",
+   "Albany",
+   "Bethany",
+   "Maryville",
+   "Maitland",
+   "Burlington Junction",
+   "To Omaha",
+   "Rich Hill",
+   "Kearney",
+   "Louisburg",
+   "Peculiar",
+   "Warrensburg",
+   "Higginsville",
+   "Lees Summit",
+   "Sedalia",
+   "Chillicothe",
+   "Tina",
+   "Alma",
+   "Marshall",
+   "Trenton",
+   "Princeton",
+   "To Des Moines",
+   "Unionville",
+   "Linneus",
+   "Green City",
+   "Kirksville",
+   "Hurdland",
+   "Hannibal",
+   "Palmyra",
+   "New London",
+   "Atlanta",
+   "Bevier",
+   "Huntsville",
+   "Moberly",
+   "Paris",
+   "Shelbina",
+   "Vandalia",
+   "Farber",
+   "Mexico",
+   "Columbia",
+   "Auxvasse",
+   "Mokane",
+   "Jefferson City",
+   "Pilot Grove",
+   "Tipton",
+   "Cuba",
+   "Steelville",
+   "Rolla",
+   "Springfield",
+   "Branson",
+   "Saint Louis",
+   "East Saint Louis",
+   "To Chicago",
+   "Joplin",
+   "Tulsa",
+   "Cleveland",
+   "None",
+   "None",
+   "None",
+   "Savannah"
+  ],
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    9
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    2,
+    59
+   ],
+   [
+    2,
+    62
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    6,
+    24
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    63
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    25
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    13,
+    59
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    59
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    15,
+    18
+   ],
+   [
+    15,
+    52
+   ],
+   [
+    16,
+    21
+   ],
+   [
+    18,
+    22
+   ],
+   [
+    18,
+    48
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    19,
+    27
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    22,
+    47
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    23,
+    27
+   ],
+   [
+    24,
+    26
+   ],
+   [
+    26,
+    28
+   ],
+   [
+    28,
+    29
+   ],
+   [
+    29,
+    30
+   ],
+   [
+    30,
+    34
+   ],
+   [
+    31,
+    33
+   ],
+   [
+    31,
+    62
+   ],
+   [
+    32,
+    62
+   ],
+   [
+    33,
+    40
+   ],
+   [
+    34,
+    35
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    36,
+    37
+   ],
+   [
+    37,
+    38
+   ],
+   [
+    37,
+    42
+   ],
+   [
+    37,
+    43
+   ],
+   [
+    38,
+    39
+   ],
+   [
+    39,
+    62
+   ],
+   [
+    40,
+    41
+   ],
+   [
+    41,
+    42
+   ],
+   [
+    42,
+    62
+   ],
+   [
+    43,
+    44
+   ],
+   [
+    43,
+    46
+   ],
+   [
+    43,
+    62
+   ],
+   [
+    44,
+    45
+   ],
+   [
+    44,
+    62
+   ],
+   [
+    45,
+    46
+   ],
+   [
+    46,
+    48
+   ],
+   [
+    46,
+    51
+   ],
+   [
+    47,
+    48
+   ],
+   [
+    49,
+    50
+   ],
+   [
+    49,
+    51
+   ],
+   [
+    52,
+    53
+   ],
+   [
+    52,
+    57
+   ],
+   [
+    54,
+    55
+   ],
+   [
+    54,
+    62
+   ],
+   [
+    55,
+    56
+   ],
+   [
+    57,
+    58
+   ],
+   [
+    57,
+    62
+   ],
+   [
+    58,
+    59
+   ],
+   [
+    58,
+    62
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Missouri.graphml",
+   "raw_nodes": 67,
+   "raw_simple_edges": 83,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

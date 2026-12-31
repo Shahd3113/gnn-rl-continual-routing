@@ -1,0 +1,3 @@
+event_id,family,kind,shift,bin,regime,M_base,order,bin_requested,retrain
+globenet_e00,globenet,controlled,S1,medium,globenet_addN0.05_r2,0.0209079892104609,-1,small,True
+globenet_e01,globenet,controlled,S1,medium,globenet_addN0.05_r1,0.0341985188646792,-1,small,False

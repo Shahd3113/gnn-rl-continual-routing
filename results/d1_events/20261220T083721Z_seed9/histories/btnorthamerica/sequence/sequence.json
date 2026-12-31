@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "btnorthamerica",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "btnorthamerica",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "btnorthamerica_mix1",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.1+latency_rescale=0.5+load_level=1.25",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "btnorthamerica_mix2",
+   "shift": "MIX",
+   "generator": "remove_links=0.05+latency_rescale=0.5+hotspot=8.0",
+   "bin": "composed"
+  }
+ ]
+}

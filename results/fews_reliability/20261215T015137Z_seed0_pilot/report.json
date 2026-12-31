@@ -1,0 +1,92 @@
+{
+ "config": {
+  "events_run": "results/fews_events/20261215T002417Z_seed0_pilot",
+  "group_a": [
+   0,
+   1,
+   2
+  ],
+  "group_b": [
+   3,
+   4,
+   5
+  ],
+  "stop_rule": 0.4,
+  "variant": "pilot"
+ },
+ "n_label_rows": 240,
+ "reliability": [
+  {
+   "action": "adapt",
+   "label": "y_G",
+   "n_events": 20,
+   "rho_rel": 0.849624060150376,
+   "ci_low": 0.6120833333333335,
+   "ci_high": 0.9603068562651275,
+   "rho_both_groups": 0.9186991869918699,
+   "ceiling_one_group": 0.9217505411717294,
+   "h4_threshold": 0.6,
+   "stop_rule_triggered": false,
+   "label_sd_between_events": 0.009970248490996274,
+   "label_sd_within_event": 0.0035449022184573927
+  },
+  {
+   "action": "adapt",
+   "label": "y_F",
+   "n_events": 20,
+   "rho_rel": 0.3279306678491318,
+   "ci_low": -0.10851554411818733,
+   "ci_high": 0.696019735445578,
+   "rho_both_groups": 0.4938972730862308,
+   "ceiling_one_group": 0.5726523097387557,
+   "h4_threshold": 0.42948923230406677,
+   "stop_rule_triggered": true,
+   "label_sd_between_events": 0.002046522054388221,
+   "label_sd_within_event": 0.0030316372041640323
+  },
+  {
+   "action": "retrain",
+   "label": "y_G",
+   "n_events": 20,
+   "rho_rel": 0.7669172932330827,
+   "ci_low": 0.3827202557115373,
+   "ci_high": 0.9576394962619768,
+   "rho_both_groups": 0.8680851063829788,
+   "ceiling_one_group": 0.875738141931184,
+   "h4_threshold": 0.6,
+   "stop_rule_triggered": false,
+   "label_sd_between_events": 0.07051850622784755,
+   "label_sd_within_event": 0.010913815856291007
+  },
+  {
+   "action": "retrain",
+   "label": "y_F",
+   "n_events": 20,
+   "rho_rel": 0.19548872180451127,
+   "ci_low": -0.33613217803163864,
+   "ci_high": 0.6369351952899956,
+   "rho_both_groups": 0.32704402515723263,
+   "ceiling_one_group": 0.4421410655034333,
+   "h4_threshold": 0.331605799127575,
+   "stop_rule_triggered": true,
+   "label_sd_between_events": 0.004511896937779486,
+   "label_sd_within_event": 0.006850142720593475
+  }
+ ],
+ "stop_rule": {
+  "threshold": 0.4,
+  "triggered_for": [
+   {
+    "action": "adapt",
+    "label": "y_F",
+    "rho_rel": 0.3279306678491318
+   },
+   {
+    "action": "retrain",
+    "label": "y_F",
+    "rho_rel": 0.19548872180451127
+   }
+  ],
+  "verdict": "stop rule triggered for some labels: increase seeds or action length (\u00a77.1)"
+ }
+}

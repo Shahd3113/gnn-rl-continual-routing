@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "garr201201",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "garr201201",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "garr201201_mix1",
+   "shift": "MIX",
+   "generator": "remove_links=0.05+latency_rescale=0.5+load_level=1.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "garr201201_mix2",
+   "shift": "MIX",
+   "generator": "remove_links=0.1+latency_rescale=0.5+mass_reassignment=1.0",
+   "bin": "composed"
+  }
+ ]
+}

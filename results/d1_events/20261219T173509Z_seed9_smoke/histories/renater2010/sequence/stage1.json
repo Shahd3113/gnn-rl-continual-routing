@@ -1,0 +1,328 @@
+{
+ "name": "renater2010_mix1",
+ "family": "renater2010",
+ "demand_scale": 0.001038497623463477,
+ "meta": {
+  "shift": "MIX",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "renater2010",
+  "provenance": {
+   "topology": "renater2010",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_links=0.2+capacity_redraw=0.25+load_level=1.5",
+  "params": {
+   "factor": 1.5
+  },
+  "target_count": 11,
+  "achieved_count": 11,
+  "achieved_fraction": 0.24444444444444444,
+  "unit": "links",
+  "removed": [
+   [
+    "Nancy",
+    "Strasbourg"
+   ],
+   [
+    "Marseille",
+    "Montpellier"
+   ],
+   [
+    "Angers",
+    "Nantes"
+   ],
+   [
+    "Pau",
+    "Toulouse"
+   ],
+   [
+    "Geneve",
+    "Grenoble"
+   ],
+   [
+    "Lyon",
+    "Paris"
+   ],
+   [
+    "Bordeaux",
+    "Clermont-Ferrand"
+   ],
+   [
+    "Paris",
+    "Rouen"
+   ],
+   [
+    "Compiegne",
+    "Paris"
+   ],
+   [
+    "Nantes",
+    "Rennes"
+   ],
+   [
+    "Orleans",
+    "Paris"
+   ]
+  ],
+  "parent": "renater2010",
+  "changed_edges": [
+   1,
+   2,
+   5,
+   6,
+   9,
+   12,
+   14,
+   19,
+   30,
+   31,
+   32
+  ]
+ },
+ "topo": {
+  "name": "renater2010_rmL0.2",
+  "nodes": [
+   "Strasbourg",
+   "Nancy",
+   "Reims",
+   "Compiegne",
+   "Lille",
+   "Rouen",
+   "Caen",
+   "Rennes",
+   "Nantes",
+   "Poiters",
+   "Orleans",
+   "Limoges",
+   "Bordeaux",
+   "Pau",
+   "Toulouse",
+   "Montpellier",
+   "Clermont-Ferrand",
+   "Dijon",
+   "Besancon",
+   "Grenoble",
+   "Nice",
+   "Marseille",
+   "Cadarache",
+   "Corte",
+   "Paris",
+   "Lyon",
+   "Internet mondial",
+   "SFINX",
+   "Geant2",
+   "Angers",
+   "Le Mans",
+   "Tours",
+   "Vierzon",
+   "Geneve",
+   "Vannes",
+   "Loreient",
+   "Quimper",
+   "Saint-Brieuc",
+   "Lannion",
+   "Brest",
+   "Outre Mer: Nouvelle Caledonie, Polynesie Francaise, La Reunion",
+   "None",
+   "Mayotte, Guadeloupe, Martinique, Guyane"
+  ],
+  "edges": [
+   [
+    0,
+    18
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    24
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    24
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    37
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    8,
+    34
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    10,
+    31
+   ],
+   [
+    10,
+    32
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    16,
+    25
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    17,
+    25
+   ],
+   [
+    19,
+    22
+   ],
+   [
+    19,
+    25
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    20,
+    22
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    23
+   ],
+   [
+    21,
+    25
+   ],
+   [
+    24,
+    26
+   ],
+   [
+    24,
+    27
+   ],
+   [
+    24,
+    28
+   ],
+   [
+    24,
+    41
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    25,
+    33
+   ],
+   [
+    25,
+    42
+   ],
+   [
+    29,
+    30
+   ],
+   [
+    30,
+    31
+   ],
+   [
+    34,
+    35
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    36,
+    39
+   ],
+   [
+    37,
+    38
+   ],
+   [
+    38,
+    39
+   ],
+   [
+    40,
+    41
+   ],
+   [
+    41,
+    42
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Renater2010.graphml",
+   "raw_nodes": 43,
+   "raw_simple_edges": 56,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

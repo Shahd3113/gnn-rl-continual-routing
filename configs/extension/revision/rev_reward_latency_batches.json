@@ -1,0 +1,247 @@
+{
+ "about": "Kaggle job batches of revision variant rev_reward_latency (scripts/make_revision_batches.py). Entry = [sequence, family, seed, arm]; order = longest first. Every job seeds itself.",
+ "variant": "rev_reward_latency",
+ "n_batches": 2,
+ "workers_per_session": 4,
+ "kaggle_ratio": 3.9,
+ "jobs": 36,
+ "batches": {
+  "1": [
+   [
+    "Q-S1",
+    "germany50",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-S2",
+    "geant",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-S2",
+    "geant",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    2,
+    "uniform"
+   ]
+  ],
+  "2": [
+   [
+    "Q-S1",
+    "germany50",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-S1",
+    "germany50",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-MIX",
+    "germany50",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-S3",
+    "germany50",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-S2",
+    "geant",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-S3",
+    "geant",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-S1",
+    "geant",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    1,
+    "uniform"
+   ],
+   [
+    "Q-S2",
+    "germany50",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-MIX",
+    "geant",
+    2,
+    "uniform"
+   ],
+   [
+    "Q-S2",
+    "abilene",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-S1",
+    "abilene",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-MIX",
+    "abilene",
+    0,
+    "uniform"
+   ],
+   [
+    "Q-S3",
+    "abilene",
+    0,
+    "uniform"
+   ]
+  ]
+ },
+ "estimate_per_batch": {
+  "1": {
+   "jobs": 20,
+   "container_makespan_s": 1845,
+   "kaggle_h": 2.0,
+   "kaggle_h_lo": 1.79,
+   "kaggle_h_hi": 2.26
+  },
+  "2": {
+   "jobs": 16,
+   "container_makespan_s": 1518,
+   "kaggle_h": 1.64,
+   "kaggle_h_lo": 1.48,
+   "kaggle_h_hi": 1.86
+  }
+ },
+ "estimate_total_session_h": 3.6
+}

@@ -1,0 +1,409 @@
+{
+ "name": "garr201201_rmL0.2_r0",
+ "family": "garr201201",
+ "demand_scale": 0.0006173250002632915,
+ "meta": {
+  "shift": "S1",
+  "base_target_max_util": 0.85,
+  "attr_seed": 3000,
+  "capacity_max": 8,
+  "demand": "synthetic gravity model, lognormal(0, 1.375) masses (calibrated sigma)",
+  "source": "garr201201",
+  "provenance": {
+   "topology": "garr201201",
+   "capacity": "synthetic uniform over (2, 4, 8)",
+   "latency": "synthetic uniform integer ticks in [1, 10]",
+   "buffer": "synthetic constant 64 packets"
+  },
+  "generator": "remove_links",
+  "params": {
+   "fraction": 0.2
+  },
+  "target_count": 15,
+  "achieved_count": 15,
+  "achieved_fraction": 0.2,
+  "unit": "links",
+  "removed": [
+   [
+    "CT",
+    "RM-1"
+   ],
+   [
+    "MI-2",
+    "RM-2"
+   ],
+   [
+    "BO",
+    "PD"
+   ],
+   [
+    "PI",
+    "RM-2"
+   ],
+   [
+    "BO",
+    "RM-2"
+   ],
+   [
+    "MI-2",
+    "MI-4"
+   ],
+   [
+    "CA-1",
+    "RM-1"
+   ],
+   [
+    "PI",
+    "TO"
+   ],
+   [
+    "CO",
+    "MI-1"
+   ],
+   [
+    "GEANT",
+    "MI-1"
+   ],
+   [
+    "MI-1",
+    "PD"
+   ],
+   [
+    "AQ",
+    "RM-1"
+   ],
+   [
+    "FI",
+    "PI"
+   ],
+   [
+    "MI-2",
+    "MI-3"
+   ],
+   [
+    "CO",
+    "TS-1"
+   ]
+  ],
+  "parent": "garr201201"
+ },
+ "topo": {
+  "name": "garr201201_rmL0.2",
+  "nodes": [
+   "BS",
+   "TO-PIX",
+   "RM-2",
+   "CO",
+   "Fe",
+   "Pv",
+   "PI",
+   "Ur",
+   "Google",
+   "GEANT",
+   "Global Crossing",
+   "GEANT",
+   "Svizzera",
+   "CA",
+   "AQ-1",
+   "SS",
+   "CA-1",
+   "NAMEX",
+   "RM-1",
+   "PG",
+   "AN",
+   "AQ",
+   "FRA",
+   "CB",
+   "FG",
+   "BA",
+   "LE",
+   "MT",
+   "PZ",
+   "SA",
+   "NA",
+   "ME",
+   "CS",
+   "CT",
+   "PA",
+   "EUMED CONNECT",
+   "MIX",
+   "Level 3",
+   "VSIX",
+   "TS-1",
+   "PD",
+   "VE",
+   "TN",
+   "MI-1",
+   "MI-4",
+   "MI-2",
+   "TO",
+   "GE",
+   "Fi",
+   "FI",
+   "BO",
+   "MI-3",
+   "CZ",
+   "TIX",
+   "FUC",
+   "PD-2",
+   "PA-2",
+   "Pv-1",
+   "BO-3",
+   "Cogent",
+   "BR"
+  ],
+  "edges": [
+   [
+    0,
+    51
+   ],
+   [
+    1,
+    46
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    2,
+    16
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    2,
+    18
+   ],
+   [
+    2,
+    19
+   ],
+   [
+    2,
+    22
+   ],
+   [
+    2,
+    30
+   ],
+   [
+    2,
+    54
+   ],
+   [
+    2,
+    59
+   ],
+   [
+    3,
+    44
+   ],
+   [
+    3,
+    45
+   ],
+   [
+    4,
+    50
+   ],
+   [
+    5,
+    45
+   ],
+   [
+    5,
+    57
+   ],
+   [
+    6,
+    47
+   ],
+   [
+    7,
+    20
+   ],
+   [
+    8,
+    45
+   ],
+   [
+    10,
+    43
+   ],
+   [
+    11,
+    45
+   ],
+   [
+    12,
+    43
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    14,
+    21
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    18,
+    22
+   ],
+   [
+    20,
+    50
+   ],
+   [
+    23,
+    30
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    25,
+    27
+   ],
+   [
+    25,
+    28
+   ],
+   [
+    25,
+    30
+   ],
+   [
+    25,
+    50
+   ],
+   [
+    25,
+    60
+   ],
+   [
+    29,
+    30
+   ],
+   [
+    30,
+    33
+   ],
+   [
+    31,
+    33
+   ],
+   [
+    32,
+    33
+   ],
+   [
+    32,
+    52
+   ],
+   [
+    33,
+    34
+   ],
+   [
+    33,
+    35
+   ],
+   [
+    34,
+    56
+   ],
+   [
+    36,
+    45
+   ],
+   [
+    37,
+    45
+   ],
+   [
+    38,
+    40
+   ],
+   [
+    39,
+    40
+   ],
+   [
+    40,
+    42
+   ],
+   [
+    40,
+    55
+   ],
+   [
+    41,
+    55
+   ],
+   [
+    42,
+    45
+   ],
+   [
+    43,
+    45
+   ],
+   [
+    43,
+    50
+   ],
+   [
+    43,
+    51
+   ],
+   [
+    45,
+    46
+   ],
+   [
+    45,
+    47
+   ],
+   [
+    48,
+    49
+   ],
+   [
+    49,
+    50
+   ],
+   [
+    49,
+    53
+   ],
+   [
+    50,
+    58
+   ]
+  ],
+  "lonlat": null,
+  "capacity": null,
+  "provenance": {
+   "source": "Internet Topology Zoo",
+   "file": "/home/user/few-continual-graph-rl/data/raw/topologyzoo/Garr201201.graphml",
+   "raw_nodes": 61,
+   "raw_simple_edges": 75,
+   "kept": "largest connected component, multi-edges collapsed, self-loops removed",
+   "capacity": "absent -> synthetic later",
+   "geography": "absent (yEd drawing coords only)"
+  }
+ }
+}

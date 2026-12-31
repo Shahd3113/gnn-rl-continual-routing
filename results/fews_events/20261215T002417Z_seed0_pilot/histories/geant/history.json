@@ -1,0 +1,15 @@
+{
+ "family": "geant",
+ "source": {
+  "sequence": "Q-MIX",
+  "method": "dfr",
+  "seed": 0
+ },
+ "models": {
+  "1": "results/single_regime/20261213T232208Z_seed0/geant/sage_ppo_fdist/seed0/model.pt"
+ },
+ "regimes": [
+  "results/continual/20261214T144744Z_seed0/sequences/Q-MIX/geant/stage0"
+ ],
+ "check": {}
+}

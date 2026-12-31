@@ -1,0 +1,25 @@
+{
+ "name": "Q-MIX",
+ "family": "beyondthenetwork",
+ "stages": [
+  {
+   "stage": 0,
+   "regime": "beyondthenetwork",
+   "shift": "none"
+  },
+  {
+   "stage": 1,
+   "regime": "beyondthenetwork_mix1",
+   "shift": "MIX",
+   "generator": "remove_links=0.2+capacity_degree=1.0+load_level=0.5",
+   "bin": "composed"
+  },
+  {
+   "stage": 2,
+   "regime": "beyondthenetwork_mix2",
+   "shift": "MIX",
+   "generator": "srlg_failure=0.2+capacity_redraw=1.0+load_level=1.5",
+   "bin": "composed"
+  }
+ ]
+}

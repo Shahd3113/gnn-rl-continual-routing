@@ -1,0 +1,52 @@
+{
+ "family": "shentel",
+ "event_id": "shentel_e02",
+ "h": 3,
+ "drift": {
+  "0": 0.18503937007874016,
+  "1": 0.3787175989085948,
+  "2": 0.5852534562211982
+ },
+ "features": {
+  "d_M_cur": 0.5852534562211982,
+  "d_M_base": 0.18503937007874016,
+  "d_M_hist_mean": 0.38300347506951105,
+  "d_node_edit_fraction": 0.0,
+  "d_edge_edit_fraction": 0.14285714285714285,
+  "d_spectral_w1": 0.017682456192455585,
+  "d_capacity_w1": 0.15384615384615385,
+  "d_latency_w1": 2.115384615384615,
+  "d_capacity_changed_fraction": 0.0,
+  "d_latency_changed_fraction": 0.5,
+  "d_demand_tv": 0.7542992439309532,
+  "d_load_ratio": 1.0,
+  "b_zs_p_norm": 0.9674384949348769,
+  "b_zs_delivery": 1.0,
+  "b_zs_latency": 0.9674384949348769,
+  "b_zs_drop": -0.09499629456283343,
+  "b_entropy_new": 0.05845072865486145,
+  "b_entropy_change": 0.001889050006866455,
+  "b_dijkstra_disagree": 0.19262295081967218,
+  "b_dijkstra_disagree_change": 0.04823792408170424,
+  "r_cov_alignment": 0.9943067648676237,
+  "r_mahalanobis_ratio": 1.766846885213214,
+  "r_mean_shift": 0.4467310652177869,
+  "g_pg_cos": 0.2540949881076813,
+  "g_pg_norm_ratio": 2.66774845123291,
+  "g_v_cos": -0.7701863646507263,
+  "g_v_norm_ratio": 0.8678011298179626,
+  "v_td_new": 0.011859474703669548,
+  "v_td_ratio": 1.0658251338934028,
+  "v_explained_var_new": 0.9997051358222961
+ },
+ "label_before_test": {
+  "0": 0.9460345479762955,
+  "1": 1.0,
+  "2": 0.873618452666987,
+  "3": 0.9709342560553633
+ },
+ "seconds": {
+  "descriptors_and_before": 19.6,
+  "features": 14.7
+ }
+}
