@@ -2,7 +2,7 @@
 
 Code, configurations, pre-registration documents and result files for the paper of the same title (submitted to *Neurocomputing*).
 
-**Authors:** Shahd I. Eldeihy, Ali Hamdi, Mohamed S. Omar, Ahmed B. Zaki (corresponding author)
+**Authors:** Shahd I. Eldeihy, Ali Hamdy, Mohamed S. Omar, Ahmed B. Zaky (corresponding author)
 Department of AI and Data Science, Egypt-Japan University of Science and Technology, Alexandria, Egypt.
 
 The project started as course project 7, "Continual graph RL for evolving networks". The experiments added after review (cluster-level re-analysis, ns-3 check, latency-aligned reward, cumulative drift, decomposition of periodic retraining, architecture and DFR ablations) are described in `docs/research/REVISION_PROTOCOL.md` and `docs/research/REVISION_RESULTS.md`.

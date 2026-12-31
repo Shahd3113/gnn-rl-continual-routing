@@ -210,4 +210,4 @@ The main text names both comparators where they are introduced (Section 3.8).
 - Appendix tables and figures restart at A.1.
 - The appendix now comes before the references, so nothing follows the reference list.
 
-**Authors.** Ali Hamdi was added as second author at the authors' request.
+**Authors.** Ali Hamdy was added as second author at the authors' request.
