@@ -1,4 +1,4 @@
-# Fine-Tuning, Replay, or Retraining? Continual Learning for GNN-RL Packet Routing Under Non-Stationary Shifts
+# Fine-Tuning, Replay, or Retraining? Continual Learning for Packet Routing with Graph Neural Networks and Reinforcement Learning Under Non-Stationary Shifts
 
 Code, configurations, pre-registration documents and result files for the paper of the same title (submitted to *Neurocomputing*).
 
